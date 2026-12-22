@@ -1,10 +1,5 @@
 # generated js files
-dist/*.js
-!dist/lobby.js
-!dist/arena.js
-!dist/sw.js
-!dist/ww-node.js
-dist.tsconfig.tsbuildinfo
+
 
 # Logs
 logs

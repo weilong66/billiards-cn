@@ -235,36 +235,18 @@
       }
     </script>
 
-    <!-- The page's subresource origins, warmed up before the parser
-         reaches the Leaflet tags below: unpkg serves the stylesheet and the
-         blocking script (on the critical path), basemaps serves the tiles the
-         map paints, billiards-network serves the usage ping and the top bar's
-         presence fetch, and fonts.gstatic is only discovered once the inline
-         CSS is parsed. The crossorigin attribute matches each origin's request
-         mode — the Leaflet CSS/JS and the @font-face fetches are CORS reads,
-         Leaflet's tile <img>s are not — because a mismatch opens a second
-         connection instead of reusing the preconnected one. -->
+    <!-- The map is a pure-local SVG graticule (local-map.js / local-map.css),
+         so only the font origin and the shared game host are warmed up here. -->
     <link
       rel="preconnect"
       href="/"
       crossorigin
     />
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-    <link rel="preconnect" href="https://basemaps.cartocdn.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link rel="stylesheet" href="map-toggle.css" />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin
-    />
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin
-    ></script>
+    <link rel="stylesheet" href="local-map.css" />
+    <script src="local-map.js"></script>
 
     <style>
       @font-face {
@@ -1103,158 +1085,7 @@
         border-radius: 0;
       }
 
-      .leaflet-container {
-        background: var(--bg);
-        font-family: inherit;
-      }
-
-      /* CARTO's Dark Matter tiles are extremely low-key: on a sampled z12 tile
-         (3637/1612, central Tokyo) the brightest pixel is only #444 and the
-         90th percentile is #1e, so the whole image lives below mid-grey. That
-         rules out plain contrast(): it pivots at sRGB 0.5, so on a tile with no
-         light pixels it drags the roads and water *down* toward black instead
-         of separating them — the opposite of what is wanted.
-
-         Lifting the tile first and adding a little contrast is the equivalent
-         levels adjustment: out = 2.625·in − 0.025, a 2.6x lift whose pivot sits
-         down at #04, so everything above near-black gets lighter and only the
-         deepest shadow is pushed down. Measured on the same tile, the land goes
-         #09 -> #11, the roads #1e -> #48 and the brightest pixels #44 -> #ac,
-         with no pixel clipped to black; the base stays darker than this page's
-         #1f2427 panel, so the map still reads as an inset rather than a glowing
-         slab. brightness is the overall lift — raise it to lift the whole tile,
-         lower it to sink it — and contrast is the separation on top; past about
-         1.1 the land starts clipping to black (16% of the tile by 1.1).
-
-         The filter sits on the tile images themselves, not on
-         .leaflet-tile-pane or the tile container: those are the elements
-         Leaflet rescales during the zoom animation, and filtering them would
-         filter the resampled output on every frame. Filtering each image keeps
-         the effect to the raster tiles' own pixels — the markers, labels and
-         Leaflet's chrome are separate panes painted on top and keep the exact
-         colours their contrast ratios were measured against. */
-      /* The line's stations are context rather than the point of the page, so
-         their labels are bare text — no chip, border or arrow — in the line's
-         own yellow-green. Against the dark tiles that green is 9.2:1,
-         comfortably above the 4.5:1 WCAG AA threshold for body text. */
-      .leaflet-tooltip.station-label {
-        padding: 0;
-        border: none;
-        background: none;
-        color: #9acd32;
-        box-shadow: none;
-        font-size: 0.68rem;
-
-        /* A bare glyph pair over live tiles needs a shadow to stay legible
-           where the tile below it is bright. */
-        text-shadow:
-          0 1px 2px #000,
-          0 0 6px rgb(0 0 0 / 70%);
-      }
-
-      /* A bare-text label has no chip for an arrow to sit against. */
-      .leaflet-tooltip.station-label::before {
-        display: none;
-      }
-
-      /* Hall markers are HTML divIcons rather than L.circleMarker: Leaflet
-         scales a vector renderer's container during the zoom animation, so a
-         SVG shape balloons on the way to max zoom and snaps back at the end. A
-         marker icon is only repositioned, so the star keeps its size the whole
-         way. The box is sized for the largest star, so the anchor stays
-         centred while the star grows from 26px to 30px.
-
-         The star is the same ☆/★ progress pair as the side list: hollow until
-         the club has been visited. Filled is reserved for a completed
-         challenge, so the selected state only grows and whitens the hollow
-         star — see the is-visited rules below. */
-      .hall-dot {
-        display: grid;
-        place-items: center;
-        color: #e5484d;
-
-        /* The star sits on live map tiles, so it carries its own shadow to
-           stay readable over a bright patch of street. */
-        text-shadow: 0 1px 3px rgb(0 0 0 / 85%);
-      }
-
-      .hall-dot::before {
-        content: "☆";
-        font-size: 13px;
-        line-height: 1;
-      }
-
-      .hall-dot.is-chosen::before {
-        content: "☆";
-        color: #ff6b6b;
-        font-size: 15px;
-        text-shadow:
-          0 0 10px rgb(229 72 77 / 70%),
-          0 1px 3px #000;
-      }
-
-      /* Filled star, the same is-visited hook the side list uses, and the same
-         brass. Both rules are listed so the filled glyph cannot depend on
-         rule order. */
-      .hall-dot.is-visited::before,
-      .hall-dot.is-visited.is-chosen::before {
-        content: "★";
-      }
-
-      .hall-dot.is-visited::before {
-        color: var(--gold);
-      }
-
-      .hall-dot.is-visited.is-chosen::before {
-        color: var(--gold);
-        text-shadow:
-          0 0 12px rgb(227 192 123 / 70%),
-          0 1px 3px #000;
-      }
-
-      /* Station dots reuse the constant-size divIcon trick the hall dots use,
-         drawn in the line's yellow-green. */
-      .station-dot {
-        border: 1px solid var(--bg);
-        border-radius: 50%;
-        background: #9acd32;
-      }
-
-      /* Leaflet's chrome defaults to light; darken it to sit on the dark tiles.
-         Its own attribution rule is `.leaflet-container .leaflet-control-
-         attribution` — a white 80% box — so a bare `.leaflet-control-
-         attribution` here would never out-specify it. */
-      .leaflet-container .leaflet-control-attribution {
-        border-top-left-radius: 6px;
-        background: rgb(25 28 30 / 78%);
-        color: var(--muted);
-        font-size: 0.68rem;
-      }
-
-      .leaflet-control-attribution a {
-        color: var(--accent);
-      }
-
-      /* The zoom buttons are the map's only chrome, so they get the panel's
-         own radius and shadow instead of Leaflet's square default. */
-      .leaflet-bar {
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        box-shadow: 0 4px 14px -4px #000;
-      }
-
-      .leaflet-bar a {
-        background: rgb(31 36 39 / 94%);
-        border-bottom-color: var(--border-light);
-        color: var(--text);
-      }
-
-      .leaflet-bar a:hover,
-      .leaflet-bar a:focus-visible {
-        background: var(--hover);
-        color: #fff;
-      }
+      /* Hall dots, grid and zoom controls are styled by local-map.css. */
 
       /* The directory's three links join the sheet's `a` ladder here: every
          `a` rule needs ascending specificity (stylelint
@@ -1606,17 +1437,16 @@
         >
           도움말
         </button>
-        <!-- Switches between this map and the Tokyo map. The thumb marks the
-             page that is open now. -->
+        <!-- Switches between the China, Tokyo and Korea maps. The thumb marks
+             the page that is open now. -->
         <nav class="map-toggle" data-page="kr" aria-label="지도 전환">
           <span class="thumb" aria-hidden="true"></span>
           <a
-            class="kr"
-            href="kmap.html"
-            title="한국 당구장 지도"
-            aria-label="한국 당구장 지도"
-            aria-current="page"
-            >🇰🇷</a
+            class="cn"
+            href="cmap.html"
+            title="중국 당구장 지도"
+            aria-label="중국 당구장 지도"
+            >🇨🇳</a
           >
           <a
             class="jp"
@@ -1624,6 +1454,14 @@
             title="도쿄 당구장 지도"
             aria-label="도쿄 당구장 지도"
             >🇯🇵</a
+          >
+          <a
+            class="kr"
+            href="kmap.html"
+            title="한국 당구장 지도"
+            aria-label="한국 당구장 지도"
+            aria-current="page"
+            >🇰🇷</a
           >
         </nav>
       </div>
@@ -2067,58 +1905,29 @@
           })
       }
 
-      // Markers are HTML divIcons (see .hall-dot) so the star keeps a constant
-      // pixel size while the map zooms; a scaled vector shape would balloon.
-      // The box is 32px — comfortably past the 24px minimum tap target — while
-      // the star itself stays a little smaller inside it and grows from 13px to
-      // 15px when chosen, with the anchor kept centred.
-      const dotIcon = L.divIcon({
-        className: "hall-dot",
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
+      // Pure-local graticule map: no external tiles, no API keys.
+      const detailZoom = 11
+      const appHomeView = { lat: 36.5, lng: 127.8, zoom: 7 }
+      const map = window.LocalMap.create("map", {
+        home: appHomeView,
+        minZoom: 5,
+        maxZoom: 14,
+        ariaLabel: "경위도 격자 지도：한국 당구장 분포",
+        labels: { zoomIn: "확대", zoomOut: "축소", reset: "처음 보기" },
+      })
+      ;[
+        ["서울", 37.5665, 126.978],
+        ["용인", 37.2886, 127.1112],
+        ["인천", 37.4563, 126.7052],
+        ["대구", 35.8714, 128.6014],
+        ["부산", 35.1796, 129.0756],
+        ["광주", 35.1595, 126.8526],
+      ].forEach(function (city) {
+        map.addReference({ name: city[0], lat: city[1], lng: city[2], city: true })
       })
 
-      // CARTO's free API key serves raster tiles up to zoom 18; deeper tiles
-      // return HTTP 403 ("Forbidden: raster tiles are available up to zoom 18").
-      const maxTileZoom = 18
-
-      // The view the map starts on. Closing an expanded hall zooms back to it.
-      const appHomeView = { center: [36.5, 127.8], zoom: 7 }
-
-      const map = L.map("map", {
-        maxZoom: maxTileZoom,
-
-        // Wheel zoom in half steps: zoomDelta 0.5 moves the view by half a
-        // level per wheel step instead of a full one, and zoomSnap 0.25 lets
-        // that half step stick rather than rounding back to a whole level.
-        // Raise wheelPxPerZoomLevel (default 60) too if more scroll per step
-        // is wanted.
-        zoomSnap: 0.25,
-        zoomDelta: 0.5,
-
-        // Leaflet's own control is added below instead of here, so its buttons
-        // can be given Korean accessible names: the defaults are the English
-        // "Zoom in"/"Zoom out", which the page's language would mispronounce.
-        zoomControl: false,
-      }).setView(appHomeView.center, appHomeView.zoom)
-
-      L.control.zoom({ zoomInTitle: "확대", zoomOutTitle: "축소" }).addTo(map)
-
-      // CARTO "Dark Matter" tiles, so the map matches the dark page. The
-      // keyless dark_all URL only returns a watermark placeholder, hence the key.
-      L.tileLayer(
-        "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_4e2d_1_2f1763bbc5441acd7eb62607",
-        {
-          maxZoom: maxTileZoom,
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        }
-      ).addTo(map)
-
       // The directory at the foot of the page folds out in the page's flow,
-      // which takes height off this container. Leaflet only re-measures its
-      // container on a window resize, so re-measure here too and the map
-      // redraws to the size the fold leaves it.
+      // which takes height off this container; re-measure the map afterwards.
       const clubs = document.getElementById("clubs")
       clubs.addEventListener("toggle", function () {
         map.invalidateSize()
@@ -2234,24 +2043,18 @@
       // and down by a sixth of the container's height, which puts the star
       // right of the view centre on screen.
       function starViewPoint(hall) {
-        const size = map.getSize()
         const sidePanel = document.querySelector(".side-panel")
-        const listWidth = sidePanel
-          ? sidePanel.getBoundingClientRect().width
-          : 0
-        const point = map.project([hall.lat, hall.lng], maxTileZoom)
-        return map.unproject(
-          point.add(L.point(-listWidth / 2, size.y / 6)),
-          maxTileZoom
-        )
+        const rect = sidePanel ? sidePanel.getBoundingClientRect() : { width: 0 }
+        const vertical = window.innerWidth <= 700
+        return vertical
+          ? map.offsetCenter(hall.lat, hall.lng, 0, -rect.height / 2, detailZoom)
+          : map.offsetCenter(hall.lat, hall.lng, rect.width / 2, 0, detailZoom)
       }
 
       function select(name, pan) {
         Object.keys(rows).forEach(function (key) {
           rows[key].classList.toggle("active", key === name)
-        })
-        Object.keys(markers).forEach(function (key) {
-          markers[key].getElement().classList.toggle("is-chosen", key === name)
+          if (markers[key]) markers[key].setChosen(key === name)
         })
 
         const item = rows[name]
@@ -2265,7 +2068,8 @@
         updateGameLinks(item, hall)
 
         if (pan) {
-          map.flyTo(starViewPoint(hall), maxTileZoom, { duration: 0.8 })
+          const view = starViewPoint(hall)
+          map.setView(view.lat, view.lng, detailZoom, true)
         }
       }
 
@@ -2273,11 +2077,9 @@
       function closeSelected() {
         Object.keys(rows).forEach(function (key) {
           rows[key].classList.remove("active")
+          if (markers[key]) markers[key].setChosen(false)
         })
-        Object.keys(markers).forEach(function (key) {
-          markers[key].getElement().classList.remove("is-chosen")
-        })
-        map.flyTo(appHomeView.center, appHomeView.zoom, { duration: 0.8 })
+        map.setView(appHomeView.lat, appHomeView.lng, appHomeView.zoom, true)
       }
 
       // A cleared club comes back from the game as ?club=<name>&won=1 on this
@@ -2391,43 +2193,17 @@
           item.classList.toggle("is-visited", Boolean(hall.visited))
           list.appendChild(item)
 
-          // The star outranks the whole Yamanote layer. The drawn line is a pane
-          // below this one (overlay 400 against the marker pane's 600), but the
-          // station dots share the marker pane, where Leaflet stacks markers by
-          // their screen position — so a dot south of a hall would paint over its
-          // star. The offset is far larger than any container height, which puts
-          // every hall star above every station dot at any zoom.
-          const marker = L.marker([hall.lat, hall.lng], {
-            icon: dotIcon,
-            zIndexOffset: 10000,
-          }).addTo(map)
-          // Clicking the dot zooms to it, same as clicking its row in the panel.
-          marker.addEventListener("click", function () {
-            select(hall.name, true)
-          })
-          // Fill the map star for a completed club, the marker's half of the same
-          // visited state the row above carries.
-          const star = marker.getElement()
-          if (star) {
-            // Leaflet gives an interactive marker role="button", but no name, so
-            // name it with the club it selects. The club name is Korean on this
-            // page, so the element is tagged lang="ko" for the reader.
-            star.setAttribute("aria-label", hall.name)
-            star.lang = "ko"
-            star.classList.toggle("is-visited", Boolean(hall.visited))
-          }
+          // Clicking the projected star zooms to it, same as clicking its row.
+          const marker = map.addMarker(
+            Object.assign({ lang: "ko" }, hall),
+            function () {
+              select(hall.name, true)
+            }
+          )
+          marker.setVisited(Boolean(hall.visited))
           markers[hall.name] = marker
         })
 
-        // The rows above are what decides this container's height — on a phone the
-        // list takes its 25vh cap and the map gives it up — but the map was built
-        // while that list was still empty, and Leaflet re-measures its container
-        // only on a window resize (getSize hands back the cached one otherwise,
-        // 1.9). Everything it draws is then measured against too tall a box: on a
-        // 390x844 phone it remembers 740px of height where the map ends up 529px,
-        // so a star framed a third of the way down lands at 247px — the middle of
-        // the map — instead of 176px. Re-measure now the rows are in the page; the
-        // pan keeps the view where it was.
         map.invalidateSize()
 
         // Hand focus back to the club the game was started from, so its expanded

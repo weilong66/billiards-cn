@@ -1,6 +1,7 @@
-/* Map switcher shared by index.html (Tokyo) and kmap.html (Korea).
-   It sits to the right of the help button in the page header. Each flag is a
-   link to its map, and the thumb marks the page that is open now. */
+/* Map switcher shared by cmap.html (China), index.html (Tokyo) and
+   kmap.html (Korea). It sits to the right of the help button in the page
+   header. Each flag is a link to its map, and the thumb marks the page that
+   is open now. */
 
 .header-actions {
   display: flex;
@@ -14,7 +15,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  width: 76px;
+  width: 114px;
   height: 36px;
   padding: 3px;
   border: 1px solid var(--border, #27272a);
@@ -42,6 +43,10 @@
   transform: translateX(36px);
 }
 
+.map-toggle[data-page="kr"] .thumb {
+  transform: translateX(72px);
+}
+
 .map-toggle a {
   position: relative;
   z-index: 2;
@@ -58,9 +63,13 @@
     transform 0.2s ease;
 }
 
-/* Dim and slightly shrink the inactive flag. */
-.map-toggle[data-page="kr"] .jp,
-.map-toggle[data-page="jp"] .kr {
+/* Dim and slightly shrink the inactive flags. */
+.map-toggle[data-page="cn"] .jp,
+.map-toggle[data-page="cn"] .kr,
+.map-toggle[data-page="jp"] .cn,
+.map-toggle[data-page="jp"] .kr,
+.map-toggle[data-page="kr"] .cn,
+.map-toggle[data-page="kr"] .jp {
   opacity: 0.35;
   transform: scale(0.88);
 }
