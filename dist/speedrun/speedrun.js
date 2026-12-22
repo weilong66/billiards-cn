@@ -1,6 +1,6 @@
 import { initDiagrams } from "../diagrams/svg.js"
 
-const API_BASE = "https://scoreboard-tailuge.vercel.app"
+const API_BASE = `http://${window.location.hostname}:80`
 
 let timerStart = 0
 let timerFrame = null
@@ -63,7 +63,7 @@ function renderRankings(card, entries) {
 
   if (!entries || entries.length === 0) {
     rankingsDiv.innerHTML =
-      '<h4>Rankings</h4><p class="rankings-empty">— No results yet —</p>'
+      '<h4>排行榜</h4><p class="rankings-empty">— No results yet —</p>'
     return
   }
 

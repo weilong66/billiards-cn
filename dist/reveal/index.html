@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>K-Pot Idol — Play Pool to Reveal Cards and Collect the Deck</title>
+    <title>K-Pot Idol — 打台球翻牌，收集图片卡牌</title>
     <meta
       name="description"
-      content="Play pool to reveal hidden cards. Pot balls to uncover each picture, then collect the full deck. Free online pool card-collecting game."
+      content="打台球揭开隐藏图片。进球即可逐步显现照片，收集完整牌组。免费在线台球翻牌收集游戏。"
     />
     <meta name="robots" content="index,follow" />
     <link
       rel="canonical"
-      href="https://billiards.tailuge.workers.dev/reveal/"
+      href="/reveal/"
     />
 
     <meta
       property="og:title"
-      content="K-Pot Idol — Play Pool to Reveal Cards and Collect the Deck"
+      content="K-Pot Idol — 打台球翻牌，收集图片卡牌"
     />
     <meta
       property="og:description"
-      content="Play pool to reveal hidden cards. Pot balls to uncover each picture, then collect the full deck. Free online pool card-collecting game."
+      content="打台球揭开隐藏图片。进球即可逐步显现照片，收集完整牌组。免费在线台球翻牌收集游戏。"
     />
     <meta property="og:type" content="website" />
     <meta
@@ -35,17 +35,17 @@
     <meta property="og:image:height" content="600" />
     <meta
       property="og:image:alt"
-      content="K-Pot Idol pool card-reveal game: play pool, uncover cards, collect the deck"
+      content="K-Pot Idol 台球翻牌游戏：打台球揭开卡牌，收集牌组"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="K-Pot Idol — Play Pool to Reveal Cards and Collect the Deck"
+      content="K-Pot Idol — 打台球翻牌，收集图片卡牌"
     />
     <meta
       name="twitter:description"
-      content="Play pool to reveal hidden cards. Pot balls to uncover each picture, then collect the full deck. Free online pool card-collecting game."
+      content="打台球揭开隐藏图片。进球即可逐步显现照片，收集完整牌组。免费在线台球翻牌收集游戏。"
     />
     <meta
       name="twitter:image"
@@ -53,7 +53,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="K-Pot Idol pool card-reveal game: play pool, uncover cards, collect the deck"
+      content="K-Pot Idol 台球翻牌游戏：打台球揭开卡牌，收集牌组"
     />
 
     <script type="application/ld+json">
@@ -63,7 +63,7 @@
         "name": "K-Pot Idol",
         "url": "https://billiards.tailuge.workers.dev/reveal/",
         "image": "https://billiards.tailuge.workers.dev/images/rev.jpeg",
-        "description": "Free online pool card-reveal game. Play pool to uncover hidden cards, then collect the full deck.",
+        "description": "免费在线台球翻牌游戏。打台球揭开隐藏卡牌，收集完整牌组。",
         "inLanguage": ["en", "ko", "tr", "zh", "vi", "es"],
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web",
@@ -468,14 +468,14 @@
     </style>
   </head>
   <body>
-    <h1 hidden>K-Pot Idol — billiards picture-reveal game</h1>
+    <h1 hidden>K-Pot Idol — 台球翻牌识图游戏</h1>
     <main>
       <reveal-app></reveal-app>
     </main>
 
     <!-- Explanatory prose — real HTML directly in the page so crawlers without JS identify it.
          This is the only copy: <reveal-app> renders the grid above and no prose below. -->
-    <section class="seo-fallback" aria-label="How to play and FAQ">
+    <section class="seo-fallback" aria-label="玩法与常见问题">
       <!-- Language tabs, no JS: the hidden radios precede the panels so plain
            `:checked ~` sibling selectors swap them. Every translation stays in the DOM
            (only one is displayed) for crawlers, each tagged with its own lang code. -->
@@ -484,7 +484,6 @@
         type="radio"
         name="seo-lang"
         id="seo-lang-en"
-        checked
       />
       <input
         class="seo-lang-input"
@@ -503,6 +502,7 @@
         type="radio"
         name="seo-lang"
         id="seo-lang-zh"
+        checked
       />
       <input
         class="seo-lang-input"
@@ -516,7 +516,7 @@
         name="seo-lang"
         id="seo-lang-es"
       />
-      <div class="seo-tabs" role="group" aria-label="Language">
+      <div class="seo-tabs" role="group" aria-label="语言">
         <label class="seo-tab" for="seo-lang-en" lang="en">English</label>
         <label class="seo-tab" for="seo-lang-ko" lang="ko">한국어</label>
         <label class="seo-tab" for="seo-lang-tr" lang="tr">Türkçe</label>
@@ -795,82 +795,81 @@
       </div>
     </section>
 
-    <nav class="site-links" aria-label="Billiards pages">
+    <nav class="site-links" aria-label="台球页面">
       <details class="site-links-more">
         <summary>
-          Images from
-          <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> and
-          linked Wikipedia pages, individually attributed.
+          图片来自
+          <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>
+          及链接的维基百科页面，均已单独署名。
         </summary>
         <div class="site-links-panel">
-          <h2>Play</h2>
+          <h2>开始游戏</h2>
           <ul>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?practice=true"
-                >Nine ball</a
+              <a href="/?practice=true"
+                >九号球</a
               >
-              make a break and share replay link with friends
+              开球并把回放链接分享给朋友
             </li>
             <li>
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;lod=4"
-                >Three cushion billiards</a
+                href="/?ruletype=threecushion&amp;lod=4"
+                >三库开伦</a
               >
-              the ultimate test of physics and player (average on both counts).
-              You need the
+              对物理与玩家的终极考验（两者平均水平都如此）。你需要
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;practice=true"
-                >beginner mode</a
+                href="/?ruletype=threecushion&amp;practice=true"
+                >新手模式</a
               >.
             </li>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?ruletype=sagu"
-                >Sagu</a
+              <a href="/?ruletype=sagu"
+                >四球</a
               >
-              Korean four-ball carom game.
+              韩式四球开伦游戏。
             </li>
             <li>
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=snooker&amp;lod=4&amp;tableSize=12"
-                >Snooker</a
+                href="/?ruletype=snooker&amp;lod=4&amp;tableSize=12"
+                >斯诺克</a
               >
-              we await the first 147.
+              我们期待第一个满分杆 147。
             </li>
             <li>
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=eightball&amp;lod=4"
-                >8-Ball</a
+                href="/?ruletype=eightball&amp;lod=4"
+                >八号球</a
               >
-              try it in Hi-Res mode!
+              试试高分辨率模式！
             </li>
             <li>
-              Play vs the
-              <a href="https://billiards.tailuge.workers.dev/?bot=ClawBreak"
+              挑战
+              <a href="/?bot=ClawBreak"
                 >Claw</a
               >
-              and
-              <a href="https://billiards.tailuge.workers.dev/?bot=TheFarJaw"
+              和
+              <a href="/?bot=TheFarJaw"
                 >TheFarJaw</a
               >.
             </li>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/lobby"
-                >Multiplayer online pool lobby</a
+              <a href="/lobby"
+                >在线多人台球大厅</a
               >.
             </li>
           </ul>
-          <h2>Features</h2>
+          <h2>功能特性</h2>
           <ul>
-            <li>Backspin, sidespin and cushion bounces well modeled.</li>
-            <li>Record and playback breaks.</li>
-            <li>Two player online mode with nchan nginx server.</li>
-            <li>Nine ball, snooker, three cushion and Sagu billiards rules.</li>
+            <li>精确模拟了缩杆、塞球和库边反弹。</li>
+            <li>录制并回放单杆击球。</li>
+            <li>基于 nchan nginx 服务器的双人在线模式。</li>
+            <li>支持九号球、斯诺克、三库开伦和四球规则。</li>
             <li>
-              Presentation using WebGL in any modern browser on mobile, linux,
-              mac or windows.
+              通过 WebGL 在手机、Linux、Mac 或 Windows 的
+              任意现代浏览器中呈现。
             </li>
           </ul>
-          <h2>K-idols</h2>
+          <h2>韩国爱豆</h2>
           <!-- Deck data — one <li> per entry, diff-friendly; the links point at the source pages and feed the grid. 32 seed entries. -->
           <ul id="challenge-data">
             <li>
@@ -1856,7 +1855,7 @@
           </ul>
 
           <!-- Taipei deck — generated by scripts/reveal-kidols.mjs; same shape as #challenge-data above. 32 entries. -->
-          <h2>Taipei</h2>
+          <h2>台北</h2>
           <ul id="taipei-data">
             <li>
               <a
@@ -2337,7 +2336,7 @@
           </ul>
 
           <!-- SuperCars deck — generated by scripts/reveal-kidols.mjs; same shape as #challenge-data above. 32 entries. -->
-          <h2>SuperCars</h2>
+          <h2>超跑</h2>
           <ul id="cars-data">
             <li>
               <a
@@ -2818,7 +2817,7 @@
           </ul>
 
           <!-- Star Wars deck — generated by scripts/reveal-kidols.mjs; same shape as #challenge-data above. 32 entries. -->
-          <h2>Star Wars</h2>
+          <h2>星球大战</h2>
           <ul id="starwars-data">
             <li>
               <a
@@ -3211,7 +3210,7 @@
          one <li> per entry, anchor text = display name, data-image = canonical image URL
          (matched exactly on return), data-rating = 0-1, href = source page. 32 seed entries;
          data-type / data-nature / data-base-exp are extra flavor metadata from the source data. -->
-          <h2>Pokemon</h2>
+          <h2>宝可梦</h2>
           <ul id="pokemon-data">
             <li>
               <a
@@ -3667,7 +3666,7 @@
          Posters are non-free (fair use) on enwiki, so --nonfree is required and these images are not
          reusable; they are also low-resolution (~250-320px wide), which is Wikipedia policy for
          copyrighted covers. Order is hand-set most-recognisable first (see keepOrder in the script). -->
-          <h2>アニメ</h2>
+          <h2>动漫</h2>
           <ul id="anime-data">
             <li>
               <a
@@ -4386,7 +4385,7 @@
          Cards are Korean dishes and street snacks, read from and linked to ko.wikipedia, so the card text is
          Korean with the romanisation in brackets. Every image is freely licensed on Commons (호떡 uses a Commons
          override because the kowiki lead image is fair use). Order is hand-set easiest-first (see keepOrder). -->
-          <h2>야식 대잔치</h2>
+          <h2>夜宵盛宴</h2>
           <ul id="kfood-data">
             <li>
               <a
@@ -4871,7 +4870,7 @@
           <!-- Stars deck — generated by scripts/reveal-kidols.mjs; same shape as #challenge-data above. 32 entries.
          British Vogue cover models, read from the list article from 1969 on in issue order, with the
          rejected faces skipped in the script. Generated with --nonfree, so a few images are fair use. -->
-          <h2>Stars</h2>
+          <h2>明星</h2>
           <ul id="vogue-data">
             <li>
               <a
@@ -5339,7 +5338,7 @@
           <!-- The localised pages and the site index the lobby and front page
                carry, at the end of the same collapsed panel. The links step up
                a directory: this page lives in /reveal/. -->
-          <h2>Play Billiards in Your Language</h2>
+          <h2>用你的语言玩台球</h2>
           <ul>
             <li>
               <a href="../korean" lang="ko">무료 당구 게임 — 온라인 당구</a>
@@ -5364,8 +5363,8 @@
               もご覧ください。
             </li>
             <li>
-              <a href="../chinese" lang="zh">免費線上斯諾克</a> —
-              免安裝、免註冊，手機也能玩。
+              <a href="../chinese" lang="zh">免费线上斯诺克</a> —
+              免安装、免注册，手机也能玩。
             </li>
             <li>
               <a href="../turkish" lang="tr">Ücretsiz online bilardo</a> — 3
@@ -5388,7 +5387,7 @@
               không cần cài đặt hay đăng ký.
             </li>
           </ul>
-          <h2>Mentions</h2>
+          <h2>媒体报道</h2>
           <p>
             <a href="https://pbc-molbergen.de/Simulator.html">Molbergen</a>,
             <a href="https://www.bored.com/link/tailuge-github-io-billiards/"

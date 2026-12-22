@@ -1,6 +1,12 @@
 :root {
-  --font-family-primary: "Exo", sans-serif;
-  --font-family-mono: "Exo", monospace;
+  /* CJK faces follow Exo so Chinese, Japanese and Korean copy keeps a proper
+     typeface instead of whatever the browser substitutes for a Latin-only
+     family. Latin glyphs still come from Exo. */
+  --font-family-primary:
+    "Exo", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    "Source Han Sans SC", sans-serif;
+  --font-family-mono:
+    "Exo", ui-monospace, "Cascadia Mono", "Noto Sans Mono CJK SC", monospace;
 }
 
 body,
@@ -14,4 +20,5 @@ textarea {
   -moz-osx-font-smoothing: auto;
   text-rendering: optimizespeed;
   font-smooth: never;
+  font-synthesis: none;
 }

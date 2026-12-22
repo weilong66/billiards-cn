@@ -1,3 +1,5 @@
+import { SCOREBOARD_BASE_URL } from "../network/client/constants"
+
 // Identity params name the person who recorded the game. They must not be
 // stored in a shared link, or the name shows up for every watcher.
 const IDENTITY_PARAMS = ["userName", "userId"]
@@ -24,7 +26,7 @@ export function shorten(url, action) {
       .replaceAll("*", "%2A")
   )
   console.log("Shortening url")
-  const endpoint = "https://scoreboard-tailuge.vercel.app/api/shorten"
+  const endpoint = `${SCOREBOARD_BASE_URL}/api/shorten`
   fetch(endpoint, {
     method: "POST",
     mode: "cors",

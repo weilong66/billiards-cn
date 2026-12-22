@@ -1,28 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Billiards Lobby — Free Online Multiplayer Pool &amp; Snooker</title>
+    <title>台球大厅——免费在线联机台球与斯诺克</title>
     <meta
       name="description"
-      content="Free multiplayer lobby for Billiards. Find matches, challenge players, and play realistic pool online with accurate physics."
+      content="台球的免费联机大厅。找对局、挑战其他玩家，在物理真实的球台上在线打球。"
     />
     <meta
       name="keywords"
-      content="billiards lobby, multiplayer pool, online billiards, billiards simulator, pool simulator, 3d billiards, snooker simulator, snooker, 9-ball, 8-ball, pool, carom, three-cushion, free pool game, free, open source, driebanden, ビリヤード, 9ボール, 3クッション, 無料, オンラインビリヤード, ビリヤードロビー, 당구, 스누커, 3쿠션, 온라인 당구, 당구 로비, 무료 당구, Bida 3 băng, bi-a trực tuyến, sảnh bi-a, chơi bi-a miễn phí, Biliar 3 bantalan, Üç bant, free game, open source"
+      content="台球大厅, 联机台球, 在线台球, 台球模拟器, 3D台球, 斯诺克, 9球, 8球, 三库开伦, 四球, 免费台球, 开源台球, 网页台球"
     />
     <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://billiards.tailuge.workers.dev/lobby" />
+    <link rel="canonical" href="/lobby" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 
-    <meta
-      property="og:title"
-      content="Billiards Lobby — Free Online Multiplayer Pool &amp; Snooker"
-    />
+    <meta property="og:title" content="台球大厅——免费在线联机台球与斯诺克" />
     <meta
       property="og:description"
-      content="Free multiplayer lobby for Billiards. Find matches, challenge players, and play realistic pool online with accurate physics."
+      content="台球的免费联机大厅。找对局、挑战其他玩家，在物理真实的球台上在线打球。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tailuge Billiards" />
@@ -38,7 +35,7 @@
     <meta property="og:image:height" content="600" />
     <meta
       property="og:image:alt"
-      content="Break building pool table mid-break: cue ball in the foreground, numbered balls scattered across the blue baize"
+      content="开球中的台球桌：前景是母球，带号码的目标球散落在蓝色台呢上"
     />
     <meta
       property="og:video:url"
@@ -53,13 +50,10 @@
     <meta property="og:video:height" content="720" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Billiards Lobby — Free Online Multiplayer Pool &amp; Snooker"
-    />
+    <meta name="twitter:title" content="台球大厅——免费在线联机台球与斯诺克" />
     <meta
       name="twitter:description"
-      content="Free multiplayer lobby for Billiards. Find matches, challenge players, and play realistic pool online with accurate physics."
+      content="台球的免费联机大厅。找对局、挑战其他玩家，在物理真实的球台上在线打球。"
     />
     <meta
       name="twitter:image"
@@ -70,12 +64,17 @@
       {
         "@context": "https://schema.org",
         "@type": "VideoGame",
-        "name": "Billiards Pool Game",
-        "alternateName": ["온라인 당구 - 무료 멀티플레이어", "당구 로비"],
+        "name": "台球大厅",
+        "alternateName": [
+          "온라인 당구 - 무료 멀티플레이어",
+          "당구 로비",
+          "在线台球大厅",
+          "免费联机台球"
+        ],
         "url": "https://billiards.tailuge.workers.dev/lobby",
         "image": "https://billiards.tailuge.workers.dev/images/billiards.png",
-        "description": "Billiards simulator and multiplayer lobby for the open source pool and billiards by tailuge",
-        "inLanguage": "en",
+        "description": "tailuge开源台球项目的台球模拟器与联机大厅",
+        "inLanguage": "zh-Hans",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -298,6 +297,104 @@
       html[theme="dark"] .site-links-desc {
         color: #999;
       }
+
+      /* Manual replay-region picker. Fixed and self-contained so it never
+         depends on the <lobby-app> shadow DOM or a rebuilt bundle. */
+      .region-setting {
+        position: fixed;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        z-index: 9999;
+        max-width: min(18rem, calc(100vw - 1.5rem));
+        font-family: Exo, sans-serif;
+        font-size: 0.75rem;
+        color: #222;
+        background: rgb(255 255 255 / 94%);
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 10px rgb(0 0 0 / 18%);
+      }
+
+      html[theme="dark"] .region-setting {
+        color: #eee;
+        background: rgb(40 40 40 / 94%);
+        border-color: #555;
+      }
+
+      .region-setting > .region-toggle {
+        cursor: pointer;
+        list-style: none;
+        padding: 0.35rem 0.6rem;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .region-setting > .region-toggle::-webkit-details-marker {
+        display: none;
+      }
+
+      .region-setting-body {
+        padding: 0.25rem 0.75rem 0.75rem;
+        border-top: 1px solid #ddd;
+      }
+
+      html[theme="dark"] .region-setting-body {
+        border-top-color: #555;
+      }
+
+      .region-setting-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .region-setting-desc {
+        margin: 0 0 0.5rem;
+        line-height: 1.5;
+        opacity: 0.85;
+      }
+
+      .region-setting-row {
+        display: flex;
+        gap: 0.35rem;
+      }
+
+      .region-setting-row input {
+        width: 3.5rem;
+        padding: 0.2rem 0.35rem;
+        font: inherit;
+        text-transform: uppercase;
+        color: #222;
+        background: #fff;
+        border: 1px solid #aaa;
+        border-radius: 0.25rem;
+      }
+
+      html[theme="dark"] .region-setting-row input {
+        color: #eee;
+        background: #222;
+        border-color: #666;
+      }
+
+      .region-setting-row button {
+        padding: 0.2rem 0.6rem;
+        font: inherit;
+        cursor: pointer;
+        color: #222;
+        background: #eee;
+        border: 1px solid #aaa;
+        border-radius: 0.25rem;
+      }
+
+      html[theme="dark"] .region-setting-row button {
+        color: #eee;
+        background: #333;
+        border-color: #666;
+      }
+
+      .region-setting-status {
+        min-height: 1.2em;
+        margin-top: 0.5rem;
+      }
     </style>
     <script>
       try {
@@ -311,77 +408,77 @@
   <body>
     <lobby-app></lobby-app>
 
-    <nav class="site-links" aria-label="Billiards pages">
+    <details class="region-setting" id="regionSetting">
+      <summary class="region-toggle" title="地区设置">
+        🌐 地区：<span id="regionCurrent">—</span>
+      </summary>
+      <div class="region-setting-body">
+        <div class="region-setting-title">地区</div>
+        <p class="region-setting-desc">
+          设置地区旗帜。留空为自动（按浏览器语言推断），也可手动填入两位国家或地区代码，例如 CN、TW、JP、US。
+        </p>
+        <div class="region-setting-row">
+          <input
+            id="regionCode"
+            type="text"
+            maxlength="2"
+            autocomplete="off"
+            aria-label="国家或地区代码"
+            placeholder="自动"
+          />
+          <button id="regionAuto" type="button">自动</button>
+        </div>
+        <div class="region-setting-status" id="regionStatus"></div>
+      </div>
+    </details>
+
+    <nav class="site-links" aria-label="台球页面">
       <details class="site-links-more">
         <summary>
-          Thanks for playing at tailuge/billiards. Stick around and challenge
-          online for a free game or two.
+          感谢你在tailuge/billiards玩球。别急着走，在线找人免费打上两局吧。
         </summary>
 
         <div class="site-links-panel">
           <h1 class="site-links-title">
-            Billiards Lobby — free online pool, snooker and carom
+            台球大厅——免费的在线台球、斯诺克与开伦
           </h1>
 
           <p class="site-links-intro">
-            Free online billiards, pool, snooker and three-cushion carom in a 3D
-            browser simulator. Snooker, 9-ball, 8-ball, three-cushion and Korean
-            four-ball (sagu) share one physics engine, built for spin, collision
-            throw and cushion behaviour. Practise alone, play a computer
-            opponent, share one device with a friend, or play live multiplayer.
-            Everything runs in the browser, with no download or sign-up. The
-            source is open, in TypeScript, Three.js and WebGL, and the guides
-            are available in eight other languages.
+            在3D浏览器模拟器里免费在线玩台球、斯诺克和三库开伦。斯诺克、9球、8球、三库和韩式四球（sagu）共用一套物理引擎，针对旋转、碰撞让点和库边反弹行为做了专门调校。你可以自己练习、和电脑对手过招、和朋友共用一台设备，或者直接联机对战。一切都在浏览器里运行，无需下载、无需注册。源码是开放的，用TypeScript、Three.js和WebGL写成，指南还提供其他八种语言版本。
           </p>
 
-          <h2>How the lobby works</h2>
+          <h2>大厅是怎么用的</h2>
           <p class="site-links-copy">
-            The lobby lists who is online right now and which game they are
-            waiting for, and shows the arenas running this hour. Challenge
-            someone from the list, or open a table and let the next arrival take
-            the other end. Nine-ball, eight-ball, snooker, three-cushion and
-            Korean four-ball share one lobby; you pick the game when you sit
-            down.
+            大厅会列出此刻谁在线、在等哪种玩法，也会显示这一小时正在进行的竞技场。从列表里挑人挑战，或者自己开一张球台，等下一个进来的人坐到对面。9球、8球、斯诺克、三库和韩式四球共用一个大厅，坐下时再选玩法。
           </p>
           <p class="site-links-copy">
-            Nothing to install, and no account to create. Matches run in the
-            browser on the same physics engine as solo play. Spin, collision
-            throw and cushion response come from a tuned constants table. High
-            breaks, recent results and the arena leaderboard sit beside the
-            player list, so you can see how well people are playing before you
-            join. Chat is built in. If nobody is around, this page still works
-            as a practice table, a drill set-up, or a two-player game on one
-            device.
+            不用安装任何东西，也不用注册账号。对局在浏览器里跑，用的是和单人练习一样的物理引擎，旋转、碰撞让点和库边反应都来自一份调校好的常量表。最高连续得分、最近战绩和竞技场排行榜就在玩家列表旁边，加入之前你就能看出大家打得怎么样。大厅自带聊天。如果一时没人，这一页依然可以当练习台、摆球练习或者单机双人用。
           </p>
 
-          <h2>About</h2>
+          <h2>关于</h2>
           <ul>
             <li>
-              <a href="./nineball">Free 9-ball pool</a>
+              <a href="./nineball">免费9球台球</a>
               <span class="site-links-desc">
-                Nine-ball in the browser: rotation rules, practice mode and
-                shareable replay links, with no download or sign-up.
+                浏览器里的九球：轮转规则、练习模式，以及可以分享的回放链接，无需下载或注册。
               </span>
             </li>
             <li>
-              <a href="./eightball">Free 8-ball pool</a>
+              <a href="./eightball">免费8球台球</a>
               <span class="site-links-desc">
-                Solids and stripes on the same table, with AI bots, free
-                multiplayer and a Hi-Res rendering mode.
+                同一张球台上的全色球与花色球，带AI机器人、免费联机和高清渲染模式。
               </span>
             </li>
             <li>
-              <a href="./snooker">Free online snooker</a>
+              <a href="./snooker">免费在线斯诺克</a>
               <span class="site-links-desc">
-                Full-size 12-foot snooker and shorter 6-foot games, with
-                realistic cushion physics and free online play.
+                标准12英尺斯诺克和更短的6英尺玩法，库边物理真实，可免费在线对战。
               </span>
             </li>
             <li>
-              <a href="./diagrams/three">Three-cushion physics</a>
+              <a href="./diagrams/three">三库开伦物理</a>
               <span class="site-links-desc">
-                Inspect and re-tune the ball and cushion constants yourself, and
-                plot the shot lines that result.
+                自己查看和重新调整球与库边的常量，并画出对应的击球线路。
               </span>
             </li>
             <li>
@@ -389,237 +486,203 @@
                 href="https://github.com/tailuge/billiards"
                 target="_blank"
                 rel="noopener"
-                >Open source on GitHub</a
+                >GitHub上的开源代码</a
               >
               <span class="site-links-desc">
-                TypeScript and Three.js source under the GNU General Public
-                License, with contributions welcome.
+                基于GNU通用公共许可证的TypeScript与Three.js源码，欢迎贡献。
               </span>
             </li>
           </ul>
 
-          <h2>Play</h2>
+          <h2>开始玩</h2>
           <ul>
             <li>
-              <a href="./snooker">Free online snooker</a>
+              <a href="./snooker">免费在线斯诺克</a>
               <span class="site-links-desc">
-                Play snooker online for free, a nice open source alternative to
+                免费在线打斯诺克，是
                 <a
                   href="https://www.shooterspool.net/"
                   target="_blank"
                   rel="noopener"
                   >ShootersPool</a
-                >,
+                >、
                 <a
                   href="https://www.flashsnooker.com/"
                   target="_blank"
                   rel="noopener"
                   >Flash Snooker</a
                 >
-                and
+                和
                 <a
                   href="https://realsnooker.club/"
                   target="_blank"
                   rel="noopener"
                   >RealSnooker.Club</a
-                >. Aim for the maximum 147 break!
+                >的好用开源替代品。试试冲击满分147杆吧！
               </span>
             </li>
             <li>
-              <a href="./practice">Free 9-ball practice &amp; trick shots</a>
+              <a href="./practice">免费9球练习与花式进球</a>
               <span class="site-links-desc">
-                Drag balls to build your own layouts, set up trick shots, pick a
-                drill preset, then shoot — free 9-ball practice with shareable
-                replay links in the browser, no download or sign-up.
+                拖动球自由摆球、设计花式球、选择预设训练内容，然后开打——在浏览器里免费练9球，回放链接可分享，无需下载或注册。
               </span>
             </li>
             <li>
-              <a href="./?bot=TheFarJaw" rel="nofollow">Play against AI bots</a>
+              <a href="./?bot=TheFarJaw" rel="nofollow">和AI机器人对战</a>
               <span class="site-links-desc">
-                Challenge computer AI opponents online: play 9-ball and
-                three-cushion against TheFarJaw or ClawBreak directly in your
-                browser.
+                在线挑战电脑AI对手：直接在浏览器里和TheFarJaw或ClawBreak打9球和三库。
               </span>
             </li>
             <li>
-              <a href="./exam/snooker">Snooker training course</a>
+              <a href="./exam/snooker">斯诺克训练课</a>
               <span class="site-links-desc">
-                A graded snooker course with automatic scoring, so you can
-                measure break building and pot accuracy.
+                分级的斯诺克课程，自动计分，可以量化你的连续得分能力和进球准度。
               </span>
             </li>
             <li>
-              <a href="./exam/threecushion">Three-cushion exam</a>
+              <a href="./exam/threecushion">三库开伦测验</a>
               <span class="site-links-desc">
-                An automatic-marked three-cushion exam: cue-ball control, the
-                five-and-half and diamond systems, and Korean patterns like
-                뒤돌리기 and 옆돌리기.
+                自动判分的三库开伦测验：母球控制、五点半球和钻石体系，还有뒤돌리기、옆돌리기这类韩式走位。
               </span>
             </li>
             <li>
-              <a href="./">Aiming, spin, and cue guide</a>
+              <a href="./">瞄准、杆法与球杆指南</a>
               <span class="site-links-desc">
-                How cue control and aiming work: fine versus coarse aim, shot
-                power, topspin, backspin, sidespin (English), and massé angle
-                shots. Press H or tap 𝑖 in the game to open the guide.
+                杆法控制和瞄准是怎么运作的：精细与快速瞄准、击球力度、高杆、低杆、左右塞（侧旋）和马瑟角度球。在游戏里按H或点𝑖即可打开指南。
               </span>
             </li>
           </ul>
 
-          <h2>Read</h2>
+          <h2>阅读</h2>
           <ul>
             <li>
-              <a href="./blog1">Why most pool games feel wrong</a>
+              <a href="./blog1">为什么大多数台球游戏手感不对</a>
               <span class="site-links-desc">
-                Why cushion behaviour and spin decide whether a pool game feels
-                real, and where most browser billiards fake it.
+                库边行为和旋转如何决定一款台球游戏是否真实，以及大多数网页台球在哪里作弊。
               </span>
             </li>
             <li>
-              <a href="./blog2">Clearing the line-up</a>
+              <a href="./blog2">终于清完一次摆球练习</a>
               <span class="site-links-desc">
-                A line-up drill finally cleared: cue-ball control, shot
-                selection and patience, with the layout linked so you can replay
-                it.
+                一次终于打成的高分摆球练习：母球控制、出杆选择和耐心，文中的球型可以点开重打。
               </span>
             </li>
             <li>
-              <a href="./blog3">Implementing Mathavan physics</a>
+              <a href="./blog3">实现Mathavan物理模型</a>
               <span class="site-links-desc">
-                How the Mathavan (2010) paper became a working numerical model —
-                restitution, energy loss and the code behind the bounce.
+                那篇Mathavan（2010）论文如何变成一个能跑的数值模型——恢复系数、能量损耗，以及反弹背后的代码。
               </span>
             </li>
             <li>
-              <a href="./blog4">High run, high break, clearances</a>
+              <a href="./blog4">连击、单杆最高分与清台</a>
               <span class="site-links-desc">
-                High runs, high breaks and clearances, and how to build them.
+                连击数、单杆最高分与清台，以及怎么把它们一点一点打出来。
               </span>
             </li>
           </ul>
 
-          <h2>Physics and maths</h2>
+          <h2>物理与数学</h2>
           <ul>
             <li>
-              <a href="./diagrams/three">Three-cushion physics diagrams</a>
+              <a href="./diagrams/three">三库开伦物理图解</a>
               <span class="site-links-desc"
-                >Shot lines plotted from the published ball–cushion research —
-                the Mathavan study of real snooker impacts.</span
+                >依照公开发表的球—库边研究画出的击球线路——即Mathavan对真实斯诺克撞击的研究。</span
               >
             </li>
             <li>
-              <a href="./diagrams/mathavan"
-                >Mathavan cushion model &amp; ball throw</a
-              >
+              <a href="./diagrams/mathavan">Mathavan库边模型与球的让点</a>
               <span class="site-links-desc">
-                Interactive graphs from the Mathavan high-speed-imaging study of
-                real snooker ball-cushion impacts, plus Alciatore cut-induced
-                ball-on-ball friction and throw effect.
+                来自Mathavan高速摄影实测的互动图表，研究真实斯诺克球撞库的过程，另附Alciatore的切球摩擦与让点效应。
               </span>
             </li>
             <li>
-              <a href="./diagrams/diamond">Three-cushion diamond system</a>
+              <a href="./diagrams/diamond">三库开伦钻石体系</a>
               <span class="site-links-desc">
-                Shot lines for two- and three-cushion paths, drawn straight on
-                the table.
+                两库与三库线路的击球线，直接画在球台上。
               </span>
             </li>
             <li>
-              <a href="./diagrams/stronge">Stronge ball-cushion model</a>
+              <a href="./diagrams/stronge">Stronge球—库边模型</a>
               <span class="site-links-desc">
-                The Stronge impact model, for how a ball rebounds off a
-                compliant cushion when it sticks and slips.
+                Stronge撞击模型，解释球撞上可压缩库边时在黏着与滑动两种状态下的反弹方式。
               </span>
             </li>
             <li>
-              <a href="./ww">Web Workers physics tuning</a>
+              <a href="./ww">Web Workers物理调参</a>
               <span class="site-links-desc">
-                Physics constants tuned by running simulations in parallel in
-                background Web Workers.
+                在后台Web Worker里并行跑模拟，用这种方式调校出的物理常量。
               </span>
             </li>
           </ul>
 
-          <h2>Other ways to play</h2>
+          <h2>其他玩法</h2>
           <ul>
             <li>
-              <a href="./lobby">Online Lobby</a>
+              <a href="./lobby.html">在线大厅</a>
               <span class="site-links-desc">
-                Central multiplayer hub featuring active arena tournaments, live
-                high breaks, online players to challenge, recent match history,
-                lobby chat, and game options.
+                联机对战的中心枢纽：正在进行的竞技场比赛、实时单杆最高分、可挑战的在线玩家、最近战绩、大厅聊天，以及各种游戏选项。
               </span>
             </li>
             <li>
-              <a href="./arena">Billiards arena and tournaments</a>
+              <a href="./arena">台球竞技场与比赛</a>
               <span class="site-links-desc">
-                Hourly mini arenas for nine-ball, eight-ball and snooker: join,
-                play under the clock and compare scores — free online
-                tournaments, no account needed.
+                9球、8球和斯诺克的每小时小型竞技场：加入、限时开打、比分数——免费在线比赛，无需账号。
               </span>
             </li>
             <li>
-              <a href="https://tailuge.itch.io/pool-speedrun"
-                >Speedrun challenge</a
-              >
+              <a href="https://tailuge.itch.io/pool-speedrun">极速清台挑战</a>
               <span class="site-links-desc">
-                Clear the table against the clock in this fast, browser-based
-                speedrun challenge.
+                在这个轻快的网页极速挑战里，和计时器比赛清台。
               </span>
             </li>
             <li>
-              <a href="./itch/itch-pool">Pool and 8-ball</a>
+              <a href="./itch/itch-pool">台球与8球</a>
               <span class="site-links-desc">
-                8-ball and 9-ball with realistic physics, multiplayer and
-                practice modes.
+                物理真实的8球和9球，带联机和对战练习模式。
               </span>
             </li>
             <li>
-              <a href="./itch/itch-three">Three-cushion carom</a>
+              <a href="./itch/itch-three">三库开伦</a>
               <span class="site-links-desc">
-                Three-cushion billiards on a table that plays long: a free,
-                no-install alternative to
+                在跑得开的长台球桌上打三库开伦：网页里免费、免安装，可替代
                 <a href="https://3ball.app/" target="_blank" rel="noopener"
                   >3ball.app</a
-                >,
+                >、
                 <a
                   href="https://www.casualarena.com/french-billiards"
                   target="_blank"
                   rel="noopener"
                   >Casual Arena</a
                 >
-                and
+                和
                 <a
                   href="https://billiards-arena.org/en/"
                   target="_blank"
                   rel="noopener"
                   >Billiards Arena</a
-                >
-                in the browser, to
+                >，也能替代桌面端的
                 <a href="https://www.carom3d.es/" target="_blank" rel="noopener"
                   >Carom3D</a
                 >
-                on the desktop, and to
+                和Steam上的
                 <a
                   href="https://store.steampowered.com/app/1657880/3Cushion_Masters/"
                   target="_blank"
                   rel="noopener"
                   >3Cushion Masters</a
-                >
-                on Steam.
+                >。
               </span>
             </li>
             <li>
-              <a href="./itch/itch-sagu">Korean four-ball (sagu)</a>
+              <a href="./itch/itch-sagu">韩式四球（sagu）</a>
               <span class="site-links-desc">
-                Korean four-ball (사구 / 4구), played to 30, 50 or 100 points.
+                韩式四球（사구 / 4구），可打到30分、50分或100分。
               </span>
             </li>
             <li>
-              <a href="./itch/itch-speedrun">Speedrun billiards</a>
+              <a href="./itch/itch-speedrun">极速台球</a>
               <span class="site-links-desc">
-                Race the clock across snooker and 9-ball positions — the
-                fast-paced variant that rewards quick position play.
+                在斯诺克和9球的球型上抢时间——这个快节奏变体奖励快速的走位。
               </span>
             </li>
             <li>
@@ -627,11 +690,10 @@
                 href="https://github.com/tailuge/tbilliards/releases/latest"
                 target="_blank"
                 rel="noopener"
-                >Desktop thin client — Windows, macOS, Linux</a
+                >桌面精简客户端——Windows、macOS、Linux</a
               >
               <span class="site-links-desc">
-                Download a lightweight desktop app wrapper for standalone play
-                on Windows, macOS, and Linux.
+                下载轻量桌面应用外壳，在Windows、macOS和Linux上独立游玩。
               </span>
             </li>
             <li>
@@ -639,34 +701,34 @@
                 href="https://github.com/tailuge/wbilliards/releases/latest"
                 target="_blank"
                 rel="noopener"
-                >Android app (APK)</a
+                >Android应用（APK）</a
               >
               <span class="site-links-desc">
-                Install on Android via direct
+                通过直接
                 <a
                   href="https://github.com/tailuge/wbilliards/releases/latest"
                   target="_blank"
                   rel="noopener"
-                  >APK download</a
-                >, or get updates through
+                  >下载APK</a
+                >装到Android上，或者通过
                 <a
                   href="https://apkpure.com/billiards/dev.tailuge.billiards"
                   target="_blank"
                   rel="noopener"
                   >APKPure</a
                 >
-                or
+                或
                 <a
                   href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tailuge/wbilliards"
                   target="_blank"
                   rel="noopener"
                   >Obtainium</a
-                >.
+                >获取更新。
               </span>
             </li>
           </ul>
 
-          <h2>Other languages</h2>
+          <h2>其他语言</h2>
           <ul>
             <li lang="ko">
               <h3>
@@ -751,7 +813,7 @@
             </li>
           </ul>
 
-          <h2>Mentions</h2>
+          <h2>相关提及</h2>
           <p>
             <a href="https://tailuge.github.io/">tailuge</a>,
             <a href="https://pbc-molbergen.de/Simulator.html">Molbergen</a>,
@@ -798,16 +860,19 @@
             <a href="https://damoang.net/lecture/11746">Damoang</a>
           </p>
 
-          <h2>Try</h2>
+          <h2>试试这些</h2>
           <p>
-            <a href="./?ruletype=eightball" rel="nofollow">8-ball</a>,
-            <a href="./?ruletype=nineball" rel="nofollow">9-ball</a>,
-            <a href="./?ruletype=threecushion" rel="nofollow">threecushion</a>,
-            <a href="./?ruletype=sagu" rel="nofollow">sagu</a>,
-            <a href="./?ruletype=snooker" rel="nofollow">snooker</a>,
-            <a href="./speedrun/">speedrun</a>, <a href="./exam/">exam</a>,
-            <a href="./reveal/">cards</a>, <a href="./map/">map</a>,
-            <a href="./map/kmap">kmap</a>, <a href="./challenge/">eat</a>
+            <a href="./?ruletype=eightball" rel="nofollow">8球</a>、
+            <a href="./?ruletype=nineball" rel="nofollow">9球</a>、
+            <a href="./?ruletype=threecushion" rel="nofollow">三库开伦</a>、
+            <a href="./?ruletype=sagu" rel="nofollow">四球</a>、
+            <a href="./?ruletype=snooker" rel="nofollow">斯诺克</a>、
+            <a href="./speedrun/">极速清台</a>、
+            <a href="./exam/">技术测验</a>、 <a href="./reveal/">翻图</a>、<a
+              href="./map/"
+              >地图</a
+            >、 <a href="./map/kmap">kmap</a>、
+            <a href="./challenge/">四球挑战</a>
           </p>
         </div>
       </details>
@@ -820,6 +885,88 @@
           navigator.serviceWorker.register("sw.js")
         })
       }
+    </script>
+    <script>
+      ;(() => {
+        const KEY = "locationCountry"
+        const input = document.getElementById("regionCode")
+        const autoBtn = document.getElementById("regionAuto")
+        const current = document.getElementById("regionCurrent")
+        const status = document.getElementById("regionStatus")
+        if (!input || !autoBtn || !current || !status) return
+
+        const fallback = {
+          ar: "SA", bg: "BG", ca: "ES", cs: "CZ", da: "DK", de: "DE",
+          el: "GR", en: "US", es: "ES", fi: "FI", fr: "FR", he: "IL",
+          hi: "IN", hr: "HR", hu: "HU", id: "ID", it: "IT", ja: "JP",
+          ko: "KR", ms: "MY", nl: "NL", no: "NO", pl: "PL", pt: "PT",
+          ro: "RO", ru: "RU", sk: "SK", sv: "SE", th: "TH", tr: "TR",
+          uk: "UA", vi: "VN", zh: "CN",
+        }
+        const valid = (v) =>
+          typeof v === "string" && /^[A-Za-z]{2}$/.test(v.trim())
+            ? v.trim().toUpperCase()
+            : null
+        const infer = () => {
+          const langs = navigator.languages?.length
+            ? [...navigator.languages]
+            : navigator.language
+              ? [navigator.language]
+              : []
+          for (const tag of langs) {
+            const parts = String(tag).split("-")
+            for (let i = 1; i < parts.length; i++) {
+              if (/^[A-Za-z]{2}$/.test(parts[i])) return parts[i].toUpperCase()
+            }
+            const code = fallback[parts[0].toLowerCase()]
+            if (code) return code
+          }
+          return "XX"
+        }
+        const flag = (code) =>
+          /^[A-Z]{2}$/.test(code)
+            ? String.fromCodePoint(
+                ...[...code].map((c) => c.charCodeAt(0) + 127397)
+              )
+            : "🏳"
+        const read = () => {
+          try {
+            return valid(localStorage.getItem(KEY))
+          } catch (_e) {
+            return null
+          }
+        }
+        const renderDisplay = () => {
+          const manual = read()
+          const code = manual || infer()
+          current.textContent = `${flag(code)} ${code}`
+          status.textContent = manual
+            ? `当前为手动设置：${flag(code)} ${code}（新对局生效）`
+            : `当前为自动推断：${flag(code)} ${code}。新对局生效。`
+        }
+
+        input.addEventListener("input", () => {
+          const code = valid(input.value)
+          try {
+            if (code) localStorage.setItem(KEY, code)
+            else localStorage.removeItem(KEY)
+          } catch (_e) {
+            /* storage unavailable */
+          }
+          renderDisplay()
+        })
+        autoBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(KEY)
+          } catch (_e) {
+            /* storage unavailable */
+          }
+          input.value = ""
+          renderDisplay()
+        })
+        input.value = read() || ""
+        renderDisplay()
+      })()
     </script>
   </body>
 </html>

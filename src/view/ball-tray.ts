@@ -1,5 +1,6 @@
 import { Container } from "../container/container"
 import { id } from "../utils/dom"
+import { t } from "../utils/i18n"
 
 interface ShotEntry {
   icon: string
@@ -83,9 +84,12 @@ export class BallTray {
     }
     const replayUri = this.container.linkFormatter.getReplayUri(state)
 
-    let label = "Shot"
+    let label = t("Shot")
     if (potCount > 0) {
-      label = `${potCount} pot${potCount > 1 ? "s" : ""}`
+      label =
+        potCount > 1
+          ? t("{count} pots", { count: potCount })
+          : t("{count} pot", { count: potCount })
     }
 
     const entry: ShotEntry = {
@@ -110,7 +114,7 @@ export class BallTray {
     const replayUri = this.container.linkFormatter.getReplayUri(breakData)
     const entry: ShotEntry = {
       icon: `(${score})`,
-      label: `break(${score})`,
+      label: t("break({score})", { score }),
       color: "#ffd700",
       replayUri,
       score,
@@ -134,7 +138,7 @@ export class BallTray {
     const replayUri = this.container.linkFormatter.getReplayUri(gameData)
     const entry: ShotEntry = {
       icon: "Ⓡ",
-      label: "Whole Game",
+      label: t("Whole Game"),
       color: "#ffffff",
       replayUri,
       isPot: true,
@@ -191,7 +195,7 @@ export class BallTray {
       !lastGroup.querySelector(".miss")
 
     const hiScoreHtml = entry.hiScoreUri
-      ? `<a href="${entry.hiScoreUri}" target="_blank" class="hi-score-pill" title="hi score">🏆</a>`
+      ? `<a href="${entry.hiScoreUri}" target="_blank" class="hi-score-pill" title="${t("hi score")}">🏆</a>`
       : ""
 
     const ballHtml = `

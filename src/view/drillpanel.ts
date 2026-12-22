@@ -6,6 +6,7 @@ import { Drill } from "../controller/rules/drill"
 import { previewShot } from "../model/previewshot"
 import { BallPos, ShotParams } from "../sensitivity"
 import { AnalysisSeed, buildModeUrl } from "../seedlink"
+import { t } from "../utils/i18n"
 
 const PREVIEW_DEBOUNCE = 0.15
 
@@ -34,7 +35,7 @@ export class DrillPanel {
   constructor(container: Container) {
     this.container = container
 
-    this.placeBallsBtn = this.createBtn("Place Balls")
+    this.placeBallsBtn = this.createBtn(t("Place Balls"))
     this.placeBallsBtn.addEventListener("click", () => {
       this.container.lastEventTime = performance.now()
       if (this.container.table.allStationary()) {
@@ -42,7 +43,7 @@ export class DrillPanel {
       }
     })
 
-    this.retryBtn = this.createBtn("Retry")
+    this.retryBtn = this.createBtn(t("Retry"))
     this.retryBtn.addEventListener("click", () => {
       this.container.lastEventTime = performance.now()
       const drill = this.container.rules as Drill
@@ -67,7 +68,7 @@ export class DrillPanel {
       }
     })
 
-    this.replayBtn = this.createBtn("Replay")
+    this.replayBtn = this.createBtn(t("Replay"))
     this.replayBtn.addEventListener("click", () => {
       this.container.lastEventTime = performance.now()
       const drill = this.container.rules as Drill
@@ -82,7 +83,7 @@ export class DrillPanel {
       )
     })
 
-    this.switchBallBtn = this.createBtn("Switch Ball")
+    this.switchBallBtn = this.createBtn(t("Switch Ball"))
     this.switchBallBtn.addEventListener("click", () => {
       this.container.lastEventTime = performance.now()
       const drill = this.container.rules as Drill
@@ -96,7 +97,7 @@ export class DrillPanel {
       table.cue.updateAimInput()
     })
 
-    this.previewBtn = this.createBtn("Preview")
+    this.previewBtn = this.createBtn(t("Preview"))
     this.previewBtn.addEventListener("click", () => {
       this.container.lastEventTime = performance.now()
       if (this.previewActive) {
@@ -113,11 +114,11 @@ export class DrillPanel {
         this.previewActive = true
         this.pendingPreview = false
         this.aimStableTime = 0
-        this.previewBtn.textContent = "Hide Preview"
+        this.previewBtn.textContent = t("Hide Preview")
       }
     })
 
-    this.analyseBtn = this.createBtn("Shot Analysis")
+    this.analyseBtn = this.createBtn(t("Shot Analysis"))
     this.analyseBtn.addEventListener("click", () => {
       const seed = this.captureSeed()
       if (!seed) return
@@ -201,7 +202,7 @@ export class DrillPanel {
     this.pendingPreview = false
     this.aimStableTime = 0
     this.previewAimSnapshot = null
-    this.previewBtn.textContent = "Preview"
+    this.previewBtn.textContent = t("Preview")
   }
 
   private runPendingPreview() {

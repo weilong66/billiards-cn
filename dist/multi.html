@@ -88,12 +88,9 @@
     </ul>
 
     <script>
-      const urlParams = new URLSearchParams(window.location.search)
-      const nonlocal = urlParams.has("nonlocal")
-      const wss =
-        window.location.hostname !== "localhost" || nonlocal
-          ? "wss://billiards-network.onrender.com"
-          : "ws://localhost"
+      const hostname = window.location.hostname
+      // Always use the relay deployed with this build. No third-party fallback.
+      const wss = `ws://${hostname === "::1" ? "localhost" : hostname}`
       const shotClock = urlParams.get("shotClock")
       const wssparam = `websocketserver=${wss}`
       const elts = document.getElementsByClassName("addwss")

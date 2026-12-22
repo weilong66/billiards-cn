@@ -1058,7 +1058,7 @@
         Bekijk de broncode op de
         <a href="https://github.com/tailuge/billiards">GitHub-projectpagina</a>
         en de ranglijst
-        <a href="https://scoreboard-tailuge.vercel.app/leaderboard">hier</a>.
+        <a href="/leaderboard">hier</a>.
       </p>
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics when list-style: none or display: flex/grid is applied, so these lists carry role="list" to restore them] -->
       <ul class="lang-list" role="list" aria-label="Andere talen">
@@ -1092,7 +1092,7 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/dutch", {
+      fetch("http://" + location.hostname + ":80/api/usage/dutch", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

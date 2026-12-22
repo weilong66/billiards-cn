@@ -157,8 +157,9 @@
   color: var(--notification-text-clr-main);
   font-size: var(--notification-size-l);
   font-weight: var(--notification-weight-heavy);
-  letter-spacing: 2px;
+  letter-spacing: 0.08em;
   text-transform: capitalize;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 25%);
 }
 
 .notification-subtext {

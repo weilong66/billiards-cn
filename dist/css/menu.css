@@ -33,8 +33,8 @@
 .menuButton {
   width: 100%;
   height: 68px;
-  border-radius: 6px;
-  border-width: 3px;
+  border-radius: 9px;
+  border-width: 1px;
   border-style: solid;
   border-color: var(--steel-rim) var(--steel-face) var(--steel-shade)
     var(--steel-face);
@@ -51,7 +51,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 1px 1px 0 rgb(0 0 0 / 40%);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 55%);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .menuButton svg {
@@ -82,17 +88,19 @@
 .menuItems {
   position: absolute;
   right: 0;
-  bottom: calc(100% + 1px);
+  bottom: calc(100% + 6px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 1px;
+  gap: 3px;
   width: 100%;
-  padding: 0;
+  padding: 4px;
   box-sizing: border-box;
-  background: transparent;
-  border-radius: 8px;
-  box-shadow: none;
+  background: rgb(18 22 20 / 88%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 11px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 55%);
   z-index: 3000;
 }
 
@@ -123,6 +131,17 @@
     var(--steel-lit) 45%,
     var(--steel-shade) 100%
   );
+  box-shadow:
+    0 4px 10px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 65%);
+  transform: translateY(-1px);
+}
+
+.menuButton:not(:disabled):active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 55%),
+    inset 0 1px 2px rgb(0 0 0 / 35%);
 }
 
 .menuDropdown > summary:focus-visible,

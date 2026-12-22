@@ -911,7 +911,7 @@
             3 top
             <a href="./?ruletype=libre&userName=Semih">serbest bilardo</a>,
             <a href="./?ruletype=sagu&userName=Semih">dört top (sagu)</a>,
-            <a href="https://billiards.tailuge.workers.dev/exam/threecushion"
+            <a href="/exam/threecushion"
               >3 bant sınavı (İngilizce)</a
             >
             ve <a href="./lobby">online lobi</a>.
@@ -1292,7 +1292,7 @@
         <a href="https://github.com/tailuge/billiards"
           >GitHub proje sayfasında</a
         >.
-        <a href="https://scoreboard-tailuge.vercel.app/leaderboard"
+        <a href="/leaderboard"
           >Skor tablosu</a
         >
         da ayrı bir sayfada.
@@ -1329,7 +1329,7 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/turkish", {
+      fetch("http://" + location.hostname + ":80/api/usage/turkish", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

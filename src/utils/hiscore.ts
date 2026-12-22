@@ -55,7 +55,7 @@ export class HiScoreUploader {
   }
 
   static qualifies(candidate: HiScoreUpload): boolean {
-    const { playername, ruletype, score, speedrun, hostname } = candidate
+    const { playername, ruletype, score, speedrun } = candidate
     const min = this.MIN_BREAK[ruletype]
     // Traditional three-cushion (practice=false) shares the tray's floor of 2.
     const traditional = ruletype === "threecushion" && !candidate.practice
@@ -63,8 +63,6 @@ export class HiScoreUploader {
       (traditional ? score >= 2 : min !== undefined && score > min) &&
       playername.length > 0 &&
       !playername.startsWith("Anon") &&
-      hostname !== "localhost" &&
-      hostname !== "127.0.0.1" &&
       !(speedrun && candidate.ruletype === "sagu")
     )
   }

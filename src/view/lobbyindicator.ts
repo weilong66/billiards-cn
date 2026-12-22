@@ -7,7 +7,7 @@ import {
 import { Session } from "../network/client/session"
 import { Rules } from "../controller/rules/rules"
 import { id } from "../utils/dom"
-import { LOBBY_URL } from "../network/client/constants"
+import { LOBBY_NCHAN_URL, LOBBY_URL } from "../network/client/constants"
 import { VERSION } from "../utils/version"
 import { NetworkLogger } from "../utils/network-logger"
 import { getRuleEmoji, ruleTypeMap } from "../utils/utils"
@@ -40,7 +40,7 @@ export class LobbyIndicator {
   private readonly ruleType: string
   private readonly tableSize: number
   private readonly freeAim: boolean
-  private static readonly NCHAN_URL = "https://billiards-network.onrender.com"
+  private static readonly NCHAN_URL = LOBBY_NCHAN_URL
   private readonly messagingUrl: string
   private currentTableId: string | null = null
   private readonly replayMode: boolean
@@ -78,12 +78,16 @@ export class LobbyIndicator {
     this.rules = rules
     this.replayMode = replayMode
     this.onChatMessage = onChatMessage
+    // Normalise both the explicit URL and the fallback the same way: ws:// must
+    // become http:// for the transport's POST publishes, wss:// becomes https://.
+    const sourceUrl = messagingUrl ?? LobbyIndicator.NCHAN_URL
     const isInsecure =
-      messagingUrl?.startsWith("ws://") || messagingUrl?.startsWith("http://")
+      sourceUrl.startsWith("ws://") || sourceUrl.startsWith("http://")
     const httpProtocol = isInsecure ? "http" : "https"
-    this.messagingUrl = messagingUrl
-      ? `${httpProtocol}://${messagingUrl.replace(/^(https?|wss?):\/\//, "")}`
-      : LobbyIndicator.NCHAN_URL
+    this.messagingUrl = `${httpProtocol}://${sourceUrl.replace(
+      /^(https?|wss?):\/\//,
+      ""
+    )}`
     this.isSpectator = Session.getInstance().spectator
     this.userName = Session.getInstance().playername || "Anon"
     this.tableSize = parseFloat(
@@ -411,7 +415,7 @@ export class LobbyIndicator {
     const entries = [...otherUsers.values()].sort()
 
     if (entries.length > 0) {
-      this.countElement.title = `Online:\n${entries.join("\n")}`
+      this.countElement.title = `${t("Online:")}\n${entries.join("\n")}`
     } else {
       this.countElement.removeAttribute("title")
     }

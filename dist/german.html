@@ -872,7 +872,7 @@
             >
             <a
               class="btn btn-secondary"
-              href="https://billiards.tailuge.workers.dev/exam/threecushion"
+              href="/exam/threecushion"
               >Dreiband-Prüfung</a
             >
             <a class="btn btn-secondary" href="./lobby">Online-Lobby</a>
@@ -1292,7 +1292,7 @@
         Den Quellcode findest du auf der
         <a href="https://github.com/tailuge/billiards">GitHub-Projektseite</a>.
         Wer die Punktzahlen sehen will, schaut in die
-        <a href="https://scoreboard-tailuge.vercel.app/leaderboard">Rangliste</a
+        <a href="/leaderboard">Rangliste</a
         >.
       </p>
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics when list-style: none or display: flex/grid is applied, so these lists carry role="list" to restore them] -->
@@ -1327,7 +1327,7 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/german", {
+      fetch("http://" + location.hostname + ":80/api/usage/german", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

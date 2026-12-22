@@ -8,15 +8,16 @@
  *
  * Locale selection order: `?locale=` query param (for testing and for sharing a
  * link in a given language), then the browser's preferred languages, then
- * English. Set `document.documentElement.lang` on load so assistive technology
- * announces the strings with the correct voice.
+ * Chinese. Chinese is the shipped default, so a visitor whose browser asks for
+ * a language we do not carry (French, German, ...) reads Simplified Chinese
+ * rather than English; an English-language browser still reads the English
+ * source strings, and `?locale=en` forces them for everyone else.
  *
- * Chinese ships as a single `zh` dictionary in Traditional characters: every
- * `zh-*` tag (zh-CN, zh-TW, zh-HK, zh-Hans, zh-Hant) matches on the language
- * subtag alone, so Simplified-browser visitors read Traditional too rather than
- * falling back to English. `zh-Hant` is advertised to the document so the
- * browser resolves Han-unified glyphs to Traditional forms instead of guessing
- * from the region.
+ * Chinese ships as a Simplified (`zh-Hans`) dictionary, the form used on the
+ * mainland, and every `zh-*` tag (zh-CN, zh-TW, zh-HK, zh-Hans, zh-Hant)
+ * matches on the language subtag alone. `zh-Hans` is advertised to the document
+ * so the browser resolves Han-unified glyphs to Simplified forms instead of
+ * guessing from the region.
  *
  * Japanese and Turkish use the billiards vocabulary players there actually
  * say, so loanwords stay loanwords: `ファウル`, `ボールインハンド`, `ブレイク`,
@@ -24,11 +25,102 @@
  * (ball in hand) in Turkish. Labels stay short rather than literal.
  */
 
-export const LOCALES = ["ko", "zh", "ja", "tr"] as const
+export const LOCALES = ["zh", "ko", "ja", "tr"] as const
 
 export type Locale = (typeof LOCALES)[number]
 
+/** Simplest locale we carry; also the fallback when the browser asks for a
+ * language the game does not ship. */
+const DEFAULT_LOCALE: Locale = "zh"
+
 const translations: Record<Locale, Record<string, string>> = {
+  // Simplified Chinese, in the vocabulary Chinese players use: 母球 (cue ball),
+  // 自由球 (ball in hand), 击球 (stroke), 单杆 (a run/break), 走位 (position).
+  zh: {
+    Hit: "击球",
+    // One phrase, so no line break: the button keeps its short label.
+    "Place\nBall": "摆母球",
+    "Back to Lobby": "返回大厅",
+    "Back to Arena": "返回赛场",
+    "Update map": "更新地图",
+    // Arena upload in flight: the button is inert until the result is sent.
+    "Uploading result…": "正在上传结果…",
+    "New Game": "再来一局",
+    Replay: "回放",
+    Rematch: "再战",
+    "Ball in hand": "自由球",
+    // Bot-mode info badge: the player breaks first.
+    "You first": "你先开球",
+    "Race to: {score}": "抢 {score} 分",
+    FOUL: "犯规",
+    "YOU WON": "你赢了",
+    "YOU LOST": "你输了",
+    "GAME OVER": "比赛结束",
+    "Concede Game": "认输",
+    "Replay Complete": "回放结束",
+    "Waiting for opponent to join": "等待对手加入",
+    Concede: "认输",
+    "Play on": "继续比赛",
+    "Declare win": "宣告胜利",
+    "Continue break": "继续击球",
+    "Update Deck": "更换牌组",
+    "Share replay link": "分享回放链接",
+    share: "分享",
+    upload: "上传",
+    "Break : {score}": "单杆：{score}",
+    "Open high break {score}": "查看最高单杆 {score}",
+    "Accept challenge": "接受挑战",
+    // HUD and scoreboard labels.
+    Break: "单杆",
+    "Break: {score}": "单杆：{score}",
+    Shot: "击球",
+    "{count} pot": "{count} 球入袋",
+    "{count} pots": "{count} 球入袋",
+    "break({score})": "单杆({score})",
+    "Whole Game": "整局回放",
+    "hi score": "最高单杆",
+    "Player 1": "玩家 1",
+    "Player 2": "玩家 2",
+    "Online:": "在线：",
+    "Score: {score}": "得分：{score}",
+    "Score: {score} (Avg: {avg} - {innings} inn)":
+      "得分：{score}（平均 {avg}，{innings} 杆）",
+    "{name}: {score} (Avg: {avg} - {innings} inn)":
+      "{name}：{score}（平均 {avg}，{innings} 杆）",
+    // Banner bodies.
+    "System error": "系统错误",
+    "please return to lobby": "请返回大厅",
+    "Playing vs 🦞 {name}": "对战 🦞 {name}",
+    "Target Reached": "已达目标分",
+    "Declare win or continue break": "可宣告胜利，或继续击球",
+    "Black respotted": "黑球重摆",
+    "Scores level — ball in hand from the D": "比分相同，D 区内自由球",
+    "Foul ({points} points)": "犯规（罚 {points} 分）",
+    "Cue ball potted": "母球落袋",
+    "No ball hit": "未碰到任何球",
+    "Wrong ball hit first": "先碰到了不该碰的球",
+    "No cushion after contact": "碰球后没有球碰库",
+    "8-ball pocketed on foul": "犯规时 8 号球落袋",
+    "Hitting the 8-ball first is a foul": "先碰 8 号球即为犯规",
+    "Wrong group hit first": "先碰到了对方的花色",
+    "Must hit 8-ball first": "必须先碰 8 号球",
+    "White potted": "白球落袋",
+    "Hit red instead of colour": "该打彩球却先碰到红球",
+    "Red potted instead of colour": "该打彩球却打进红球",
+    "Foul: Contacted the opponent's cue ball!": "犯规：碰到了对手的母球！",
+    "Foul: No ball hit": "犯规：未碰到任何球",
+    "Lostber 🦞": "被 🦞 打败",
+    "You conceded": "你已认输",
+    "game will end": "本局将结束",
+    "opponent will win": "对手将获胜",
+    // Practice table controls.
+    "Place Balls": "摆球",
+    Retry: "重试",
+    "Switch Ball": "换母球",
+    Preview: "预演",
+    "Hide Preview": "关闭预演",
+    "Shot Analysis": "击球分析",
+  },
   ko: {
     // Button labels are short by design. "Hit" is the shooting action; "Place
     // Ball" keeps the newline so the button still breaks across two lines.
@@ -80,51 +172,6 @@ const translations: Record<Locale, Record<string, string>> = {
     // Caption under the crossed swords in the lobby chip that tells an incoming
     // challenger to accept.
     "Accept challenge": "도전 수락",
-  },
-  // Traditional Chinese, in the vocabulary Taiwanese billiards players use:
-  // 母球 (cue ball), 自由球 (ball in hand), 出桿 (stroke), 單桿 (a break/run).
-  zh: {
-    Hit: "擊球",
-    // 擺球 is how Taiwanese players say "place a ball", so the label reads as
-    // one phrase and keeps no line break: split 放置 / 母球 reads like a caption
-    // and 放置 alone is stiffer than the billiards-native verb.
-    "Place\nBall": "擺母球",
-    "Back to Lobby": "返回大廳",
-    "Back to Arena": "返回球場",
-    "Uploading result…": "正在上傳結果…",
-    "New Game": "新對局",
-    Replay: "重播",
-    // 再戰 is the idiomatic challenge wording, and shorter than 再次對戰.
-    Rematch: "再戰",
-    "Ball in hand": "自由球",
-    // Bot-mode info badge: the player breaks first.
-    "You first": "你先攻",
-    // Points-race length, in the "搶 N 分" (race to N) style.
-    "Race to: {score}": "搶 {score} 分",
-    FOUL: "犯規",
-    "YOU WON": "勝利",
-    "YOU LOST": "落敗",
-    "GAME OVER": "比賽結束",
-    // Conceding is 認輸 (admitting defeat); the confirmation button reuses it.
-    "Concede Game": "認輸",
-    "Replay Complete": "重播結束",
-    "Waiting for opponent to join": "等待對手加入",
-    Concede: "認輸",
-    "Play on": "繼續比賽",
-    // Three-cushion break prompt: stop and take the win, or carry the run on.
-    "Declare win": "宣告勝利",
-    "Continue break": "繼續出桿",
-    // Reveal (card game) game over.
-    "Update Deck": "更換牌組",
-    "Share replay link": "分享重播連結",
-    share: "分享",
-    upload: "上傳",
-    // High-break banner: 單桿 is the carom/snooker term for a single run.
-    "Break : {score}": "單桿：{score}",
-    "Open high break {score}": "查看最高單桿 {score}",
-    // Caption under the crossed swords in the lobby chip that tells an incoming
-    // challenger to accept.
-    "Accept challenge": "接受挑戰",
   },
   ja: {
     Hit: "撞く",
@@ -199,8 +246,8 @@ const translations: Record<Locale, Record<string, string>> = {
 }
 
 // Document language, when the locale code alone is too coarse for the browser
-// to pick the right script: `zh` is Traditional here, so advertise `zh-Hant`.
-const HTML_LANG: Partial<Record<Locale, string>> = { zh: "zh-Hant" }
+// to pick the right script: `zh` is Simplified here, so advertise `zh-Hans`.
+const HTML_LANG: Partial<Record<Locale, string>> = { zh: "zh-Hans" }
 
 function fromTag(tag: string | undefined | null): Locale | undefined {
   if (!tag) return undefined
@@ -219,16 +266,37 @@ function fromBrowser(): Locale | undefined {
   return undefined
 }
 
+/** True when the browser asks for English, which needs no dictionary. */
+function browserPrefersEnglish(): boolean {
+  const tags = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language]
+  return tags.some((tag) => tag?.toLowerCase().split("-")[0] === "en")
+}
+
 let resolved: Locale | undefined
 
-/** Current locale, or undefined when English is in use. */
+/**
+ * Current locale; undefined while English is in use.
+ *
+ * An unresolved locale is re-checked on every call: English is represented by
+ * `undefined`, so a page that lands on `?locale=` before the query settles (or
+ * a test that swaps the URL) is still read correctly. Only a resolved locale is
+ * memoised.
+ */
 export function currentLocale(): Locale | undefined {
   if (resolved === undefined) {
     const requested = new URLSearchParams(location.search).get("locale")
     // An explicit ?locale= is authoritative: one we do not ship resolves to
     // English rather than silently falling back to the browser language, which
-    // would make the result depend on the visitor's OS.
-    resolved = requested ? fromTag(requested) : fromBrowser()
+    // would make the result depend on the visitor's OS. `?locale=en` is the
+    // documented way to read the English source strings.
+    if (requested) {
+      resolved = fromTag(requested)
+    } else {
+      resolved =
+        fromBrowser() ?? (browserPrefersEnglish() ? undefined : DEFAULT_LOCALE)
+    }
   }
   return resolved
 }
@@ -247,6 +315,52 @@ export function t(
   return template.replace(/\{(\w+)\}/g, (match, name) =>
     name in params ? String(params[name]) : match
   )
+}
+
+/**
+ * Sentences that carry a score or a name. A banner body is built locally but
+ * also broadcast to the opponent, so it travels as an English source string
+ * with its values already filled in ("Foul (4 points)"); these patterns map
+ * such a string back onto its template so it can be translated for the reader.
+ * Longer shapes come first so "Score: 12 (Avg: 1.5 - 8 inns)" is not taken for
+ * the bare "Score: 12" form.
+ */
+const PATTERNS: { re: RegExp; key: string; names: string[] }[] = [
+  {
+    re: /^Foul \((\d+) points?\)$/,
+    key: "Foul ({points} points)",
+    names: ["points"],
+  },
+  {
+    re: /^(.+): (-?[\d.]+) \(Avg: ([\d.]+) - (\d+) inns?\)$/,
+    key: "{name}: {score} (Avg: {avg} - {innings} inn)",
+    names: ["name", "score", "avg", "innings"],
+  },
+  {
+    re: /^Score: (-?[\d.]+) \(Avg: ([\d.]+) - (\d+) inns?\)$/,
+    key: "Score: {score} (Avg: {avg} - {innings} inn)",
+    names: ["score", "avg", "innings"],
+  },
+  { re: /^Score: (-?[\d.]+)$/, key: "Score: {score}", names: ["score"] },
+  {
+    re: /^Playing vs 🦞 (.+)$/,
+    key: "Playing vs 🦞 {name}",
+    names: ["name"],
+  },
+]
+
+/** Translate banner text, parametric sentences included. */
+export function localize(text: string): string {
+  for (const { re, key, names } of PATTERNS) {
+    const match = re.exec(text)
+    if (!match) continue
+    const params: Record<string, string> = {}
+    names.forEach((name, index) => {
+      params[name] = match[index + 1]
+    })
+    return t(key, params)
+  }
+  return t(text)
 }
 
 if (typeof document !== "undefined") {

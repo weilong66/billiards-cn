@@ -128,6 +128,12 @@ describe("HiScoreUploader", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1)
   })
 
+  it("uploads on localhost so the local relay can build a board", () => {
+    HiScoreUploader.upload(candidate({ hostname: "localhost" }))
+
+    expect(mockFetch).toHaveBeenCalledTimes(1)
+  })
+
   const blocked: [string, Partial<HiScoreUpload>][] = [
     ["snooker at the threshold", { score: 15 }],
     [
@@ -150,8 +156,6 @@ describe("HiScoreUploader", () => {
     ["the Anon fallback", { playername: "Anon" }],
     ["an Anon-prefixed name", { playername: "Anon-EN" }],
     ["an empty name", { playername: "" }],
-    ["localhost", { hostname: "localhost" }],
-    ["loopback", { hostname: "127.0.0.1" }],
     [
       "reveal",
       { ruletype: "reveal", score: 147, url: hiScoreUri("reveal", 147) },

@@ -41,30 +41,30 @@ describe("i18n", () => {
       expect(t("Waiting for opponent to join")).toBe("상대 입장 대기 중")
       expect(document.documentElement.lang).toBe("ko")
 
-      // Chinese ships one Traditional dictionary. Every `zh-*` tag resolves to
-      // it, so Simplified-browser visitors get Traditional characters rather
-      // than English, and the document advertises `zh-Hant` so the browser
-      // picks Traditional glyphs instead of guessing from the region.
+      // Chinese ships as one Simplified dictionary. Every `zh-*` tag resolves
+      // to it, so Traditional-browser visitors read Simplified rather than
+      // English, and the document advertises `zh-Hans` so the browser picks
+      // Simplified glyphs instead of guessing from the region.
       globalThis.history.replaceState({}, "", "?locale=zh")
-      expect(loadI18n().t("Hit")).toBe("擊球")
-      expect(loadI18n().t("Place\nBall")).toBe("擺母球")
-      expect(loadI18n().t("FOUL")).toBe("犯規")
-      expect(loadI18n().t("YOU WON")).toBe("勝利")
-      expect(loadI18n().t("Race to: {score}", { score: 20 })).toBe("搶 20 分")
-      expect(loadI18n().t("Break : {score}", { score: 3 })).toBe("單桿：3")
-      expect(document.documentElement.lang).toBe("zh-Hant")
+      expect(loadI18n().t("Hit")).toBe("击球")
+      expect(loadI18n().t("Place\nBall")).toBe("摆母球")
+      expect(loadI18n().t("FOUL")).toBe("犯规")
+      expect(loadI18n().t("YOU WON")).toBe("你赢了")
+      expect(loadI18n().t("Race to: {score}", { score: 20 })).toBe("抢 20 分")
+      expect(loadI18n().t("Break : {score}", { score: 3 })).toBe("单杆：3")
+      expect(document.documentElement.lang).toBe("zh-Hans")
 
       for (const tag of ["zh-TW", "zh-HK", "zh-CN", "zh-Hans"]) {
         globalThis.history.replaceState({}, "", `?locale=${tag}`)
         expect(loadI18n().t("Ball in hand")).toBe("自由球")
-        expect(document.documentElement.lang).toBe("zh-Hant")
+        expect(document.documentElement.lang).toBe("zh-Hans")
       }
 
-      // Browser detection strips the region the same way, so a Simplified
-      // OS preference (zh-CN) still reads Traditional rather than English.
+      // Browser detection strips the region the same way, so a Traditional OS
+      // preference (zh-TW) still reads Simplified rather than English.
       globalThis.history.replaceState({}, "", "?")
-      setLanguages(["zh-CN", "en-US"])
-      expect(loadI18n().t("YOU LOST")).toBe("落敗")
+      setLanguages(["zh-TW", "en-US"])
+      expect(loadI18n().t("YOU LOST")).toBe("你输了")
 
       // Unsupported explicit locale resolves to English rather than to the
       // browser language, so the result does not depend on the visitor's OS.
@@ -76,9 +76,22 @@ describe("i18n", () => {
       setLanguages(["ko-KR", "en-US"])
       expect(loadI18n().t("Hit")).toBe("공치기")
 
+      // Chinese is the shipped default: a browser asking for a language the
+      // game does not carry gets Simplified Chinese, not English.
+      globalThis.history.replaceState({}, "", "?")
+      setLanguages(["fr-FR", "de-DE"])
+      expect(loadI18n().t("Hit")).toBe("击球")
+
+      // An English-language browser reads the English source strings, which
+      // keeps the dictionaries honest about what still needs translating.
       globalThis.history.replaceState({}, "", "?")
       setLanguages(["en-US"])
       expect(loadI18n().t("Hit")).toBe("Hit")
+
+      // `?locale=en` forces English for any browser.
+      globalThis.history.replaceState({}, "", "?locale=en")
+      expect(loadI18n().t("Hit")).toBe("Hit")
+      expect(document.documentElement.lang).toBe("en")
     } finally {
       globalThis.history.replaceState({}, "", originalSearch || "?")
     }

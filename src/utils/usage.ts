@@ -1,3 +1,5 @@
+import { ARENA_BASE_URL } from "../network/client/constants"
+
 export function logusage(key: string = "game") {
   if (
     globalThis.location.hostname === "localhost" ||
@@ -7,7 +9,7 @@ export function logusage(key: string = "game") {
     return
   }
 
-  const url = `https://billiards-network.onrender.com/api/usage/${key}`
+  const url = `${ARENA_BASE_URL}/api/usage/${key}`
 
   fetch(url, {
     method: "PUT",

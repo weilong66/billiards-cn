@@ -1405,7 +1405,7 @@
         <a href="fit/research-japanese">ショット分析のページ</a
         >に、東京のビリヤード場ガイドは
         <a href="map/">東京マップ</a>に、リーダーボードは
-        <a href="https://scoreboard-tailuge.vercel.app/leaderboard">こちら</a
+        <a href="/leaderboard">こちら</a
         >にあります。
       </p>
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics when list-style: none or display: flex/grid is applied, so these lists carry role="list" to restore them] -->
@@ -1440,7 +1440,7 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/japanese", {
+      fetch("http://" + location.hostname + ":80/api/usage/japanese", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

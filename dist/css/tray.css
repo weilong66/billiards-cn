@@ -7,10 +7,12 @@
   height: 30px;
   display: flex;
   align-items: center;
-  background: rgb(0 0 0 / 40%);
-  border-radius: 0 0 8px 8px;
+  background: rgb(12 16 15 / 62%);
+  backdrop-filter: blur(8px);
+  border-radius: 0 0 12px 12px;
   border: 1px solid rgb(255 255 255 / 15%);
   border-top: none;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 40%);
   z-index: 1500;
   overflow: hidden;
   pointer-events: auto;
@@ -52,7 +54,11 @@
   color: white;
   text-shadow: 1px 1px 0 rgb(0 0 0 / 100%);
   pointer-events: none;
-  gap: 12px;
+  gap: 14px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: rgb(12 16 15 / 40%);
+  backdrop-filter: blur(4px);
   z-index: 1501;
 }
 
@@ -98,8 +104,13 @@
 .break-group {
   display: flex;
   align-items: center;
-  background: rgb(255 255 255 / 10%);
-  padding: 0 3px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 16%),
+    rgb(255 255 255 / 6%)
+  );
+  border: 1px solid rgb(255 255 255 / 12%);
+  padding: 0 4px;
   border-radius: 12px;
   height: 22px;
   gap: 1px;

@@ -1,4 +1,5 @@
 import { id } from "../utils/dom"
+import { t } from "../utils/i18n"
 
 export class Hud {
   p1Element: HTMLElement | null
@@ -44,7 +45,7 @@ export class Hud {
     this.setText(this.middleElement, "")
     if (score > 0 && this.breakElement) {
       this.breakElement.textContent = ""
-      this.breakElement.appendChild(document.createTextNode("Break"))
+      this.breakElement.appendChild(document.createTextNode(t("Break")))
       this.breakElement.appendChild(document.createElement("br"))
       this.breakElement.appendChild(document.createTextNode(score.toString()))
     } else {
@@ -104,7 +105,7 @@ export class Hud {
     }
 
     if (b > 0) {
-      this.setText(this.breakElement, `Break: ${b}`)
+      this.setText(this.breakElement, t("Break: {score}", { score: b }))
     }
   }
 }

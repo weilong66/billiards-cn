@@ -6,6 +6,7 @@ import { Session } from "./session"
 import { gameOverButtons } from "../../utils/gameover"
 import { t } from "../../utils/i18n"
 import { VERSION } from "../../utils/version"
+import { getLocationCountry } from "../../utils/country"
 import { NotificationHighBreak } from "../../view/notification"
 
 export interface MatchResult {
@@ -26,6 +27,7 @@ export interface MatchResult {
   berserk?: boolean
   club?: string
   card?: string
+  locationCountry?: string
 }
 
 export class MatchResultHelper {
@@ -287,12 +289,16 @@ export class MatchResultHelper {
         const score = Session.getInstance().myScore()
         const totalInnings = stats.whiteInnings + stats.yellowInnings
         const avg = this.formatAverage(score, totalInnings)
-        return `Score: ${score} (Avg: ${avg} - ${totalInnings} inn)`
+        return t("Score: {score} (Avg: {avg} - {innings} inn)", {
+          score,
+          avg,
+          innings: totalInnings,
+        })
       } else {
         const { p1, p2 } = Session.getInstance().orderedScoresForHud()
         const names = Session.getInstance().orderedNamesForHud()
-        const p1Name = names.p1Name || "Player 1"
-        const p2Name = names.p2Name || "Player 2"
+        const p1Name = names.p1Name || t("Player 1")
+        const p2Name = names.p2Name || t("Player 2")
 
         const p1Innings = stats.whiteInnings
         const p2Innings = stats.yellowInnings
@@ -301,14 +307,25 @@ export class MatchResultHelper {
         const p2Avg = this.formatAverage(p2, p2Innings)
 
         return (
-          `${p1Name}: ${p1} (Avg: ${p1Avg} - ${p1Innings} inn)\n` +
-          `${p2Name}: ${p2} (Avg: ${p2Avg} - ${p2Innings} inn)`
+          t("{name}: {score} (Avg: {avg} - {innings} inn)", {
+            name: p1Name,
+            score: p1,
+            avg: p1Avg,
+            innings: p1Innings,
+          }) +
+          "\n" +
+          t("{name}: {score} (Avg: {avg} - {innings} inn)", {
+            name: p2Name,
+            score: p2,
+            avg: p2Avg,
+            innings: p2Innings,
+          })
         )
       }
     }
 
     if (container.isSinglePlayer) {
-      return `Score: ${Session.getInstance().myScore()}`
+      return t("Score: {score}", { score: Session.getInstance().myScore() })
     }
 
     const { p1, p2 } = Session.getInstance().orderedScoresForHud()
@@ -359,6 +376,7 @@ export class MatchResultHelper {
 
     result.version = VERSION
     result.userAgent = navigator?.userAgent
+    result.locationCountry = getLocationCountry()
 
     if (session.tournamentId) {
       result.arenaId = session.tournamentId

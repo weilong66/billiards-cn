@@ -87,7 +87,7 @@ export default tseslint.config(
     // They are not modules loaded by the app, so the browser globals do not
     // apply; they get the Node ones instead.
     name: 'billiards/node-scripts',
-    files: ["test/**/*.mjs"],
+    files: ["test/**/*.mjs", "tools/**/*.mjs"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -101,6 +101,16 @@ export default tseslint.config(
         clearTimeout: "readonly",
         Buffer: "readonly",
       },
+    },
+  },
+  {
+    // The local relay is a single-file dev server: one flat request router and
+    // an intentionally permissive CORS policy (localhost-only, no credentials).
+    name: 'billiards/tool-scripts',
+    files: ["tools/**/*.mjs"],
+    rules: {
+      "sonarjs/cognitive-complexity": "off",
+      "sonarjs/cors": "off",
     },
   },
 );

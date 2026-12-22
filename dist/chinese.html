@@ -1044,7 +1044,7 @@
         本遊戲為基於學術論文中球體力學模型自研WebGL物理引擎的開源專案。
         原始碼請見
         <a href="https://github.com/tailuge/billiards">GitHub專案頁面</a>，
-        排行榜請見<a href="https://scoreboard-tailuge.vercel.app/leaderboard"
+        排行榜請見<a href="/leaderboard"
           >這裡</a
         >。
       </p>
@@ -1078,7 +1078,7 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/chinese", {
+      fetch("http://" + location.hostname + ":80/api/usage/chinese", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

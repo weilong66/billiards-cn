@@ -1,11 +1,12 @@
 import { Container } from "../container/container"
 import { Session } from "../network/client/session"
 import { ReplayEncoder } from "../utils/replay-encoder"
+import { SCOREBOARD_BASE_URL } from "../network/client/constants"
 
 export class LinkFormatter {
   container: Container
   replayUrl: string = ""
-  hiScoreUrl = "https://scoreboard-tailuge.vercel.app/hiscore.html"
+  hiScoreUrl = `${SCOREBOARD_BASE_URL}/hiscore.html`
 
   constructor(container: Container) {
     this.container = container

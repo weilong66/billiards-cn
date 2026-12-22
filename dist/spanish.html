@@ -865,7 +865,7 @@
             >
             <a
               class="btn btn-secondary"
-              href="https://billiards.tailuge.workers.dev/exam/threecushion"
+              href="/exam/threecushion"
               >Examen de Tres Bandas</a
             >
           </div>
@@ -1042,7 +1042,7 @@
 
         <p class="practice-line">
           ¿Ya tienes la mecánica? Mide tu nivel en el
-          <a href="https://billiards.tailuge.workers.dev/exam/threecushion"
+          <a href="/exam/threecushion"
             >examen de tres bandas</a
           >.
         </p>
@@ -1203,7 +1203,7 @@
           >página del proyecto en GitHub</a
         >
         y la clasificación global
-        <a href="https://scoreboard-tailuge.vercel.app/leaderboard">aquí</a>.
+        <a href="/leaderboard">aquí</a>.
       </p>
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics when list-style: none or display: flex/grid is applied, so these lists carry role="list" to restore them] -->
       <ul class="lang-list" role="list" aria-label="Otros idiomas">
@@ -1237,14 +1237,14 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/spanish", {
+      fetch("http://" + location.hostname + ":80/api/usage/spanish", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})
 
       try {
         const ref = new URL(document.referrer)
-        fetch("https://billiards-network.onrender.com/api/referrer", {
+        fetch("http://" + location.hostname + ":80/api/referrer", {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Billiards Arena</title>
+    <title>台球竞技场</title>
     <meta
       name="description"
       content="Free hourly billiards arenas for nine-ball, eight-ball and snooker. Join, play under the clock, compare scores and climb the leaderboard — no account needed."
     />
     <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://billiards.tailuge.workers.dev/arena" />
+    <link rel="canonical" href="/arena" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -143,193 +143,193 @@
     </style>
   </head>
   <body>
-    <h1 hidden>Billiards Arena</h1>
+    <h1 hidden>台球竞技场</h1>
     <arena-app></arena-app>
 
-    <nav class="site-links" aria-label="Billiards pages">
+    <nav class="site-links" aria-label="台球页面">
       <details class="site-links-more">
-        <summary>Thanks for playing on tailuge/billiards</summary>
+        <summary>感谢游玩 tailuge/billiards</summary>
 
         <div class="site-links-panel">
-          <h2>Play</h2>
+          <h2>开始游戏</h2>
           <ul>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?practice=true"
-                >Nine ball</a
+              <a href="/?practice=true"
+                >九号球</a
               >
-              make a break and share replay link with friends
+              开球并与朋友分享回放链接
             </li>
             <li>
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;lod=4"
-                >Three cushion billiards</a
+                href="/?ruletype=threecushion&amp;lod=4"
+                >三库开伦</a
               >
-              the ultimate test of physics and player (average on both counts).
-              You need the
+              对物理与玩家的终极考验（两者平均水平都如此）。
+              你需要
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=threecushion&amp;practice=true"
-                >beginner mode</a
+                href="/?ruletype=threecushion&amp;practice=true"
+                >新手模式</a
               >. Try the
               <a
                 href="https://velikodimov.github.io/billiards/dist/index.html?ruletype=threecushion&amp;practice&amp;drill"
-                >practice mode</a
+                >练习模式</a
               >
-              to drill specific shots.
+              来专门练习特定球型。
             </li>
             <li>
-              <a href="https://billiards.tailuge.workers.dev/?ruletype=sagu"
-                >Sagu</a
+              <a href="/?ruletype=sagu"
+                >四球</a
               >
-              Korean four-ball carom game. Try
+              韩式四球开伦游戏。试试
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=sagu&amp;tableSize=5"
-                >sagu on a 5ft table</a
+                href="/?ruletype=sagu&amp;tableSize=5"
+                >5 英尺球桌上的四球</a
               >.
             </li>
             <li>
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=snooker&amp;lod=4&amp;tableSize=12"
-                >Snooker</a
+                href="/?ruletype=snooker&amp;lod=4&amp;tableSize=12"
+                >斯诺克</a
               >
-              we await the first 147 submission to the leaderboard.
+              我们期待排行榜上出现第一个满分杆 147。
             </li>
             <li>
               <a
-                href="https://billiards.tailuge.workers.dev/?ruletype=eightball&amp;lod=4"
-                >8-Ball</a
+                href="/?ruletype=eightball&amp;lod=4"
+                >八号球</a
               >
-              try it in Hi-Res mode!
+              试试高分辨率模式！
             </li>
             <li>
-              Play vs the
-              <a href="https://billiards.tailuge.workers.dev/?bot=ClawBreak"
+              挑战
+              <a href="/?bot=ClawBreak"
                 >Claw</a
               >
-              and
-              <a href="https://billiards.tailuge.workers.dev/?bot=TheFarJaw"
+              和
+              <a href="/?bot=TheFarJaw"
                 >TheFarJaw</a
               >.
             </li>
             <li>
               Try
-              <a href="https://billiards.tailuge.workers.dev/lobby"
-                >Multiplayer online</a
+              <a href="/lobby"
+                >在线多人</a
               >
-              pool lobby.
+              台球大厅。
             </li>
             <li>
-              Try to get on the leaderboard of highest
-              <a href="https://scoreboard-tailuge.vercel.app/leaderboard"
-                >breaks</a
+              努力登上最高
+              <a href="/leaderboard"
+                >单杆得分</a
               >
-              hosted on Vercel.
+              排行榜（由 Vercel 托管）。
             </li>
             <li>
-              Inspect physics and tweak constants using
+              用以下工具查看物理参数并调整常量：
               <a
                 href="https://tailuge.github.io/billiards/dist/diagrams/diagrams"
-                >diagrams</a
+                >图表</a
               >.
             </li>
             <li>
-              Set up trick shots and
-              <a href="https://billiards.tailuge.workers.dev/practice"
-                >practice</a
+              设置花式球型并
+              <a href="/practice"
+                >练习</a
               >.
             </li>
             <li>
-              Tune three cushion
+              调整三库开伦
               <a href="https://tailuge.github.io/billiards/dist/diagrams/three"
-                >physics</a
+                >物理</a
               >
-              and
+              和
               <a href="https://tailuge.github.io/billiards/dist/fit/viewer"
-                >optimise</a
+                >优化</a
               >
-              parameters.
+              参数。
             </li>
             <li>
-              Parallel
+              并行
               <a href="https://tailuge.github.io/billiards/dist/fit/common"
-                >parameter</a
+                >参数</a
               >
-              tuning using
+              调优，使用
               <a href="https://tailuge.github.io/billiards/dist/ww"
                 >Web Workers</a
               >.
             </li>
             <li>
-              Three cushion trainer and
+              三库开伦训练器与
               <a
                 href="https://velikodimov.github.io/billiards/dist/index.html?ruletype=threecushion&amp;practice&amp;drill"
-                >sensitivity analysis</a
+                >敏感度分析</a
               >
-              from an excellent
-              <a href="https://github.com/velikodimov/billiards">fork</a>
-              of this project.
+              来自一个优秀的
+              <a href="https://github.com/velikodimov/billiards">分支</a>
+              项目的分支。
             </li>
             <li>
-              Another great fork for
+              另一个很棒的分支：
               <a
                 href="https://gameland.altervista.org/italian_billiards/lobby.html"
-                >Italian 5 pin</a
+                >意大利五球</a
               >.
             </li>
             <li>
-              Generate SVG and PNG
+              生成 SVG 和 PNG
               <a
-                href="https://billiards.tailuge.workers.dev/diagrams/export?ruletype=threecushion&amp;init=%5B0.12664656341075897%2C-0.566656768321991%2C-0.8321752548217773%2C0.6028573513031006%2C0.2764659821987152%2C0.1675983965396881%5D&amp;initShot=%7B%22cueBallId%22%3A0%2C%22angle%22%3A1.2879289388656616%2C%22power%22%3A2.619999885559082%2C%22offset%22%3A%7B%22x%22%3A-0.28158292174339294%2C%22y%22%3A0.35101431608200073%7D%2C%22elevation%22%3A0%7D"
-                >diagrams</a
+                href="/diagrams/export?ruletype=threecushion&amp;init=%5B0.12664656341075897%2C-0.566656768321991%2C-0.8321752548217773%2C0.6028573513031006%2C0.2764659821987152%2C0.1675983965396881%5D&amp;initShot=%7B%22cueBallId%22%3A0%2C%22angle%22%3A1.2879289388656616%2C%22power%22%3A2.619999885559082%2C%22offset%22%3A%7B%22x%22%3A-0.28158292174339294%2C%22y%22%3A0.35101431608200073%7D%2C%22elevation%22%3A0%7D"
+                >图表</a
               >
-              of shots for blog posts.
+              用于博客文章的击球图示。
             </li>
             <li>
-              Race again the clock to clear the table in a
-              <a href="https://billiards.tailuge.workers.dev/speedrun/"
-                >speedrun</a
+              与时间赛跑，在限时内清台：
+              <a href="/speedrun/"
+                >极速清台</a
               >.
             </li>
             <li>
-              Customise your
-              <a href="https://billiards.tailuge.workers.dev/cue">cue</a>
-              and
-              <a href="https://billiards.tailuge.workers.dev/wall">emblem</a>
-              for other players to see
+              自定义你的
+              <a href="/cue">球杆</a>
+              和
+              <a href="/wall">徽章</a>
+              让其他玩家看到
             </li>
             <li>
-              Sit a hand curated
-              <a href="https://billiards.tailuge.workers.dev/exam/">exam</a>
-              to assess your level of play.
+              参加精心设计的
+              <a href="/exam/">测验</a>
+              来评估你的水平。
             </li>
             <li>
-              Invite friends and play to win as many games as you can in 30 mins
+              邀请朋友，在 30 分钟内尽可能多地赢下比赛
               in
-              <a href="https://billiards.tailuge.workers.dev/arena"
-                >hourly arenas</a
+              <a href="/arena"
+                >限时竞技场</a
               >
-              (<a href="https://lichess.org/">lichess.org</a> style)
+              (<a href="https://lichess.org/">lichess.org</a> 风格）
             </li>
           </ul>
 
-          <h2>Features</h2>
+          <h2>功能特性</h2>
           <ul>
-            <li>Backspin, sidespin and cushion bounces well modeled.</li>
-            <li>Record and playback breaks.</li>
-            <li>Two player online mode with nchan nginx server.</li>
-            <li>Nine ball, snooker, three cushion and Sagu billiards rules.</li>
+            <li>精确模拟了缩杆、塞球和库边反弹。</li>
+            <li>录制并回放单杆击球。</li>
+            <li>基于 nchan nginx 服务器的双人在线模式。</li>
+            <li>支持九号球、斯诺克、三库开伦和四球规则。</li>
             <li>
-              Presentation using WebGL in any modern browser on mobile, linux,
-              mac or windows.
+              通过 WebGL 在手机、Linux、Mac 或 Windows 的
+              任意现代浏览器中呈现。
             </li>
             <li>
-              Deploys to GitHub Pages, Vercel and Render with GitHub Actions.
+              通过 GitHub Actions 部署到 GitHub Pages、Vercel 和 Render。
             </li>
             <li>
-              Runs on and was developed mostly on a potato e.g. Raspberry Pi 4.
+              可在低性能设备（如树莓派 4）上运行，且主要在其上开发。
             </li>
           </ul>
 
-          <h2>Elsewhere</h2>
+          <h2>其他平台</h2>
           <p class="site-links-links">
             <a
               href="https://forums.azbilliards.com/threads/open-source-three-cushion-simulator.587516/"

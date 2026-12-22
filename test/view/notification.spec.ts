@@ -59,8 +59,8 @@ describe("Notification", () => {
       })
 
       const element = document.getElementById("notification")
-      expect(element?.innerHTML).toContain("勝利")
-      expect(element?.innerHTML).toContain("返回大廳")
+      expect(element?.innerHTML).toContain("你赢了")
+      expect(element?.innerHTML).toContain("返回大厅")
       expect(element?.innerHTML).not.toContain("Back to Lobby")
       // The action stays English so the click handler still matches.
       expect(element?.innerHTML).toContain('data-notification-action="lobby"')

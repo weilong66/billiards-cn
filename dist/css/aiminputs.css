@@ -277,10 +277,14 @@ angle-input .butt {
   border-radius: 6px;
   border-width: 4px;
   font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   user-select: none;
   box-sizing: border-box;
   padding: 0;
-  box-shadow: 1px 1px 0 rgb(0 0 0 / 40%);
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 60%);
 }
 
 .hitButton:disabled {

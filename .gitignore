@@ -90,10 +90,25 @@ rg.sh
 
 
 
-dist/SCOREPLANREMOTE.md
+dist
+test
 telemetry-id
 src/utils/version.ts
 
 dist/fit/corners/**
 
 package-lock.json
+
+*github/
+*workbuddy/
+data/
+
+# 误生成的空文件（npm/yarn 参数被误写成重定向时产生）
+/billiards@0.3.1
+/concurrently
+/http-server
+/node
+/webpack
+
+# WorkBuddy 本地会话数据（显式声明，避免被误提交）
+.workbuddy/

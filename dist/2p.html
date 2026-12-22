@@ -73,11 +73,10 @@
     <script>
       const urlParams = new URLSearchParams(window.location.search)
       if (!urlParams.has("websocketserver")) {
+        const hostname = window.location.hostname
         urlParams.set(
           "websocketserver",
-          window.location.hostname === "localhost"
-            ? "ws://localhost"
-            : "wss://billiards-network.onrender.com"
+          `ws://${hostname === "::1" ? "localhost" : hostname}`
         )
       }
       if (!urlParams.has("ruletype")) {

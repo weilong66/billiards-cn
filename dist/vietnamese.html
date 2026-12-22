@@ -1193,7 +1193,7 @@
         Mã nguồn xem tại
         <a href="https://github.com/tailuge/billiards">trang dự án GitHub</a>,
         bảng xếp hạng xem
-        <a href="https://scoreboard-tailuge.vercel.app/leaderboard">tại đây</a>.
+        <a href="/leaderboard">tại đây</a>.
       </p>
       <!-- [html-validate-disable-next no-redundant-role -- Safari drops list semantics when list-style: none or display: flex/grid is applied, so these lists carry role="list" to restore them] -->
       <ul class="lang-list" role="list" aria-label="Ngôn ngữ khác">
@@ -1227,7 +1227,7 @@
     </footer>
 
     <script>
-      fetch("https://billiards-network.onrender.com/api/usage/vietnamese", {
+      fetch("http://" + location.hostname + ":80/api/usage/vietnamese", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

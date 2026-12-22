@@ -1,6 +1,6 @@
 import { id } from "../utils/dom"
 import { getLobbyUrl } from "../network/client/constants"
-import { t } from "../utils/i18n"
+import { localize, t } from "../utils/i18n"
 
 export interface NotificationHighBreak {
   score: number
@@ -32,7 +32,7 @@ export type NotificationActionHandlers = Record<string, () => void>
  * already translated.
  */
 function localizeText(text: string): string {
-  return t(text)
+  return localize(text)
 }
 
 /** Badges are plain text; action buttons carry their label as the only text
@@ -101,7 +101,7 @@ export class Notification {
     return `
       <div class="notification-banner">
         <div class="notification-text-group">
-          <div class="notification-subtext">${message}</div>
+          <div class="notification-subtext">${localizeText(message)}</div>
         </div>
       </div>
     `
@@ -126,7 +126,7 @@ export class Notification {
                 if (!data.subtext) return ""
                 const subtextClass =
                   data.type === "GameOver" ? " notification-subtext-light" : ""
-                return `<div class="notification-subtext${subtextClass}">${data.subtext}</div>`
+                return `<div class="notification-subtext${subtextClass}">${localizeText(data.subtext)}</div>`
               })()}
             </div>
           </div>
