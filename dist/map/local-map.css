@@ -1,0 +1,341 @@
+/* Shared local coordinate-map styles for index.html (Tokyo), kmap.html
+   (Korea) and cmap.html (China). No external tiles, no API keys: the base is
+   a latitude/longitude graticule rendered as inline SVG. */
+
+.local-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(
+      ellipse 65% 60% at 50% 45%,
+      rgb(38 54 58 / 36%),
+      transparent 75%
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      rgb(196 214 208 / 5%) 1px,
+      transparent 0
+    )
+      0 0 / 24px 24px,
+    radial-gradient(ellipse at 50% 45%, #1a2123 0%, #14191b 58%, #101416 100%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.local-map.is-dragging {
+  cursor: grabbing;
+}
+
+/* Subtle chart frame with two diagonal corner brackets. */
+.lm-frame {
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  border: 1px solid rgb(125 176 245 / 8%);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.lm-frame::before,
+.lm-frame::after {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  content: "";
+}
+
+.lm-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid rgb(125 176 245 / 45%);
+  border-left: 2px solid rgb(125 176 245 / 45%);
+}
+
+.lm-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid rgb(125 176 245 / 45%);
+  border-bottom: 2px solid rgb(125 176 245 / 45%);
+}
+
+/* North arrow at the map's upper right. */
+.lm-compass {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.9rem;
+  z-index: 5;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.lm-compass svg {
+  display: block;
+  overflow: visible;
+}
+
+.lm-compass line {
+  stroke: #5f7d82;
+  stroke-width: 1;
+}
+
+.lm-compass text {
+  fill: #b5c6c7;
+  font-family: Exo, system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.lm-compass-n {
+  fill: #e3c07b;
+}
+
+.lm-compass-s {
+  fill: none;
+  stroke: #5f7d82;
+  stroke-width: 1;
+}
+
+.lm-minor-grid line {
+  stroke: #263034;
+  stroke-width: 0.75;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.lm-grid line {
+  stroke: #36464b;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lm-grid .lm-tick {
+  stroke: #7db0f5;
+  stroke-width: 1.5;
+  stroke-opacity: 0.65;
+}
+
+.lm-grid text {
+  fill: #7b8b8d;
+  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 200;
+  letter-spacing: 0.03em;
+  paint-order: stroke;
+  stroke: #14191b;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.lm-cross {
+  fill: none;
+  stroke: #5f7d82;
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+
+.lm-lines polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lm-lines .lm-line-glow {
+  stroke-width: 10;
+  vector-effect: non-scaling-stroke;
+}
+
+.lm-refs circle {
+  fill: #9acd32;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.lm-refs text {
+  fill: #9acd32;
+  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 10px;
+  paint-order: stroke;
+  stroke: #14191b;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.lm-refs .lm-hall-label text {
+  fill: #7db0f5;
+  font-size: 11px;
+}
+
+.lm-refs .lm-city-ring {
+  fill: none;
+  stroke: #8b9590;
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+}
+
+.lm-refs .lm-city-dot {
+  fill: #a9b4ae;
+  opacity: 0.85;
+}
+
+.lm-refs .lm-city text {
+  fill: #a2ada8;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* Hall stars: constant pixel size regardless of zoom, drawn above the grid
+   and reference labels. The hollow state is dim ivory; visited turns gold. */
+.hall-dot {
+  cursor: pointer;
+}
+
+.hall-dot .lm-halo {
+  fill: #7db0f5;
+  opacity: 0;
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    fill 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.hall-dot:hover .lm-halo,
+.hall-dot:focus-visible .lm-halo {
+  opacity: 0.25;
+}
+
+.hall-dot.is-chosen .lm-halo {
+  opacity: 0.42;
+  animation: lm-pulse 2.6s ease-in-out infinite;
+}
+
+.hall-dot.is-visited .lm-halo {
+  fill: #e3c07b;
+  opacity: 0.3;
+}
+
+.hall-dot.is-visited.is-chosen .lm-halo {
+  opacity: 0.52;
+}
+
+@keyframes lm-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.hall-dot path {
+  fill: #191c1e;
+  stroke: #eae6dd;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 75%));
+  transition:
+    fill 0.15s ease,
+    stroke 0.15s ease;
+}
+
+.hall-dot:hover path {
+  stroke: #9cc6ff;
+}
+
+.hall-dot.is-chosen path {
+  stroke-width: 2.6;
+}
+
+.hall-dot:focus-visible {
+  outline: none;
+}
+
+.hall-dot:focus-visible path {
+  stroke: #7db0f5;
+  stroke-width: 3.5;
+}
+
+.hall-dot.is-visited path,
+.hall-dot.is-visited.is-chosen path {
+  fill: #e3c07b;
+  stroke: #8a6a2f;
+}
+
+/* Scale bar, the cartographic cue at the map's lower left. */
+.lm-scale {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted, #a8aeab);
+  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.lm-scale-bar {
+  display: block;
+  height: 5px;
+  border: 1px solid rgb(168 174 171 / 55%);
+  border-top: 0;
+  background: linear-gradient(
+    to right,
+    rgb(168 174 171 / 70%) 0 50%,
+    transparent 50% 100%
+  );
+}
+
+/* Zoom controls, matching the dark console chrome. */
+.lm-controls {
+  position: absolute;
+  top: 5.4rem;
+  right: 0.9rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border, #343b3f);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px -6px #000;
+}
+
+.lm-controls button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: rgb(31 36 39 / 92%);
+  color: var(--text-soft, #cfcbc2);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.lm-controls button + button {
+  border-top: 1px solid var(--border, #343b3f);
+}
+
+.lm-controls button:first-child {
+  border-radius: 7px 7px 0 0;
+}
+
+.lm-controls button:last-child {
+  border-radius: 0 0 7px 7px;
+}
+
+.lm-controls button:hover {
+  background: var(--hover, #2c3235);
+  color: var(--text, #eae6dd);
+}
