@@ -165,7 +165,8 @@ export abstract class ControllerBase extends Controller {
       case "KeyOUp":
         this.container.view.camera.toggleMode()
         return true
-      case "KeyZ":
+      // Only cycle on key release: held keys emit an event every frame, so
+      // handling KeyZ as well would cycle all camera modes at frame rate.
       case "KeyZUp":
         this.container.view.camera.cycleMode()
         return true
