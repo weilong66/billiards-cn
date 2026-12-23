@@ -510,11 +510,7 @@
 
     <!-- The map is a pure-local SVG graticule (local-map.js / local-map.css),
          so only the shared game host and the font origin are warmed up here. -->
-    <link
-      rel="preconnect"
-      href="/"
-      crossorigin
-    />
+    <link rel="preconnect" href="/" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link rel="stylesheet" href="map-toggle.css" />
@@ -543,7 +539,7 @@
       /* Palette: the table at night. Slate rather than neutral grey (a
          billiard bed is slate), ivory for text (the cue ball), chalk blue for
          anything you can act on, and brass for the challenge goal and a
-         completed star. The green on the map stays the Yamanote line's own.
+         completed star.
 
          --bg is kept within a hair of the top bar's #1a1a1a, which the shared
          <app-topbar> paints from its own tokens in styles.js, so the sticky
@@ -1203,11 +1199,9 @@
         background: #fbfcfd;
       }
 
-      /* At Tokyo's zoom the 1:7.4M sheet is magnified, so soften the official
-         linework into a background wash while the stars and Yamanote line stay
-         crisp on top. */
+      /* The outline sheet stays crisp behind the hall stars. */
       #map .lm-basemap {
-        opacity: 0.4;
+        opacity: 1;
       }
 
       /* The story panel owns the bottom right corner; keep the approval
@@ -2289,8 +2283,8 @@
             </p>
           </article>
 
-          <!-- The closing note: how a hall gets onto the list, the author's
-               thanks to everyone who made the years in Tokyo what they were,
+          <!-- The closing note: the author's thanks to everyone who made the
+               years in Tokyo what they were,
                and a link to the blog post those memories are collected in —
                the same Ameblo entry the lobby's site index carries, tagged
                lang="ja" for the Japanese title. It is inside the directory so
@@ -2301,11 +2295,7 @@
           <section class="clubs-help" lang="ja">
             <h2>最後に</h2>
             <p>
-              この一覧にあなたの行きつけのビリヤード場を加えたい方、あるいは「ルーク」をご存知の方は、<a
-                href="https://github.com/tailuge"
-                >GitHub</a
-              >
-              からご連絡ください。日本での思い出は楽しいことばかりで、イギリスにいる間はずっと、スリークッションが撞けなくて寂しい思いをしていました。だから、撞き続けるためにこのゲームを作りました。長い間、私の日本での滞在を素敵なものにしてくれたすべての方々に、心から感謝しています。当時の思い出は<a
+              日本での思い出は楽しいことばかりで、イギリスにいる間はずっと、スリークッションが撞けなくて寂しい思いをしていました。だから、撞き続けるためにこのゲームを作りました。長い間、私の日本での滞在を素敵なものにしてくれたすべての方々に、心から感謝しています。当時の思い出は<a
                 href="https://ameblo.jp/tailuge/entry-12981511558.html"
                 lang="ja"
                 >日本でのビリヤードの思い出</a
@@ -2475,142 +2465,20 @@
         }
       })
 
-      // The Yamanote line, baked from OpenStreetMap (relation 1972920, the outer
-      // loop) rather than fetched at runtime, so the page stays static and the
-      // public OSM API is not hit on every page view. The relation concatenates
-      // cleanly: 223 route ways, 904 points, no gaps, and the loop closes on
-      // itself. Douglas-Peucker at ~0.0002 degrees leaves these 63 points.
-      const yamanoteLine = [
-        [35.62865, 139.73851],
-        [35.62506, 139.7387],
-        [35.61964, 139.73726],
-        [35.61854, 139.7367],
-        [35.61744, 139.7354],
-        [35.61688, 139.73358],
-        [35.61697, 139.73173],
-        [35.61767, 139.73025],
-        [35.62693, 139.72297],
-        [35.62808, 139.72144],
-        [35.62979, 139.71784],
-        [35.63068, 139.71685],
-        [35.63183, 139.71628],
-        [35.63825, 139.71465],
-        [35.65018, 139.70815],
-        [35.65802, 139.70159],
-        [35.65984, 139.70117],
-        [35.67022, 139.70237],
-        [35.67608, 139.70397],
-        [35.67844, 139.70375],
-        [35.68152, 139.70292],
-        [35.68946, 139.70016],
-        [35.6925, 139.69997],
-        [35.69518, 139.69934],
-        [35.70323, 139.70044],
-        [35.72121, 139.70641],
-        [35.73195, 139.71185],
-        [35.73368, 139.71328],
-        [35.7345, 139.71527],
-        [35.73461, 139.71732],
-        [35.73112, 139.7308],
-        [35.73105, 139.73349],
-        [35.7376, 139.74951],
-        [35.74027, 139.75483],
-        [35.74048, 139.75685],
-        [35.73943, 139.75931],
-        [35.73514, 139.76429],
-        [35.72879, 139.76955],
-        [35.7254, 139.77389],
-        [35.72061, 139.77905],
-        [35.71953, 139.77969],
-        [35.71835, 139.77972],
-        [35.71735, 139.7793],
-        [35.71425, 139.77662],
-        [35.71142, 139.7748],
-        [35.70843, 139.77491],
-        [35.70146, 139.77346],
-        [35.69588, 139.77269],
-        [35.68198, 139.76689],
-        [35.6774, 139.76533],
-        [35.67602, 139.76442],
-        [35.67298, 139.76073],
-        [35.66856, 139.7582],
-        [35.66728, 139.758],
-        [35.66333, 139.75858],
-        [35.6613, 139.75856],
-        [35.65155, 139.75599],
-        [35.64985, 139.75491],
-        [35.64846, 139.75328],
-        [35.64501, 139.74624],
-        [35.64328, 139.74385],
-        [35.63066, 139.73867],
-        [35.62865, 139.73851],
-      ]
-
-      // The line's stations in route order: [English name, Japanese name, lat,
-      // lng], read from the relation's stop nodes.
-      const yamanoteStations = [
-        ["Shinagawa", "品川", 35.62865, 139.73851],
-        ["Osaki", "大崎", 35.61947, 139.72866],
-        ["Gotanda", "五反田", 35.62622, 139.72356],
-        ["Meguro", "目黒", 35.63406, 139.71567],
-        ["Ebisu", "恵比寿", 35.6464, 139.7101],
-        ["Shibuya", "渋谷", 35.65802, 139.70159],
-        ["Harajuku", "原宿", 35.67022, 139.70237],
-        ["Yoyogi", "代々木", 35.68394, 139.70199],
-        ["Shinjuku", "新宿", 35.68896, 139.70029],
-        ["Shin-Ōkubo", "新大久保", 35.7013, 139.70019],
-        ["Takadanobaba", "高田馬場", 35.7127, 139.70359],
-        ["Mejiro", "目白", 35.72121, 139.70641],
-        ["Ikebukuro", "池袋", 35.73026, 139.71095],
-        ["Otsuka", "大塚", 35.73173, 139.72861],
-        ["Sugamo", "巣鴨", 35.73346, 139.7394],
-        ["Komagome", "駒込", 35.73662, 139.74722],
-        ["Tabata", "田端", 35.73738, 139.76172],
-        ["Nishi-Nippori", "西日暮里", 35.73222, 139.7667],
-        ["Nippori", "日暮里", 35.72799, 139.77043],
-        ["Uguisudani", "鶯谷", 35.72171, 139.77793],
-        ["Ueno", "上野", 35.71358, 139.77614],
-        ["Okachimachi", "御徒町", 35.70695, 139.77465],
-        ["Akihabara", "秋葉原", 35.69836, 139.77306],
-        ["Kanda", "神田", 35.69177, 139.77101],
-        ["Tokyo", "東京", 35.68124, 139.76661],
-        ["Yurakucho", "有楽町", 35.67494, 139.76306],
-        ["Shimbashi", "新橋", 35.66616, 139.75814],
-        ["Hamamatsucho", "浜松町", 35.65511, 139.75708],
-        ["Tamachi", "田町", 35.64572, 139.7477],
-        ["Takanawa Gateway", "高輪ゲートウェイ", 35.63541, 139.74064],
-      ]
-
-      // Official NASG standard map (GS(2023)2766) as a local image; no keys
-      // or external tiles. Hall stars are projected onto the same sheet.
-      const eastAsia = window.LocalMap.eastAsiaStandardProjection()
-      const detailZoom = 11
+      // Self-use Japan outline sheet (japon19.svg) stored locally; no keys or
+      // external tiles. Hall stars are projected onto the same sheet.
+      const outline = window.LocalMap.japanOutlineProjection()
+      const detailZoom = 9.5
       const map = window.LocalMap.create("map", {
-        home: { lat: 35.6895, lng: 139.6917, zoom: 10 },
-        minZoom: 7,
-        maxZoom: 12,
-        baseMap: "east-asia-standard-map.jpg",
-        projection: eastAsia,
-        kmPerWorldPx: eastAsia.kmPerWorldPx,
-        credit: "审图号：GS(2023)2766号 · 自然资源部监制",
-        ariaLabel: "国家标准地图（GS(2023)2766号）：東京のビリヤード場",
+        home: { lat: 35.6895, lng: 139.6917, zoom: 8.3 },
+        minZoom: 4,
+        maxZoom: 11,
+        baseMap: "japan-outline.svg",
+        projection: outline,
+        kmPerWorldPx: outline.kmPerWorldPx,
+        credit: "日本边界示意图（自用）",
+        ariaLabel: "日本边界示意图：東京のビリヤード場",
         labels: { zoomIn: "拡大", zoomOut: "縮小", reset: "初期表示" },
-      })
-
-      // The Yamanote line and its stations are baked into the page (from OSM
-      // relation 1972920); they are a rail line, not a boundary, and stay as
-      // context underneath the hall stars.
-      map.addPolyline(yamanoteLine, {
-        color: "#9acd32",
-        opacity: 0.6,
-        weight: 3,
-      })
-      yamanoteStations.forEach(function (station) {
-        map.addReference({
-          name: station[0],
-          lat: station[2],
-          lng: station[3],
-        })
       })
 
       // The directory at the foot of the page folds out in the page's flow,
@@ -2853,7 +2721,7 @@
         )
         marker.setVisited(Boolean(hall.visited))
         markers[hall.id] = marker
-        // The Japanese name rides beside the star, above the station labels.
+        // The Japanese name rides beside the star.
         map.addReference({
           name: hall.japaneseName,
           lat: hall.lat,

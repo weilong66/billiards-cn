@@ -14,11 +14,7 @@
       rgb(38 54 58 / 36%),
       transparent 75%
     ),
-    radial-gradient(
-      circle at 1px 1px,
-      rgb(196 214 208 / 5%) 1px,
-      transparent 0
-    )
+    radial-gradient(circle at 1px 1px, rgb(196 214 208 / 5%) 1px, transparent 0)
       0 0 / 24px 24px,
     radial-gradient(ellipse at 50% 45%, #1a2123 0%, #14191b 58%, #101416 100%);
   cursor: grab;
@@ -165,9 +161,13 @@
   pointer-events: none;
 }
 
+.lm-refs .lm-hall-label circle {
+  display: none;
+}
+
 .lm-refs .lm-hall-label text {
   fill: #7db0f5;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .lm-refs .lm-city-ring {
@@ -348,7 +348,7 @@
   position: absolute;
   z-index: 0;
   max-width: none;
-  opacity: 0.72;
+  opacity: 0.92;
   pointer-events: none;
   user-select: none;
 }

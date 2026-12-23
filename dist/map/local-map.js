@@ -34,8 +34,7 @@
     const rad = (clamped * Math.PI) / 180
     return {
       x: ((lng + 180) / 360) * s,
-      y:
-        ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * s,
+      y: ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * s,
     }
   }
 
@@ -43,8 +42,7 @@
     const s = TILE * Math.pow(2, zoom)
     return {
       lat:
-        (180 / Math.PI) *
-        Math.atan(Math.sinh(Math.PI - (2 * Math.PI * y) / s)),
+        (180 / Math.PI) * Math.atan(Math.sinh(Math.PI - (2 * Math.PI * y) / s)),
       lng: (x / s) * 360 - 180,
     }
   }
@@ -105,10 +103,7 @@
         const s = BASE * Math.pow(2, zoom)
         const du = x / s - tx
         const dv = y / s - ty
-        return fromAlbers(
-          (by * du - bx * dv) / det,
-          (-ay * du + ax * dv) / det
-        )
+        return fromAlbers((by * du - bx * dv) / det, (-ay * du + ax * dv) / det)
       },
     }
   }
@@ -142,6 +137,72 @@
       ay: 0.048162,
       by: -1.01386342,
       ty: 0.97108858,
+    })
+  }
+
+  // Affine equirectangular fit for the self-use 21000x29700 outline sheets.
+  // svgX = ax*lng + bx*lat + tx, svgY = ay*lng + by*lat + ty; normalized by
+  // the sheet width so the image and markers share one coordinate space.
+  function fittedLinearProjection(config) {
+    const BASE = 64
+    const SHEET_W = 21000
+    const ax = config.ax
+    const bx = config.bx
+    const tx = config.tx
+    const ay = config.ay
+    const by = config.by
+    const ty = config.ty
+    const det = ax * by - bx * ay
+
+    return {
+      aspect: config.aspect,
+      kmPerWorldPx: config.kmPerWorldPx,
+      worldSize: (zoom) => BASE * Math.pow(2, zoom),
+      project(lat, lng, zoom) {
+        const s = (BASE * Math.pow(2, zoom)) / SHEET_W
+        return {
+          x: (ax * lng + bx * lat + tx) * s,
+          y: (ay * lng + by * lat + ty) * s,
+        }
+      },
+      unproject(x, y, zoom) {
+        const s = (BASE * Math.pow(2, zoom)) / SHEET_W
+        const du = x / s - tx
+        const dv = y / s - ty
+        return {
+          lat: (-ay * du + ax * dv) / det,
+          lng: (by * du - bx * dv) / det,
+        }
+      },
+    }
+  }
+
+  // Japan outline (japon19.svg), fitted against Soya, Nosappu and Oma capes.
+  function japanOutlineProjection() {
+    return fittedLinearProjection({
+      aspect: 29700 / 21000,
+      kmPerWorldPx: 30.1,
+      ax: 989.77,
+      bx: 0.14,
+      tx: -125693.46,
+      ay: 19.23,
+      by: -1370.13,
+      ty: 61838.18,
+    })
+  }
+
+  // South Korea outline (coreesud19.svg), fitted against the DMZ eastern end,
+  // Jeju Island and the southern/eastern mainland tips.
+  function koreaOutlineProjection() {
+    return fittedLinearProjection({
+      aspect: 29700 / 21000,
+      kmPerWorldPx: 10.0,
+      ax: 2914.64,
+      bx: -62.17,
+      tx: -359591.24,
+      ay: 278.85,
+      by: -3861.7,
+      ty: 114575.92,
     })
   }
 
@@ -320,17 +381,13 @@
       for (let i = firstMinorLng; i * minor <= se.lng; i++) {
         if (i % 2 === 0) continue
         const x = toScreen(view.lat, i * minor).x
-        minorLayer.appendChild(
-          el("line", { x1: x, y1: 0, x2: x, y2: box.y })
-        )
+        minorLayer.appendChild(el("line", { x1: x, y1: 0, x2: x, y2: box.y }))
       }
       const firstMinorLat = Math.floor(se.lat / minor)
       for (let i = firstMinorLat; i * minor <= nw.lat; i++) {
         if (i % 2 === 0) continue
         const y = toScreen(i * minor, view.lng).y
-        minorLayer.appendChild(
-          el("line", { x1: 0, y1: y, x2: box.x, y2: y })
-        )
+        minorLayer.appendChild(el("line", { x1: 0, y1: y, x2: box.x, y2: y }))
       }
 
       const lngPositions = []
@@ -443,11 +500,7 @@
         }
         if (ref.name) {
           group.appendChild(
-            el(
-              "text",
-              { x: p.x + (ref.city ? 10 : 6), y: p.y + 3 },
-              ref.name
-            )
+            el("text", { x: p.x + (ref.city ? 10 : 6), y: p.y + 3 }, ref.name)
           )
         }
         refLayer.appendChild(group)
@@ -539,7 +592,9 @@
         "aria-label": hall.name,
       })
       if (hall.lang) group.setAttribute("lang", hall.lang)
-      group.appendChild(el("circle", { cx: 16, cy: 16, r: 12, class: "lm-halo" }))
+      group.appendChild(
+        el("circle", { cx: 16, cy: 16, r: 12, class: "lm-halo" })
+      )
       group.appendChild(el("path", { d: STAR_PATH }))
       markerLayer.appendChild(group)
       const entry = {
@@ -669,5 +724,7 @@
     create: create,
     chinaStandardProjection: chinaStandardProjection,
     eastAsiaStandardProjection: eastAsiaStandardProjection,
+    japanOutlineProjection: japanOutlineProjection,
+    koreaOutlineProjection: koreaOutlineProjection,
   }
 })()

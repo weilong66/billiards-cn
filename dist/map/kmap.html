@@ -237,11 +237,7 @@
 
     <!-- The map is a pure-local SVG graticule (local-map.js / local-map.css),
          so only the font origin and the shared game host are warmed up here. -->
-    <link
-      rel="preconnect"
-      href="/"
-      crossorigin
-    />
+    <link rel="preconnect" href="/" crossorigin />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link rel="stylesheet" href="map-toggle.css" />
@@ -785,10 +781,10 @@
         scroll-margin-top: 3rem;
       }
 
-      /* The hall list and add-club button float over the map's left edge at
-         the panel's old width and position, without a backing panel: the map
-         is full width underneath. Pointer events pass through the transparent
-         column to the map; the list and button take them back. */
+      /* The hall list floats over the map's left edge at the panel's old
+         width and position, without a backing panel: the map is full width
+         underneath. Pointer events pass through the transparent column to
+         the map; the list takes them back. */
       .side-panel {
         position: absolute;
         top: 0;
@@ -803,12 +799,8 @@
         pointer-events: none;
       }
 
-      #list,
-      .add-club-open {
-        pointer-events: auto;
-      }
-
       #list {
+        pointer-events: auto;
         display: flex;
         flex: 1 1 auto;
         flex-direction: column;
@@ -1125,257 +1117,10 @@
         color: var(--text);
       }
 
-      /* "Add my club" button pinned under the list at the bottom of the left
-         panel, beside the map. */
-      .add-club-open {
-        display: flex;
-        flex: 0 0 auto;
-        align-items: center;
-        justify-content: center;
-        min-height: 34px;
-        margin: 0 8px 8px;
-        padding: 0 14px;
-        border: 1px solid var(--key-edge);
-        border-radius: 4px;
-        background-color: var(--key);
-        background-image: linear-gradient(
-          180deg,
-          rgb(255 255 255 / 14%) 0%,
-          rgb(255 255 255 / 3%) 48%,
-          rgb(0 0 0 / 12%) 100%
-        );
-        box-shadow:
-          0 1px 0 var(--key-edge),
-          0 3px 8px rgb(0 0 0 / 40%);
-        color: var(--gold);
-        font-family: inherit;
-        font-size: 0.78rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition:
-          background-color 0.12s ease,
-          color 0.12s ease,
-          box-shadow 0.08s ease,
-          transform 0.06s ease;
-      }
-
-      .add-club-open:hover {
-        background-color: var(--key-hover);
-        color: var(--gold-hover);
-      }
-
-      .add-club-open:active {
-        background-image: none;
-        box-shadow:
-          0 0 0 var(--key-edge),
-          inset 0 1px 3px rgb(0 0 0 / 25%);
-        transform: translateY(1px);
-      }
-
-      #add-club {
-        width: min(24rem, calc(100% - 2rem));
-        padding: 0;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--surface);
-        color: var(--text);
-        box-shadow: 0 12px 32px -16px #000;
-      }
-
-      #add-club::backdrop {
-        background: rgb(0 0 0 / 60%);
-      }
-
-      #add-club form,
-      #add-club .add-club-success {
-        display: grid;
-        gap: 0.6rem;
-        padding: 1rem;
-      }
-
-      /* The form's display: grid would override the hidden attribute. */
-      #add-club [hidden] {
-        display: none;
-      }
-
-      .add-club-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-      }
-
-      #add-club h2 {
-        margin: 0;
-        font-size: 1rem;
-        font-weight: 600;
-      }
-
-      #add-club p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.76rem;
-        line-height: 1.5;
-      }
-
-      #add-club label {
-        display: grid;
-        gap: 0.25rem;
-        color: var(--text-soft);
-        font-size: 0.78rem;
-      }
-
-      #add-club input {
-        width: 100%;
-        padding: 0.5rem 0.55rem;
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        background: var(--bg);
-        color: var(--text);
-        font: inherit;
-        font-size: 0.85rem;
-      }
-
-      #add-club input::placeholder {
-        color: var(--muted);
-      }
-
-      #add-club input:focus {
-        border-color: var(--accent);
-        outline: 2px solid var(--accent);
-        outline-offset: 1px;
-      }
-
-      #add-club .add-club-error {
-        margin: -0.3rem 0 0;
-        color: #ff9c9c;
-        font-size: 0.74rem;
-        line-height: 1.4;
-      }
-
-      #add-club-close {
-        flex: 0 0 auto;
-        width: 28px;
-        height: 28px;
-        border: 1px solid var(--key-edge);
-        border-radius: 4px;
-        background-color: var(--key);
-        background-image: linear-gradient(
-          180deg,
-          rgb(255 255 255 / 14%) 0%,
-          rgb(255 255 255 / 3%) 48%,
-          rgb(0 0 0 / 12%) 100%
-        );
-        box-shadow: 0 1px 0 var(--key-edge);
-        color: var(--muted);
-        font: inherit;
-        font-size: 0.75rem;
-        cursor: pointer;
-        transition:
-          background-color 0.12s ease,
-          color 0.12s ease,
-          box-shadow 0.08s ease,
-          transform 0.06s ease;
-      }
-
-      #add-club-close:hover {
-        background-color: var(--key-hover);
-        color: var(--text);
-      }
-
-      #add-club-close:active {
-        background-image: none;
-        box-shadow:
-          0 0 0 var(--key-edge),
-          inset 0 1px 3px rgb(0 0 0 / 25%);
-        transform: translateY(1px);
-      }
-
-      .add-club-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-        margin-top: 0.15rem;
-      }
-
-      .add-club-actions button {
-        min-height: 36px;
-        padding: 0 14px;
-        border-radius: 4px;
-        font-family: inherit;
-        font-size: 0.8rem;
-        cursor: pointer;
-      }
-
-      .add-club-cancel {
-        border: 1px solid var(--key-edge);
-        background-color: var(--key);
-        background-image: linear-gradient(
-          180deg,
-          rgb(255 255 255 / 14%) 0%,
-          rgb(255 255 255 / 3%) 48%,
-          rgb(0 0 0 / 12%) 100%
-        );
-        box-shadow: 0 1px 0 var(--key-edge);
-        color: var(--muted);
-        transition:
-          background-color 0.12s ease,
-          color 0.12s ease,
-          box-shadow 0.08s ease,
-          transform 0.06s ease;
-      }
-
-      .add-club-cancel:hover {
-        background-color: var(--key-hover);
-        color: var(--text);
-      }
-
-      .add-club-cancel:active {
-        background-image: none;
-        box-shadow:
-          0 0 0 var(--key-edge),
-          inset 0 1px 3px rgb(0 0 0 / 25%);
-        transform: translateY(1px);
-      }
-
-      .add-club-submit {
-        border: 1px solid var(--gold-edge);
-        background-color: var(--gold);
-        background-image: linear-gradient(
-          180deg,
-          rgb(255 255 255 / 14%) 0%,
-          rgb(255 255 255 / 3%) 48%,
-          rgb(0 0 0 / 12%) 100%
-        );
-        box-shadow: 0 1px 0 var(--gold-edge);
-        color: #191c1e;
-        font-weight: 600;
-        transition:
-          background-color 0.12s ease,
-          box-shadow 0.08s ease,
-          transform 0.06s ease;
-      }
-
-      .add-club-submit:hover {
-        background-color: var(--gold-hover);
-      }
-
-      .add-club-submit:active {
-        background-color: var(--gold-hover);
-        background-image: none;
-        box-shadow:
-          0 0 0 var(--gold-edge),
-          inset 0 1px 3px rgb(0 0 0 / 20%);
-        transform: translateY(1px);
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .help,
-        .add-club-open,
-        #add-club-close,
         #list li,
         #list li .details .play,
-        .add-club-actions button,
         .clubs-more summary {
           transition: none;
         }
@@ -1474,11 +1219,6 @@
       <h2 class="sr-only">당구장</h2>
       <div class="side-panel">
         <ul id="list"></ul>
-        <!-- Opens the add-a-club modal. The form is UI only for now; nothing
-             is sent until the vetting flow is added. -->
-        <button type="button" class="add-club-open" id="add-club-open">
-          내 당구장 추가 +
-        </button>
       </div>
       <div id="map"></div>
     </main>
@@ -1664,9 +1404,9 @@
             </dl>
           </article>
 
-          <!-- The closing note: how a hall gets onto the list, the author's
-               thanks to everyone who made the years in Tokyo what they were,
-               and a link to the blog post those memories are collected in —
+          <!-- The closing note: the author's thanks to everyone who made the
+               years in Tokyo what they were, and a link to the blog post
+               those memories are collected in —
                the same Ameblo entry the lobby's site index carries, tagged
                lang="ja" for the Japanese title. It is inside the directory so
                it opens with it, and it is not a .club, so the map script
@@ -1735,72 +1475,6 @@
         </div>
       </details>
     </footer>
-
-    <dialog id="add-club" aria-labelledby="add-club-title">
-      <form id="add-club-form" novalidate>
-        <div class="add-club-head">
-          <h2 id="add-club-title">내 당구장 추가</h2>
-          <button
-            type="button"
-            id="add-club-close"
-            aria-label="닫기"
-            title="닫기"
-          >
-            ✕
-          </button>
-        </div>
-        <p>
-          당구장 이름과 URL을 입력해 주세요. 입력하신 정보는 검토 후 목록에
-          추가됩니다.
-        </p>
-        <label>
-          <span>당구장 이름</span>
-          <input
-            type="text"
-            name="club"
-            maxlength="12"
-            autocomplete="organization"
-            placeholder="예: 까치당구클럽"
-            aria-describedby="club-name-error"
-          />
-        </label>
-        <p class="add-club-error" id="club-name-error" role="alert" hidden></p>
-        <label>
-          <span>당구장 URL</span>
-          <input
-            type="text"
-            name="clubUrl"
-            autocomplete="url"
-            placeholder="https://example.com"
-            aria-describedby="club-url-error"
-          />
-        </label>
-        <p class="add-club-error" id="club-url-error" role="alert" hidden></p>
-        <p
-          class="add-club-error"
-          id="add-club-submit-error"
-          role="alert"
-          hidden
-        ></p>
-        <div class="add-club-actions">
-          <button type="button" class="add-club-cancel" id="add-club-cancel">
-            취소
-          </button>
-          <button type="submit" class="add-club-submit">추가 요청</button>
-        </div>
-      </form>
-      <div class="add-club-success" id="add-club-success" hidden>
-        <p role="status">
-          당구장 정보를 나눠 주셔서 고마워요! 검토 후 목록에 추가됩니다. 며칠
-          정도 걸릴 수 있어요.
-        </p>
-        <div class="add-club-actions">
-          <button type="button" class="add-club-submit" id="add-club-done">
-            닫기
-          </button>
-        </div>
-      </div>
-    </dialog>
 
     <script>
       // The halls are real HTML in the page — the directory in the footer below
@@ -1906,20 +1580,20 @@
           })
       }
 
-      // Official NASG standard map (GS(2023)2766) as a local image; no keys
-      // or external tiles. Hall stars are projected onto the same sheet.
-      const eastAsia = window.LocalMap.eastAsiaStandardProjection()
-      const detailZoom = 9
-      const appHomeView = { lat: 36.5, lng: 127.8, zoom: 7 }
+      // Self-use South Korea outline sheet (coreesud19.svg) stored locally; no
+      // keys or external tiles. Hall stars are projected onto the same sheet.
+      const outline = window.LocalMap.koreaOutlineProjection()
+      const detailZoom = 8
+      const appHomeView = { lat: 36.7, lng: 127.4, zoom: 4.3 }
       const map = window.LocalMap.create("map", {
         home: appHomeView,
-        minZoom: 5,
-        maxZoom: 11,
-        baseMap: "east-asia-standard-map.jpg",
-        projection: eastAsia,
-        kmPerWorldPx: eastAsia.kmPerWorldPx,
-        credit: "审图号：GS(2023)2766号 · 自然资源部监制",
-        ariaLabel: "国家标准地图（GS(2023)2766号）：한국 당구장 분포",
+        minZoom: 3,
+        maxZoom: 10,
+        baseMap: "korea-outline.svg",
+        projection: outline,
+        kmPerWorldPx: outline.kmPerWorldPx,
+        credit: "한국 경계선 도식",
+        ariaLabel: "한국 경계선 도식：한국 당구장 분포",
         labels: { zoomIn: "확대", zoomOut: "축소", reset: "처음 보기" },
       })
       ;[
@@ -1930,7 +1604,12 @@
         ["부산", 35.1796, 129.0756],
         ["광주", 35.1595, 126.8526],
       ].forEach(function (city) {
-        map.addReference({ name: city[0], lat: city[1], lng: city[2], city: true })
+        map.addReference({
+          name: city[0],
+          lat: city[1],
+          lng: city[2],
+          city: true,
+        })
       })
 
       // The directory at the foot of the page folds out in the page's flow,
@@ -2051,10 +1730,18 @@
       // right of the view centre on screen.
       function starViewPoint(hall) {
         const sidePanel = document.querySelector(".side-panel")
-        const rect = sidePanel ? sidePanel.getBoundingClientRect() : { width: 0 }
+        const rect = sidePanel
+          ? sidePanel.getBoundingClientRect()
+          : { width: 0 }
         const vertical = window.innerWidth <= 700
         return vertical
-          ? map.offsetCenter(hall.lat, hall.lng, 0, -rect.height / 2, detailZoom)
+          ? map.offsetCenter(
+              hall.lat,
+              hall.lng,
+              0,
+              -rect.height / 2,
+              detailZoom
+            )
           : map.offsetCenter(hall.lat, hall.lng, rect.width / 2, 0, detailZoom)
       }
 
@@ -2227,131 +1914,6 @@
       }
 
       fetchClubPoints().then(buildHalls)
-
-      // Add-a-club modal: the form validates locally, shows inline messages
-      // instead of browser popups, and posts one row to /api/clubs/pending.
-      const addClubDialog = document.getElementById("add-club")
-      const addClubForm = document.getElementById("add-club-form")
-      const addClubSuccess = document.getElementById("add-club-success")
-      const addClubSubmit = addClubForm.querySelector(".add-club-submit")
-      const clubInput = addClubForm.elements.club
-      const clubUrlInput = addClubForm.elements.clubUrl
-      const clubError = document.getElementById("club-name-error")
-      const clubUrlError = document.getElementById("club-url-error")
-      const addClubSubmitError = document.getElementById(
-        "add-club-submit-error"
-      )
-
-      function setFieldError(input, errorNode, message) {
-        errorNode.textContent = message
-        errorNode.hidden = !message
-        if (message) {
-          input.setAttribute("aria-invalid", "true")
-        } else {
-          input.removeAttribute("aria-invalid")
-        }
-      }
-
-      function showForm() {
-        addClubSuccess.hidden = true
-        addClubForm.hidden = false
-        setFieldError(clubInput, clubError, "")
-        setFieldError(clubUrlInput, clubUrlError, "")
-        addClubSubmitError.textContent = ""
-        addClubSubmitError.hidden = true
-      }
-
-      function closeAddClub() {
-        addClubDialog.close()
-      }
-
-      document
-        .getElementById("add-club-open")
-        .addEventListener("click", function () {
-          addClubForm.reset()
-          showForm()
-          addClubDialog.showModal()
-        })
-      document
-        .getElementById("add-club-close")
-        .addEventListener("click", closeAddClub)
-      document
-        .getElementById("add-club-cancel")
-        .addEventListener("click", closeAddClub)
-      document
-        .getElementById("add-club-done")
-        .addEventListener("click", closeAddClub)
-
-      ;[clubInput, clubUrlInput].forEach(function (input) {
-        input.addEventListener("input", function () {
-          setFieldError(
-            input,
-            input === clubInput ? clubError : clubUrlError,
-            ""
-          )
-        })
-        input.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" && !event.isComposing) {
-            event.preventDefault()
-            submitAddClub()
-          }
-        })
-      })
-
-      async function submitAddClub() {
-        if (addClubSubmit.disabled) return
-        const name = clubInput.value.trim()
-        const url = clubUrlInput.value.trim()
-        const nameMessage = !name
-          ? "당구장 이름을 입력해 주세요."
-          : name.length > 12
-            ? "당구장 이름은 최대 12자까지 입력할 수 있습니다."
-            : ""
-        const urlMessage = !url
-          ? "당구장 URL을 입력해 주세요."
-          : !/^https?:\/\/\S+$/i.test(url)
-            ? "URL은 http:// 또는 https://로 시작해야 합니다."
-            : ""
-        setFieldError(clubInput, clubError, nameMessage)
-        setFieldError(clubUrlInput, clubUrlError, urlMessage)
-        if (nameMessage) {
-          clubInput.focus()
-          return
-        }
-        if (urlMessage) {
-          clubUrlInput.focus()
-          return
-        }
-        addClubSubmitError.hidden = true
-        addClubSubmit.disabled = true
-        try {
-          const response = await fetch(API_BASE + "/api/clubs/pending", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: name, url: url }),
-          })
-          if (!response.ok) throw new Error("HTTP " + response.status)
-          addClubForm.hidden = true
-          addClubSuccess.hidden = false
-          document.getElementById("add-club-done").focus()
-        } catch (e) {
-          addClubSubmitError.textContent =
-            "요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요."
-          addClubSubmitError.hidden = false
-        } finally {
-          addClubSubmit.disabled = false
-        }
-      }
-
-      addClubForm.addEventListener("submit", function (event) {
-        event.preventDefault()
-        submitAddClub()
-      })
-
-      addClubDialog.addEventListener("close", function () {
-        addClubForm.reset()
-        showForm()
-      })
     </script>
 
     <script type="module" src="map.js"></script>

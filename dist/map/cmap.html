@@ -21,8 +21,14 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
-    <meta property="og:url" content="https://billiards.tailuge.workers.dev/map/cmap.html" />
-    <meta property="og:image" content="https://billiards.tailuge.workers.dev/images/map.png" />
+    <meta
+      property="og:url"
+      content="https://billiards.tailuge.workers.dev/map/cmap.html"
+    />
+    <meta
+      property="og:image"
+      content="https://billiards.tailuge.workers.dev/images/map.png"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="中国台球厅巡礼｜三库挑战" />
     <meta
@@ -122,7 +128,8 @@
         padding: 0 1rem 1.25rem;
         background: var(--bg);
         color: var(--text);
-        font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-family:
+          Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
         font-weight: 200;
         font-size: 15px;
         line-height: 1.45;
@@ -369,23 +376,6 @@
         background: #fbfcfd;
       }
 
-      .add-club-open {
-        flex: 0 0 auto;
-        margin: 0.4rem;
-        padding: 0.5rem 0.7rem;
-        border: 1px solid var(--gold-edge);
-        border-radius: 6px;
-        background: var(--surface-2);
-        color: var(--gold);
-        font-family: inherit;
-        font-size: 0.76rem;
-        cursor: pointer;
-      }
-
-      .add-club-open:hover {
-        background: var(--key-hover);
-      }
-
       footer {
         flex: 0 0 auto;
       }
@@ -507,98 +497,6 @@
         color: var(--text);
       }
 
-      dialog.add-club {
-        max-width: 24rem;
-        width: calc(100% - 2rem);
-        padding: 1.1rem 1.25rem;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--surface);
-        color: var(--text);
-      }
-
-      dialog.add-club::backdrop {
-        background: rgb(0 0 0 / 65%);
-      }
-
-      .add-club-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-      }
-
-      .add-club-head h2 {
-        margin: 0;
-        font-size: 1rem;
-        font-weight: 600;
-      }
-
-      .add-club-close {
-        border: 0;
-        background: transparent;
-        color: var(--muted);
-        font-size: 1.2rem;
-        cursor: pointer;
-      }
-
-      .add-club-form {
-        display: grid;
-        gap: 0.6rem;
-        margin-top: 0.8rem;
-      }
-
-      .add-club-form[hidden],
-      .add-club-actions [hidden],
-      .field-error[hidden] {
-        display: none;
-      }
-
-      .add-club-form label {
-        display: grid;
-        gap: 0.25rem;
-        color: var(--text-soft);
-        font-size: 0.78rem;
-      }
-
-      .add-club-form input {
-        padding: 0.45rem 0.55rem;
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        background: var(--bg);
-        color: var(--text);
-        font-family: inherit;
-        font-size: 0.85rem;
-      }
-
-      .field-error {
-        color: #f5a3a3;
-        font-size: 0.72rem;
-      }
-
-      .add-club-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-        margin-top: 0.9rem;
-      }
-
-      .add-club-actions button {
-        padding: 0.4rem 0.85rem;
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        background: var(--surface-2);
-        color: var(--text);
-        font-family: inherit;
-        font-size: 0.78rem;
-        cursor: pointer;
-      }
-
-      .add-club-actions button.add-club-submit {
-        border-color: var(--gold-edge);
-        color: var(--gold);
-      }
-
       @media (width <= 700px) {
         :root {
           --chrome: 10rem;
@@ -637,7 +535,9 @@
     <header>
       <div class="masthead">
         <h1>中国台球厅巡礼</h1>
-        <p>走遍中国的三库台球厅，你能点亮全部星星吗？示例数据，可按目录格式替换。</p>
+        <p>
+          走遍中国的三库台球厅，你能点亮全部星星吗？示例数据，可按目录格式替换。
+        </p>
       </div>
       <div class="header-actions">
         <button
@@ -681,9 +581,6 @@
       <h2 class="sr-only">台球厅</h2>
       <div class="side-panel">
         <ul id="list"></ul>
-        <button type="button" class="add-club-open" id="add-club-open">
-          添加我的球厅 +
-        </button>
       </div>
       <div id="map"></div>
     </main>
@@ -694,18 +591,38 @@
         <div class="clubs-panel">
           <h2>台球厅目录</h2>
 
-          <section class="clubs-note" lang="zh-CN" id="instructions" tabindex="-1">
+          <section
+            class="clubs-note"
+            lang="zh-CN"
+            id="instructions"
+            tabindex="-1"
+          >
             <h2>玩法说明</h2>
-            <p>1. 左侧按积分从高到低排列球厅，点击任意球厅可在地图上定位并展开详情。</p>
-            <p>2. 展开后选择一种对局（三库或四球，单人或多人对战），以该球厅名义开局。</p>
-            <p>3. 积分来自 <code>/api/clubs/points</code>；离线或未接入后端时显示下方目录中的示例积分。</p>
+            <p>
+              1.
+              左侧按积分从高到低排列球厅，点击任意球厅可在地图上定位并展开详情。
+            </p>
+            <p>
+              2.
+              展开后选择一种对局（三库或四球，单人或多人对战），以该球厅名义开局。
+            </p>
+            <p>
+              3. 积分来自
+              <code>/api/clubs/points</code
+              >；离线或未接入后端时显示下方目录中的示例积分。
+            </p>
             <p>4. 通关后返回本页，该球厅的星星将被点亮并保存在本地浏览器中。</p>
-            <p>注：本页 12 家球厅的名称、地址、坐标与积分均为示例数据，不代表真实商户信息。</p>
+            <p>
+              注：本页 12
+              家球厅的名称、地址、坐标与积分均为示例数据，不代表真实商户信息。
+            </p>
           </section>
 
           <section class="clubs-howto" lang="zh-CN">
             <h2>三库怎么玩</h2>
-            <p>拖动球杆瞄准，再调整杆法与力度击球。母球需先撞目标球，再经三次库边反弹后碰到第二颗目标球才算得分；擦边未进也会记分，不用太紧张。</p>
+            <p>
+              拖动球杆瞄准，再调整杆法与力度击球。母球需先撞目标球，再经三次库边反弹后碰到第二颗目标球才算得分；擦边未进也会记分，不用太紧张。
+            </p>
           </section>
 
           <article
@@ -722,7 +639,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 北京, 朝阳区三里屯路 19 号 2 层</dd>
+              <dd data-field="address">
+                中国, 北京, 朝阳区三里屯路 19 号 2 层
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">12:00–次日 02:00</dd>
               <dt>球台</dt>
@@ -756,7 +675,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 上海, 静安区南京西路 868 号 3 层</dd>
+              <dd data-field="address">
+                中国, 上海, 静安区南京西路 868 号 3 层
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">10:00–次日 01:00</dd>
               <dt>球台</dt>
@@ -790,7 +711,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 广州, 天河区体育西路 57 号 2 层</dd>
+              <dd data-field="address">
+                中国, 广州, 天河区体育西路 57 号 2 层
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">13:00–次日 02:00</dd>
               <dt>球台</dt>
@@ -824,7 +747,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 深圳, 南山区后海大道 2088 号 B1</dd>
+              <dd data-field="address">
+                中国, 深圳, 南山区后海大道 2088 号 B1
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">11:00–24:00</dd>
               <dt>球台</dt>
@@ -858,7 +783,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 成都, 锦江区春熙路东段 12 号 4 层</dd>
+              <dd data-field="address">
+                中国, 成都, 锦江区春熙路东段 12 号 4 层
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">13:00–次日 02:00</dd>
               <dt>球台</dt>
@@ -960,7 +887,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 南京, 鼓楼区中山北路 28 号 2 层</dd>
+              <dd data-field="address">
+                中国, 南京, 鼓楼区中山北路 28 号 2 层
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">11:00–24:00</dd>
               <dt>球台</dt>
@@ -1028,7 +957,9 @@
             </h3>
             <dl class="club-meta">
               <dt>地址</dt>
-              <dd data-field="address">中国, 重庆, 渝中区解放碑步行街 9 号 5 层</dd>
+              <dd data-field="address">
+                中国, 重庆, 渝中区解放碑步行街 9 号 5 层
+              </dd>
               <dt>营业时间</dt>
               <dd data-field="hours">12:00–次日 02:00</dd>
               <dt>球台</dt>
@@ -1119,9 +1050,6 @@
           <section class="clubs-langs" lang="zh-CN">
             <h2>最后</h2>
             <p>
-              想把你常去的球厅加进这份名单？点左侧「添加我的球厅」提交名称与链接，审核后会出现在地图上。
-            </p>
-            <p>
               其他地区：<a href="index.html">东京台球厅巡礼</a> ·
               <a href="kmap.html">韩国台球厅巡礼</a> ·
               <a href="../">返回游戏大厅</a>
@@ -1130,43 +1058,6 @@
         </div>
       </details>
     </footer>
-
-    <dialog class="add-club" id="add-club" aria-labelledby="add-club-title">
-      <div class="add-club-head">
-        <h2 id="add-club-title">添加我的球厅</h2>
-        <button
-          type="button"
-          class="add-club-close"
-          id="add-club-close"
-          aria-label="关闭"
-        >
-          ×
-        </button>
-      </div>
-      <form class="add-club-form" id="add-club-form" novalidate>
-        <label>
-          球厅名称
-          <input name="club" type="text" maxlength="12" autocomplete="off" />
-        </label>
-        <p class="field-error" id="club-name-error" hidden></p>
-        <label>
-          球厅链接
-          <input name="clubUrl" type="url" autocomplete="off" placeholder="https://" />
-        </label>
-        <p class="field-error" id="club-url-error" hidden></p>
-        <p class="field-error" id="add-club-submit-error" hidden></p>
-        <div class="add-club-actions">
-          <button type="button" class="add-club-cancel" id="add-club-cancel">
-            取消
-          </button>
-          <button type="submit" class="add-club-submit">提交</button>
-        </div>
-      </form>
-      <div class="add-club-actions" id="add-club-success" hidden>
-        <p>已收到提交，谢谢！</p>
-        <button type="button" id="add-club-done">完成</button>
-      </div>
-    </dialog>
 
     <script>
       // The halls are real HTML in the footer directory (crawlers read them
@@ -1256,10 +1147,25 @@
       const DETAIL_ZOOM = 10
 
       const games = [
-        { ruleType: "threecushion", raceTo: 11, opponent: false, label: "三库（11分）" },
+        {
+          ruleType: "threecushion",
+          raceTo: 11,
+          opponent: false,
+          label: "三库（11分）",
+        },
         { ruleType: "sagu", raceTo: 5, opponent: false, label: "四球（5分）" },
-        { ruleType: "threecushion", raceTo: 11, opponent: true, label: "三库对战（×10）" },
-        { ruleType: "sagu", raceTo: 5, opponent: true, label: "四球对战（×10）" },
+        {
+          ruleType: "threecushion",
+          raceTo: 11,
+          opponent: true,
+          label: "三库对战（×10）",
+        },
+        {
+          ruleType: "sagu",
+          raceTo: 5,
+          opponent: true,
+          label: "四球对战（×10）",
+        },
       ]
 
       function gameHref(game, hall) {
@@ -1330,9 +1236,11 @@
       const query = new URLSearchParams(window.location.search)
       const visited = new Set()
       try {
-        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach(function (id) {
-          visited.add(id)
-        })
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").forEach(
+          function (id) {
+            visited.add(id)
+          }
+        )
       } catch (e) {
         console.log("map: could not read visited clubs", e)
       }
@@ -1416,24 +1324,44 @@
           item.classList.toggle("is-visited", hall.visited)
           item.innerHTML =
             '<span class="hall">' +
-            "<b>" + hall.name + "</b>" +
-            '<span class="meta">' + hall.district + "</span>" +
+            "<b>" +
+            hall.name +
+            "</b>" +
+            '<span class="meta">' +
+            hall.district +
             "</span>" +
-            '<span class="points" title="积分">' + hall.points + "</span>" +
+            "</span>" +
+            '<span class="points" title="积分">' +
+            hall.points +
+            "</span>" +
             '<span class="star" aria-hidden="true">☆</span>' +
             '<dl class="details">' +
-            "<dt>地址</dt><dd>" + hall.address + "</dd>" +
-            "<dt>营业</dt><dd>" + (hall.hours || "未提供") + "</dd>" +
-            "<dt>球台</dt><dd>" + (hall.tables || "未提供") + "</dd>" +
-            "<dt>访客</dt><dd>" + hall.visitors + "</dd>" +
-            "<dt>积分</dt><dd>" + hall.points + "</dd>" +
+            "<dt>地址</dt><dd>" +
+            hall.address +
+            "</dd>" +
+            "<dt>营业</dt><dd>" +
+            (hall.hours || "未提供") +
+            "</dd>" +
+            "<dt>球台</dt><dd>" +
+            (hall.tables || "未提供") +
+            "</dd>" +
+            "<dt>访客</dt><dd>" +
+            hall.visitors +
+            "</dd>" +
+            "<dt>积分</dt><dd>" +
+            hall.points +
+            "</dd>" +
             (hall.mapUrl || hall.website
               ? '<dt>链接</dt><dd class="site-links">' +
                 (hall.mapUrl
-                  ? '<a class="site" href="' + hall.mapUrl + '" target="_blank" rel="noopener">地图</a>'
+                  ? '<a class="site" href="' +
+                    hall.mapUrl +
+                    '" target="_blank" rel="noopener">地图</a>'
                   : "") +
                 (hall.website
-                  ? '<a class="site" href="' + hall.website + '" target="_blank" rel="noopener">官网</a>'
+                  ? '<a class="site" href="' +
+                    hall.website +
+                    '" target="_blank" rel="noopener">官网</a>'
                   : "") +
                 "</dd>"
               : "") +
@@ -1467,6 +1395,12 @@
           if (adapter) {
             markers[hall.name] = adapter.addMarker(hall, function () {
               select(hall.name, true)
+            })
+            adapter.addReference({
+              name: hall.name.slice(0, 2),
+              lat: hall.lat,
+              lng: hall.lng,
+              labelClass: "lm-hall-label",
             })
           }
         })
@@ -1508,116 +1442,6 @@
       })
       clubs.addEventListener("toggle", function () {
         if (adapter) adapter.invalidateSize()
-      })
-
-      // Add-a-club modal, mirroring kmap.html with Chinese messages.
-      const addClubDialog = document.getElementById("add-club")
-      const addClubForm = document.getElementById("add-club-form")
-      const addClubSuccess = document.getElementById("add-club-success")
-      const addClubSubmit = addClubForm.querySelector(".add-club-submit")
-      const clubInput = addClubForm.elements.club
-      const clubUrlInput = addClubForm.elements.clubUrl
-      const clubError = document.getElementById("club-name-error")
-      const clubUrlError = document.getElementById("club-url-error")
-      const addClubSubmitError = document.getElementById("add-club-submit-error")
-
-      function setFieldError(input, errorNode, message) {
-        errorNode.textContent = message
-        errorNode.hidden = !message
-        if (message) {
-          input.setAttribute("aria-invalid", "true")
-        } else {
-          input.removeAttribute("aria-invalid")
-        }
-      }
-
-      function showForm() {
-        addClubSuccess.hidden = true
-        addClubForm.hidden = false
-        setFieldError(clubInput, clubError, "")
-        setFieldError(clubUrlInput, clubUrlError, "")
-        addClubSubmitError.textContent = ""
-        addClubSubmitError.hidden = true
-      }
-
-      function closeAddClub() {
-        addClubDialog.close()
-      }
-
-      document
-        .getElementById("add-club-open")
-        .addEventListener("click", function () {
-          addClubForm.reset()
-          showForm()
-          addClubDialog.showModal()
-        })
-      ;["add-club-close", "add-club-cancel", "add-club-done"].forEach(function (id) {
-        document.getElementById(id).addEventListener("click", closeAddClub)
-      })
-      ;[clubInput, clubUrlInput].forEach(function (input) {
-        input.addEventListener("input", function () {
-          setFieldError(input, input === clubInput ? clubError : clubUrlError, "")
-        })
-        input.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" && !event.isComposing) {
-            event.preventDefault()
-            submitAddClub()
-          }
-        })
-      })
-
-      async function submitAddClub() {
-        if (addClubSubmit.disabled) return
-        const name = clubInput.value.trim()
-        const url = clubUrlInput.value.trim()
-        const nameMessage = !name
-          ? "请输入球厅名称。"
-          : name.length > 12
-            ? "球厅名称最多 12 个字。"
-            : ""
-        const urlMessage = !url
-          ? "请输入球厅链接。"
-          : !/^https?:\/\/\S+$/i.test(url)
-            ? "链接需以 http:// 或 https:// 开头。"
-            : ""
-        setFieldError(clubInput, clubError, nameMessage)
-        setFieldError(clubUrlInput, clubUrlError, urlMessage)
-        if (nameMessage) {
-          clubInput.focus()
-          return
-        }
-        if (urlMessage) {
-          clubUrlInput.focus()
-          return
-        }
-        addClubSubmitError.hidden = true
-        addClubSubmit.disabled = true
-        try {
-          const response = await fetch(API_BASE + "/api/clubs/pending", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: name, url: url }),
-          })
-          if (!response.ok) throw new Error("HTTP " + response.status)
-          addClubForm.hidden = true
-          addClubSuccess.hidden = false
-          document.getElementById("add-club-done").focus()
-        } catch (e) {
-          addClubSubmitError.textContent = "提交失败，请稍后重试。"
-          addClubSubmitError.hidden = false
-        } finally {
-          addClubSubmit.disabled = false
-        }
-      }
-
-      addClubForm.addEventListener("submit", function (event) {
-        event.preventDefault()
-        submitAddClub()
-      })
-
-      addClubDialog.addEventListener("close", function () {
-        addClubForm.reset()
-        showForm()
       })
 
       // Official NASG standard map (GS(2023)2767号), stored locally with no
