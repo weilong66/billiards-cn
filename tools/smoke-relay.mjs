@@ -1,6 +1,6 @@
 import { MessagingClient } from "@tailuge/messaging"
 
-const BASE = "http://localhost"
+const BASE = process.env.RELAY_BASE_URL ?? "http://localhost:18765"
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const timeout = (promise, label) =>
   Promise.race([

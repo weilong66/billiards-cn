@@ -76,7 +76,7 @@
         const hostname = window.location.hostname
         urlParams.set(
           "websocketserver",
-          `ws://${hostname === "::1" ? "localhost" : hostname}`
+          `ws://${hostname === "::1" ? "localhost" : hostname}:18765`
         )
       }
       if (!urlParams.has("ruletype")) {

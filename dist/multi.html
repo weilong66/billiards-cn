@@ -90,7 +90,7 @@
     <script>
       const hostname = window.location.hostname
       // Always use the relay deployed with this build. No third-party fallback.
-      const wss = `ws://${hostname === "::1" ? "localhost" : hostname}`
+      const wss = `ws://${hostname === "::1" ? "localhost" : hostname}:18765`
       const shotClock = urlParams.get("shotClock")
       const wssparam = `websocketserver=${wss}`
       const elts = document.getElementsByClassName("addwss")

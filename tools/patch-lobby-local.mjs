@@ -12,8 +12,9 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-const localApi = "`http://${window.location.hostname}:80`"
-const localWs = "`ws://${window.location.hostname}:80`"
+const relayPort = "18765"
+const localApi = "`http://${window.location.hostname}:18765`"
+const localWs = "`ws://${window.location.hostname}:18765`"
 const localSite = "`http://${window.location.hostname}:8080/`"
 const dashboard = "./dashboard.html"
 const usage = "./usage.html"
@@ -24,31 +25,31 @@ const patches = [
     bootstrap: [
       [
         "W=`wss://${D}`",
-        "W=ce?`ws://${window.location.hostname}:80`:`wss://${D}`",
+        "W=ce?`ws://${window.location.hostname}:18765`:`wss://${D}`",
       ],
       ['I="https://billiards-network.onrender.com"', `I=${localApi}`],
       ['q="https://scoreboard-tailuge.vercel.app"', `q=${localApi}`],
       [
         "mn=`https://${D}/api/stats`",
-        "mn=`http://${window.location.hostname}:80/api/stats`",
+        "mn=`http://${window.location.hostname}:18765/api/stats`",
       ],
       [
         "?`http://${location.hostname}:8080`:`https://${D}`",
-        "?`http://${location.hostname}:80`:`https://${D}`",
+        "?`http://${location.hostname}:18765`:`https://${D}`",
       ],
     ],
     forceLocal: [
       // The topbar/online-list client used this base directly, bypassing W.
       ["let i=`https://${D}`", `let i=${localApi}`],
       [
-        "W=ce?`ws://${window.location.hostname}:80`:`wss://${D}`",
+        "W=ce?`ws://${window.location.hostname}:18765`:`wss://${D}`",
         `W=${localWs}`,
       ],
       [
         'gs=ce?"./active.html":"https://billiards-network.onrender.com/active.html"',
         'gs="./active.html"',
       ],
-      [":`https://${D}`", ":`http://${location.hostname}:80`"],
+      [":`https://${D}`", ":`http://${location.hostname}:18765`"],
       [
         'D=typeof localStorage<"u"&&localStorage.getItem("useProxy")==="true"?"nchanproxy.tailuge.workers.dev":"billiards-network.onrender.com"',
         "D=window.location.hostname",
@@ -88,11 +89,11 @@ const patches = [
     ],
     forceLocal: [
       [
-        "bt=de?`ws://${window.location.hostname}:80`:`wss://${gt}`",
+        "bt=de?`ws://${window.location.hostname}:18765`:`wss://${gt}`",
         `bt=${localWs}`,
       ],
       [
-        'w=de?`http://${window.location.hostname}:80`:"https://billiards-network.onrender.com"',
+        'w=de?`http://${window.location.hostname}:18765`:"https://billiards-network.onrender.com"',
         `w=${localApi}`,
       ],
       [
@@ -119,20 +120,20 @@ const patches = [
       ['ve="https://scoreboard-tailuge.vercel.app"', `ve=${localApi}`],
       [
         "Fs=`https://${S}/api/stats`",
-        "Fs=`http://${window.location.hostname}:80/api/stats`",
+        "Fs=`http://${window.location.hostname}:18765/api/stats`",
       ],
       [
         '`${location.protocol==="https:"?"https:":"http:"}//${location.host}`',
-        "`http://${location.hostname}:80`",
+        "`http://${location.hostname}:18765`",
       ],
     ],
     forceLocal: [
       [
-        "xs=Xe?`ws://${window.location.hostname}:80`:`wss://${S}`",
+        "xs=Xe?`ws://${window.location.hostname}:18765`:`wss://${S}`",
         `xs=${localWs}`,
       ],
       [
-        'j=Xe?`http://${window.location.hostname}:80`:"https://billiards-network.onrender.com"',
+        'j=Xe?`http://${window.location.hostname}:18765`:"https://billiards-network.onrender.com"',
         `j=${localApi}`,
       ],
       [
@@ -145,7 +146,7 @@ const patches = [
       ],
       [
         'let t=`https://${typeof S<"u"&&S?S:"billiards-network.onrender.com"}`;',
-        "let t=`http://${location.hostname}:80`;",
+        "let t=`http://${location.hostname}:18765`;",
       ],
       [
         'function Sn(s,e=window.location,t="billiards-network.onrender.com")',
@@ -168,20 +169,20 @@ const patches = [
       ],
       [
         "Fs=`https://${L}/api/stats`",
-        "Fs=`http://${window.location.hostname}:80/api/stats`",
+        "Fs=`http://${window.location.hostname}:18765/api/stats`",
       ],
       [
         '`${location.protocol==="https:"?"https:":"http:"}//${location.host}`',
-        "`http://${location.hostname}:80`",
+        "`http://${location.hostname}:18765`",
       ],
     ],
     forceLocal: [
       [
-        "Be=pe?`ws://${window.location.hostname}:80`:`wss://${L}`",
+        "Be=pe?`ws://${window.location.hostname}:18765`:`wss://${L}`",
         `Be=${localWs}`,
       ],
       [
-        'W=pe?`http://${window.location.hostname}:80`:"https://billiards-network.onrender.com"',
+        'W=pe?`http://${window.location.hostname}:18765`:"https://billiards-network.onrender.com"',
         `W=${localApi}`,
       ],
       [
@@ -194,7 +195,7 @@ const patches = [
       ],
       [
         'let t=`https://${typeof L<"u"&&L?L:"billiards-network.onrender.com"}`;',
-        "let t=`http://${location.hostname}:80`;",
+        "let t=`http://${location.hostname}:18765`;",
       ],
       ["https://billiards-network.onrender.com/dashboard.html", dashboard],
       ["https://billiards-network.onrender.com/usage.html", usage],
@@ -210,20 +211,20 @@ const patches = [
       ['ki="https://scoreboard-tailuge.vercel.app"', `ki=${localApi}`],
       [
         "cs=`https://${N}/api/stats`",
-        "cs=`http://${window.location.hostname}:80/api/stats`",
+        "cs=`http://${window.location.hostname}:18765/api/stats`",
       ],
       [
         '`${location.protocol==="https:"?"https:":"http:"}//${location.host}`',
-        "`http://${location.hostname}:80`",
+        "`http://${location.hostname}:18765`",
       ],
     ],
     forceLocal: [
       [
-        "Rt=oe?`ws://${window.location.hostname}:80`:`wss://${N}`",
+        "Rt=oe?`ws://${window.location.hostname}:18765`:`wss://${N}`",
         `Rt=${localWs}`,
       ],
       [
-        'le=oe?`http://${window.location.hostname}:80`:"https://billiards-network.onrender.com"',
+        'le=oe?`http://${window.location.hostname}:18765`:"https://billiards-network.onrender.com"',
         `le=${localApi}`,
       ],
       [
@@ -236,7 +237,7 @@ const patches = [
       ],
       [
         'let t=`https://${typeof N<"u"&&N?N:"billiards-network.onrender.com"}`;',
-        "let t=`http://${location.hostname}:80`;",
+        "let t=`http://${location.hostname}:18765`;",
       ],
       ["https://billiards-network.onrender.com/dashboard.html", dashboard],
       ["https://billiards-network.onrender.com/usage.html", usage],
@@ -248,17 +249,25 @@ const patches = [
     forceLocal: [
       [
         'const API_BASE = "https://scoreboard-tailuge.vercel.app"',
-        "const API_BASE = `http://${window.location.hostname}:80`",
+        "const API_BASE = `http://${window.location.hostname}:18765`",
       ],
     ],
   },
 ]
 
+// Upgrade builds that were already patched for the legacy :80 relay port.
+function migrateLegacyPort(source) {
+  return source
+    .replace(/(hostname\}:)80(?!\d)/g, `$1${relayPort}`)
+    .replace(/(location\.hostname\s*\+\s*":)80(?!\d)/g, `$1${relayPort}`)
+}
+
 let changed = 0
 for (const { file, bootstrap, forceLocal } of patches) {
   const target = new URL(`../${file}`, import.meta.url)
-  let source = readFileSync(target, "utf8")
-  let fileChanged = false
+  const raw = readFileSync(target, "utf8")
+  let source = migrateLegacyPort(raw)
+  let fileChanged = source !== raw
   // Once force-local is applied the bootstrap shape no longer exists; that is
   // fine, the bundle is already in its final state.
   const forceLocalMarkers = forceLocal.map(([, after]) => after)
@@ -288,7 +297,7 @@ function* htmlFiles(dir) {
   }
 }
 const inlineFetch = 'fetch("https://billiards-network.onrender.com/api/'
-const inlineFetchLocal = 'fetch("http://" + location.hostname + ":80/api/'
+const inlineFetchLocal = 'fetch("http://" + location.hostname + ":18765/api/'
 // Static pages also link/load images from the production hosts. Rewrite them
 // to root-relative paths so an offline LAN deployment never leaves the host.
 const htmlLinks = [
@@ -299,7 +308,7 @@ const htmlLinks = [
   ['src="https://billiards.tailuge.workers.dev/', 'src="/'],
 ]
 // The lobby's pass-through service worker proxied every GET (including the
-// local relay on :80 and Google Fonts) and could stall arena loading offline.
+// local relay on :18765 and Google Fonts) and could stall arena loading offline.
 // Unregister it and drop the external font requests for local-only use.
 const lobbyRemovals = [
   [
@@ -346,14 +355,15 @@ const lobbyRemovals = [
 for (const file of htmlFiles(
   fileURLToPath(new URL("../dist/", import.meta.url))
 )) {
-  const source = readFileSync(file, "utf8")
+  const raw = readFileSync(file, "utf8")
+  const source = migrateLegacyPort(raw)
   let next = source.split(inlineFetch).join(inlineFetchLocal)
   for (const [before, after] of htmlLinks) next = next.split(before).join(after)
   if (file.endsWith("lobby.html")) {
     for (const [before, after] of lobbyRemovals)
       next = next.split(before).join(after)
   }
-  if (next !== source) {
+  if (next !== raw) {
     writeFileSync(file, next)
     changed++
     console.log(`[patch-lobby-local] patched ${file}`)

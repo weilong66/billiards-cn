@@ -25,9 +25,11 @@ export function getLobbyUrl(tournamentId?: string): string {
   return url.toString()
 }
 
-// The relay is deployed alongside the site, on port 80 of the same host.
+// The relay runs on a dedicated high port of the same host, so it does not
+// collide with nginx/Apache on port 80 when the static site is served locally.
 // Using the current hostname keeps localhost, LAN IPs and deployments working
 // without any WAN access.
-export const LOBBY_NCHAN_URL = `ws://${localHost}`
-export const ARENA_BASE_URL = `http://${localHost}`
-export const SCOREBOARD_BASE_URL = `http://${localHost}`
+export const RELAY_PORT = 18765
+export const LOBBY_NCHAN_URL = `ws://${localHost}:${RELAY_PORT}`
+export const ARENA_BASE_URL = `http://${localHost}:${RELAY_PORT}`
+export const SCOREBOARD_BASE_URL = `http://${localHost}:${RELAY_PORT}`

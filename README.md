@@ -63,7 +63,7 @@
 
 ### 工作方式
 
-- `tools/local-relay.mjs` 是一个单文件 Node 中继，默认监听 `0.0.0.0:80`：内存维护在线状态、挑战与对局消息；用 `node:sqlite` 把排行榜、战绩、高分、赛区、速通成绩持久化到 `data/relay.sqlite`（已加入 `.gitignore`）。它提供 presence/table/arena 的 WebSocket 订阅与 POST 发布、在线快照、心跳，以及与线上结构一致的大厅数据接口（`/api/summary`、`/api/match-results`、`/api/rank`、`/api/match-replay`、`/api/arena`、`/api/stats` 等）。地图页的球厅积分也由它提供：`GET /api/clubs/points` 按 `matches.club`（来自对局链接的 `?club=`）汇总胜者得分 `points` 与对局数 `visits`，可用 `yarn test:clubs` 独立验证。
+- `tools/local-relay.mjs` 是一个单文件 Node 中继，默认监听 `0.0.0.0:18765`：内存维护在线状态、挑战与对局消息；用 `node:sqlite` 把排行榜、战绩、高分、赛区、速通成绩持久化到 `data/relay.sqlite`（已加入 `.gitignore`）。它提供 presence/table/arena 的 WebSocket 订阅与 POST 发布、在线快照、心跳，以及与线上结构一致的大厅数据接口（`/api/summary`、`/api/match-results`、`/api/rank`、`/api/match-replay`、`/api/arena`、`/api/stats` 等）。地图页的球厅积分也由它提供：`GET /api/clubs/points` 按 `matches.club`（来自对局链接的 `?club=`）汇总胜者得分 `points` 与对局数 `visits`，可用 `yarn test:clubs` 独立验证。
 - 页面与源码中所有指向第三方中继的地址都已移除，URL 一律由当前访问的主机名派生（`window.location.hostname`），所以 localhost、LAN IP、生产部署都只会连接随站点一起部署的中继。
 - `tools/patch-lobby-local.mjs` 把 `@tailuge/messaging` crossdeploy 生成的 `lobby` / `arena` / `challenge` / `map` / `reveal` / `speedrun` bundle，以及 dist 下 HTML 里的内联请求与资源链接，全部改为本地地址。
 - `tools/translate-lobby-zh.mjs` 把大厅 bundle 里的繁体语言包、每日提示和硬编码英文 UI 文本统一改为简体中文。
@@ -83,7 +83,7 @@ yarn build
 # 跑一次本地化补丁与翻译
 yarn patch:lobby
 
-# 同时启动中继（80 端口）和静态服务（8080 端口）
+# 同时启动中继（18765 端口）和静态服务（8080 端口）
 yarn serve:multi
 ```
 
@@ -97,7 +97,7 @@ yarn serve:multi
 
 | 命令 | 作用 |
 | :--- | :--- |
-| `yarn relay` | 仅启动本地中继（80 端口） |
+| `yarn relay` | 仅启动本地中继（18765 端口） |
 | `yarn serve` | 仅启动静态服务（webpack watch + http-server，8080 端口） |
 | `yarn serve:multi` | 同时启动中继与静态服务 |
 | `yarn patch:lobby` | 对 crossdeploy 产物执行本地化补丁 + 简体中文翻译 + 首页/挑战页/翻牌页中文化（幂等） |
@@ -107,7 +107,7 @@ yarn serve:multi
 | `yarn test:lobby` | 大厅接口冒烟测试（自启独立中继与临时库，结束自动清理） |
 | `yarn relay:reset` | 清空本地 SQLite 数据（需先停止中继） |
 
-说明：本地中继只覆盖本地联调所需的传输与数据能力，数据全部存在本机 SQLite 中，重启服务不会丢失；清空用 `yarn relay:reset`。回放跳转默认指向 `http://localhost:8080/`，可用环境变量 `GAME_BASE_URL` 覆盖；中继数据库路径可用 `RELAY_DB_PATH` 覆盖，端口可用 `--port` 调整。
+说明：本地中继只覆盖本地联调所需的传输与数据能力，数据全部存在本机 SQLite 中，重启服务不会丢失；清空用 `yarn relay:reset`。中继默认使用不常用端口 `18765`，避免与占用 80 端口的 nginx/Apache 冲突；前端（`src/network/client/constants.ts`、`tools/patch-lobby-local.mjs` 生成的各个大厅/竞技场 bundle、`dist/multi.html` 等）已统一指向该端口。回放跳转默认指向 `http://localhost:8080/`，可用环境变量 `GAME_BASE_URL` 覆盖；中继数据库路径可用 `RELAY_DB_PATH` 覆盖，端口可用 `--port` 或 `PORT` 覆盖（若改端口，需同步修改前端常量与 `tools/patch-lobby-local.mjs` 中的 `relayPort` 后重新 `yarn build` 和 `yarn patch:lobby`）。
 
 ## 参考资料
 

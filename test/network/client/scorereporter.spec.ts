@@ -1,5 +1,6 @@
 // test/network/client/scorereporter.spec.ts
 import { ScoreReporter } from "../../../src/network/client/scorereporter"
+import { ARENA_BASE_URL } from "../../../src/network/client/constants"
 import { MatchResult } from "../../../src/network/client/matchresult"
 import { Session } from "../../../src/network/client/session"
 import { MatchResultHelper } from "../../../src/network/client/matchresult"
@@ -46,7 +47,7 @@ describe("ScoreReporter", () => {
     await promise
 
     expect(mockFetch).toHaveBeenCalledWith(
-      "http://localhost/api/match-results",
+      `${ARENA_BASE_URL}/api/match-results`,
       expect.any(Object)
     )
   })
@@ -128,7 +129,7 @@ describe("ScoreReporter", () => {
       "loser-1"
     )
     expect(mockFetch).toHaveBeenCalledWith(
-      "http://localhost/api/arena/tournament%2F1/result",
+      `${ARENA_BASE_URL}/api/arena/tournament%2F1/result`,
       {
         method: "POST",
         mode: "cors",
@@ -146,7 +147,7 @@ describe("ScoreReporter", () => {
     expect(console.log).toHaveBeenCalledWith(
       "Uploading tournament arena result:",
       {
-        url: "http://localhost/api/arena/tournament%2F1/result",
+        url: `${ARENA_BASE_URL}/api/arena/tournament%2F1/result`,
         payload: {
           challengeId: "table-1",
           winnerId: "winner-1",

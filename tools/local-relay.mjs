@@ -15,7 +15,7 @@
  * needs to import the private wire codec. `meta` is stamped with the same
  * compact keys (`i` = msgId, `t` = ts, `o` = origin, `u` = ua, `c` = country).
  *
- * Usage: node tools/local-relay.mjs [--port 80]
+ * Usage: node tools/local-relay.mjs [--port 18765]
  */
 import http from "node:http"
 import { mkdirSync, readFileSync } from "node:fs"
@@ -28,7 +28,9 @@ import { WebSocketServer } from "ws"
 const args = process.argv.slice(2)
 const portArg = args.indexOf("--port")
 const PORT =
-  portArg >= 0 ? Number(args[portArg + 1]) : Number(process.env.PORT ?? 80)
+  portArg >= 0
+    ? Number(args[portArg + 1])
+    : Number(process.env.PORT ?? 18765)
 const MAX_TABLE_MESSAGES = 3000
 const MAX_ARENA_MESSAGES = 20
 const MAX_BODY_BYTES = 1024 * 1024
