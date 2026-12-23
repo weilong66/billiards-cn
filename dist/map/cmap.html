@@ -366,7 +366,7 @@
         flex: 1 1 auto;
         min-width: 0;
         min-height: 0;
-        background: #14181a;
+        background: #fbfcfd;
       }
 
       .add-club-open {
@@ -1250,7 +1250,9 @@
           })
       }
 
-      const HOME_VIEW = { lat: 34.5, lng: 106.0, zoom: 4 }
+      // Centred on the full official sheet so its approval number and the
+      // South China Sea inset stay visible at the initial view.
+      const HOME_VIEW = { lat: 36.5249, lng: 106.0011, zoom: 3.5 }
       const DETAIL_ZOOM = 10
 
       const games = [
@@ -1618,22 +1620,20 @@
         showForm()
       })
 
-      // Pure-local graticule map: no keys, no tiles, no network needed.
+      // Official NASG standard map (GS(2023)2767号), stored locally with no
+      // keys or tiles; halls are projected onto the same Albers sheet.
       if (window.LocalMap) {
+        const projection = window.LocalMap.chinaStandardProjection()
         adapter = window.LocalMap.create("map", {
           home: HOME_VIEW,
           minZoom: 3,
           maxZoom: 14,
-          ariaLabel: "经纬网格示意地图：中国台球厅分布",
+          baseMap: "china-standard-map.jpg",
+          projection: projection,
+          kmPerWorldPx: projection.kmPerWorldPx,
+          credit: "审图号：GS(2023)2767号 · 自然资源部监制",
+          ariaLabel: "中国标准地图（GS(2023)2767号）：中国台球厅分布",
           labels: { zoomIn: "放大", zoomOut: "缩小", reset: "重置视角" },
-        })
-        halls.forEach(function (hall) {
-          adapter.addReference({
-            name: hall.district,
-            lat: hall.lat,
-            lng: hall.lng,
-            city: true,
-          })
         })
       }
       fetchClubPoints().then(buildHalls)

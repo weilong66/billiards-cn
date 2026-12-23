@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>排行榜——台球 Elo 评分</title>
+    <meta
+      name="description"
+      content="本地台球排行榜：各玩法的 Elo 评分与高分榜。"
+    />
+    <link rel="canonical" href="/elo" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --panel: #fff;
+        --ink: #1c2430;
+        --muted: #667085;
+        --line: #e4e7ec;
+        --accent: #7a0f1a;
+        --gold: #b8860b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14181f;
+          --panel: #1e242d;
+          --ink: #e7ebf0;
+          --muted: #98a2b3;
+          --line: #2f3742;
+          --accent: #e05252;
+          --gold: #e0b64c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 0;
+      }
+      h1 .sub {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--muted);
+        margin-left: 0.5rem;
+      }
+      a {
+        color: var(--accent);
+      }
+      .back {
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
+        overflow: hidden;
+      }
+      section h2 {
+        font-size: 1.05rem;
+        margin: 0 0 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      section h2 .en {
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.35rem 0.4rem;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+      td.rank {
+        width: 2.2rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      td.rank.medal {
+        color: var(--gold);
+        font-weight: 700;
+      }
+      td.score {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-style: italic;
+      }
+      .status {
+        text-align: center;
+        color: var(--muted);
+        padding: 3rem 0;
+      }
+      .note {
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>台球排行榜<span class="sub">Elo 评分与高分榜</span></h1>
+        <a class="back" href="/lobby.html">← 返回大厅</a>
+      </header>
+      <div id="status" class="status">正在加载排行榜…</div>
+      <div id="ratings" class="grid" hidden></div>
+      <h2 style="margin-top: 2rem">高分榜</h2>
+      <div id="hiscores" class="grid" hidden></div>
+      <p class="note">
+        数据由本地中继保存，仅统计通过本地服务完成的对局。评分采用经典 Elo（K=32）。
+      </p>
+    </main>
+    <script type="module">
+      const RULE_NAMES = {
+        threecushion: "三库开伦",
+        sagu: "四球",
+        snooker: "斯诺克",
+        nineball: "九号球",
+        eightball: "八号球",
+        libre: "自由球",
+      }
+      const HISCORE_NAMES = {
+        snooker: "斯诺克",
+        nineball: "九号球",
+        threecushion: "三库开伦",
+        "threecushion:traditional": "三库开伦（传统）",
+        sagu: "四球",
+        libre: "自由球",
+      }
+      const escapeHtml = (value) =>
+        String(value ?? "").replace(/[&<>"']/g, (ch) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
+        )
+
+      const statusEl = document.getElementById("status")
+      const ratingsEl = document.getElementById("ratings")
+      const hiscoresEl = document.getElementById("hiscores")
+
+      function table(rows, scoreHeader) {
+        if (!rows || rows.length === 0) {
+          return '<p class="empty">暂无记录</p>'
+        }
+        const medals = ["🥇", "🥈", "🥉"]
+        const body = rows
+          .map((row, index) => {
+            const rank = index < 3 ? medals[index] : String(index + 1)
+            const name = escapeHtml(row.name)
+            const score = Math.round(Number(row.rating ?? row.score ?? 0))
+            return `<tr><td class="rank${index < 3 ? " medal" : ""}">${rank}</td><td>${name}</td><td class="score">${score}</td></tr>`
+          })
+          .join("")
+        return `<table><thead><tr><th>#</th><th>名字</th><th style="text-align:right">${scoreHeader}</th></tr></thead><tbody>${body}</tbody></table>`
+      }
+
+      function panel(title, en, rows, scoreHeader) {
+        return `<section><h2>${escapeHtml(title)}<span class="en">${escapeHtml(en)}</span></h2>${table(rows, scoreHeader)}</section>`
+      }
+
+      async function load() {
+        // The relay listens on port 80 on the current host; /api/summary is
+        // served there regardless of whether this page came from 80 or 8080.
+        const host = window.location.hostname || "localhost"
+        const urls = [`http://${host}/api/summary`, "/api/summary"]
+        let data
+        for (const url of urls) {
+          try {
+            const response = await fetch(url)
+            if (response.ok) {
+              data = await response.json()
+              break
+            }
+          } catch {
+            // try the next candidate
+          }
+        }
+        if (!data) {
+          statusEl.textContent = "无法连接本地中继，请确认已运行 yarn serve:multi。"
+          return
+        }
+        statusEl.hidden = true
+        const topPlayers = data.topPlayers || {}
+        const ratingsHtml = Object.entries(RULE_NAMES)
+          .map(([key, name]) => panel(name, key, topPlayers[key], "评分"))
+          .join("")
+        ratingsEl.innerHTML = ratingsHtml
+        ratingsEl.hidden = false
+
+        const hiscores = data.hiscores || {}
+        const hiscoresHtml = Object.entries(HISCORE_NAMES)
+          .map(([key, name]) => panel(name, key, hiscores[key], "分数"))
+          .join("")
+        hiscoresEl.innerHTML = hiscoresHtml
+        hiscoresEl.hidden = false
+      }
+
+      load()
+    </script>
+  </body>
+</html>

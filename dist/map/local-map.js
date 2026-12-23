@@ -1,8 +1,9 @@
 /* Pure-local coordinate map shared by index.html, kmap.html and cmap.html.
  *
- * Draws a latitude/longitude graticule and plots halls by projected
- * coordinates as inline SVG. No external tiles, no API keys, no network
- * requests, and no hand-drawn national borders or coastlines.
+ * Draws a latitude/longitude graticule (or an official standard-map image with
+ * an approval number) and plots halls by projected coordinates as inline SVG.
+ * No external tiles, no API keys, no network requests, and no hand-drawn
+ * national borders or coastlines.
  */
 ;(function () {
   const SVG_NS = "http://www.w3.org/2000/svg"
@@ -52,6 +53,68 @@
     return Math.max(min, Math.min(max, value))
   }
 
+  // Projection for the official NASG 1:7.4M China standard map (GS(2023)2767).
+  // Albers equal-area conic (25°N / 47°N, central meridian 105°E) plus an
+  // affine fit against seven provincial capitals on the 3000×2130 image.
+  // Coordinates are returned in world pixels; zoom 4 frames the whole sheet.
+  function chinaStandardProjection() {
+    const rad = Math.PI / 180
+    const phi1 = 25 * rad
+    const phi2 = 47 * rad
+    const lam0 = 105 * rad
+    const n = 0.5 * (Math.sin(phi1) + Math.sin(phi2))
+    const C = Math.cos(phi1) ** 2 + 2 * n * Math.sin(phi1)
+    const rho0 = Math.sqrt(C) / n
+    const ax = 1.07742491
+    const bx = 0.08955826
+    const tx = 0.42999334
+    const ay = 0.04421032
+    const by = -1.06264113
+    const ty = 1.00884275
+    const det = ax * by - bx * ay
+    const BASE = 64
+    const ASPECT = 2130 / 3000
+    const KM_PER_WORLD_PX = 5824 / BASE
+
+    function toAlbers(lat, lng) {
+      const p = lat * rad
+      const L = lng * rad
+      const rho = Math.sqrt(C - 2 * n * Math.sin(p)) / n
+      const th = n * (L - lam0)
+      return { X: rho * Math.sin(th), Y: rho0 - rho * Math.cos(th) }
+    }
+
+    function fromAlbers(X, Y) {
+      const rho = Math.sqrt(X * X + (rho0 - Y) * (rho0 - Y))
+      const p = Math.asin(clamp((C - (n * rho) ** 2) / (2 * n), -1, 1))
+      const th = Math.atan2(X, rho0 - Y)
+      return { lat: p / rad, lng: (lam0 + th / n) / rad }
+    }
+
+    return {
+      aspect: ASPECT,
+      kmPerWorldPx: KM_PER_WORLD_PX,
+      worldSize: (zoom) => BASE * Math.pow(2, zoom),
+      project(lat, lng, zoom) {
+        const a = toAlbers(lat, lng)
+        const s = BASE * Math.pow(2, zoom)
+        return {
+          x: (ax * a.X + bx * a.Y + tx) * s,
+          y: (ay * a.X + by * a.Y + ty) * s,
+        }
+      },
+      unproject(x, y, zoom) {
+        const s = BASE * Math.pow(2, zoom)
+        const du = x / s - tx
+        const dv = y / s - ty
+        return fromAlbers(
+          (by * du - bx * dv) / det,
+          (-ay * du + ax * dv) / det
+        )
+      },
+    }
+  }
+
   function create(containerId, options) {
     const container =
       typeof containerId === "string"
@@ -60,6 +123,11 @@
     const home = options.home || { lat: 35, lng: 135, zoom: 6 }
     const minZoom = options.minZoom !== undefined ? options.minZoom : 2
     const maxZoom = options.maxZoom !== undefined ? options.maxZoom : 17
+    const projection = options.projection || {
+      worldSize: (zoom) => TILE * Math.pow(2, zoom),
+      project: project,
+      unproject: unproject,
+    }
     const view = { lat: home.lat, lng: home.lng, zoom: home.zoom }
     const listeners = []
     const markers = []
@@ -67,6 +135,8 @@
     const references = []
     let animation = null
     let drag = null
+
+    if (options.baseMap) container.classList.add("lm-light")
 
     const svg = el("svg", {
       class: "local-map",
@@ -87,7 +157,25 @@
       refLayer,
       markerLayer,
     ].forEach((layer) => svg.appendChild(layer))
+
     container.appendChild(svg)
+
+    let baseImg = null
+    if (options.baseMap) {
+      baseImg = document.createElement("img")
+      baseImg.className = "lm-basemap"
+      baseImg.src = options.baseMap
+      baseImg.alt = ""
+      baseImg.draggable = false
+      container.insertBefore(baseImg, svg)
+    }
+
+    if (options.credit) {
+      const credit = document.createElement("div")
+      credit.className = "lm-credit"
+      credit.textContent = options.credit
+      container.appendChild(credit)
+    }
 
     // Thin chart frame with corner brackets, a north arrow and a live scale
     // bar give the graticule a cartographic finish without implying borders.
@@ -148,8 +236,8 @@
 
     function toScreen(lat, lng) {
       const box = size()
-      const center = project(view.lat, view.lng, view.zoom)
-      const point = project(lat, lng, view.zoom)
+      const center = projection.project(view.lat, view.lng, view.zoom)
+      const point = projection.project(lat, lng, view.zoom)
       return {
         x: box.x / 2 + (point.x - center.x),
         y: box.y / 2 + (point.y - center.y),
@@ -158,12 +246,24 @@
 
     function fromScreen(x, y) {
       const box = size()
-      const center = project(view.lat, view.lng, view.zoom)
-      return unproject(
+      const center = projection.project(view.lat, view.lng, view.zoom)
+      return projection.unproject(
         center.x + (x - box.x / 2),
         center.y + (y - box.y / 2),
         view.zoom
       )
+    }
+
+    function drawBaseMap() {
+      if (!baseImg) return
+      const box = size()
+      const w = projection.worldSize(view.zoom)
+      const h = w * projection.aspect
+      const center = projection.project(view.lat, view.lng, view.zoom)
+      baseImg.style.width = w.toFixed(1) + "px"
+      baseImg.style.height = h.toFixed(1) + "px"
+      baseImg.style.left = (box.x / 2 - center.x).toFixed(1) + "px"
+      baseImg.style.top = (box.y / 2 - center.y).toFixed(1) + "px"
     }
 
     function drawGrid() {
@@ -259,9 +359,10 @@
     }
 
     function drawScale() {
-      const kmPerPx =
-        (40075.016686 * Math.cos((view.lat * Math.PI) / 180)) /
-        (TILE * Math.pow(2, view.zoom))
+      const kmPerPx = options.kmPerWorldPx
+        ? options.kmPerWorldPx / Math.pow(2, view.zoom)
+        : (40075.016686 * Math.cos((view.lat * Math.PI) / 180)) /
+          (TILE * Math.pow(2, view.zoom))
       let chosen = SCALE_STEPS[0]
       for (const candidate of SCALE_STEPS) {
         if (candidate / kmPerPx <= 112) chosen = candidate
@@ -336,7 +437,14 @@
 
     function render() {
       svg.setAttribute("viewBox", `0 0 ${size().x} ${size().y}`)
-      drawGrid()
+      if (baseImg) {
+        drawBaseMap()
+        minorLayer.textContent = ""
+        gridLayer.textContent = ""
+        crossLayer.textContent = ""
+      } else {
+        drawGrid()
+      }
       drawScale()
       drawLines()
       drawReferences()
@@ -389,8 +497,8 @@
     // container centre — used to keep a hall clear of the floating list.
     function offsetCenter(lat, lng, dx, dy, zoom) {
       const z = clamp(zoom !== undefined ? zoom : view.zoom, minZoom, maxZoom)
-      const p = project(lat, lng, z)
-      return unproject(p.x - dx, p.y - dy, z)
+      const p = projection.project(lat, lng, z)
+      return projection.unproject(p.x - dx, p.y - dy, z)
     }
 
     function addMarker(hall, onSelect) {
@@ -478,7 +586,7 @@
         id: event.pointerId,
         x: event.clientX,
         y: event.clientY,
-        center: project(view.lat, view.lng, view.zoom),
+        center: projection.project(view.lat, view.lng, view.zoom),
       }
       svg.classList.add("is-dragging")
       svg.setPointerCapture(event.pointerId)
@@ -487,7 +595,7 @@
       if (!drag || drag.id !== event.pointerId) return
       const dx = event.clientX - drag.x
       const dy = event.clientY - drag.y
-      const next = unproject(
+      const next = projection.unproject(
         drag.center.x - dx,
         drag.center.y - dy,
         view.zoom
@@ -527,5 +635,8 @@
     return api
   }
 
-  window.LocalMap = { create: create }
+  window.LocalMap = {
+    create: create,
+    chinaStandardProjection: chinaStandardProjection,
+  }
 })()

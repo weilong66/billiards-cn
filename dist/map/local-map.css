@@ -1,6 +1,6 @@
 /* Shared local coordinate-map styles for index.html (Tokyo), kmap.html
    (Korea) and cmap.html (China). No external tiles, no API keys: the base is
-   a latitude/longitude graticule rendered as inline SVG. */
+   either an inline SVG graticule or an official standard-map image. */
 
 .local-map {
   display: block;
@@ -339,3 +339,124 @@
   background: var(--hover, #2c3235);
   color: var(--text, #eae6dd);
 }
+
+/* Official standard-map image mode: the image is positioned by the same
+   projection as the SVG markers, so panning and zooming stay locked. */
+.lm-basemap {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  opacity: 0.92;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lm-credit {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 5;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgb(90 100 104 / 40%);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 86%);
+  color: #3d464a;
+  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 0.66rem;
+  pointer-events: none;
+}
+
+/* Contrast overrides when the official light-coloured standard map is the
+   background. Only the overlay chrome changes — the map image itself is never
+   recoloured or simplified. */
+/* stylelint-disable no-descending-specificity */
+.lm-light .local-map {
+  background: #fbfcfd;
+}
+
+.lm-light .lm-frame {
+  border-color: rgb(40 60 70 / 14%);
+}
+
+.lm-light .lm-frame::before,
+.lm-light .lm-frame::after {
+  border-color: rgb(40 60 70 / 40%);
+}
+
+.lm-light .lm-compass line,
+.lm-light .lm-compass-s {
+  stroke: #5b6b72;
+}
+
+.lm-light .lm-compass text {
+  fill: #3d4d54;
+}
+
+.lm-light .lm-compass-n {
+  fill: #b07c24;
+}
+
+.lm-light .lm-scale {
+  color: #3d4d54;
+}
+
+.lm-light .lm-scale-bar {
+  border-color: rgb(61 77 84 / 55%);
+  background: linear-gradient(
+    to right,
+    rgb(61 77 84 / 65%) 0 50%,
+    transparent 50% 100%
+  );
+}
+
+.lm-light .lm-controls {
+  border-color: rgb(61 77 84 / 30%);
+  box-shadow: 0 4px 14px -4px rgb(40 50 55 / 30%);
+}
+
+.lm-light .lm-controls button {
+  background: rgb(255 255 255 / 92%);
+  color: #2e3a40;
+}
+
+.lm-light .lm-controls button + button {
+  border-top-color: rgb(61 77 84 / 25%);
+}
+
+.lm-light .lm-controls button:hover {
+  background: #eef2f4;
+  color: #162024;
+}
+
+.lm-light .hall-dot .lm-halo {
+  fill: #2d6bbf;
+}
+
+.lm-light .hall-dot.is-visited .lm-halo {
+  fill: #c99730;
+}
+
+.lm-light .hall-dot path {
+  fill: rgb(255 255 255 / 94%);
+  stroke: #174a8a;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 35%));
+}
+
+.lm-light .hall-dot:hover path,
+.lm-light .hall-dot:focus-visible path {
+  stroke: #0d66d0;
+}
+
+.lm-light .hall-dot.is-chosen path {
+  stroke: #0d66d0;
+  stroke-width: 3;
+}
+
+.lm-light .hall-dot.is-visited path,
+.lm-light .hall-dot.is-visited.is-chosen path {
+  fill: #e3c07b;
+  stroke: #8a6a2f;
+}
+
+/* stylelint-enable no-descending-specificity */

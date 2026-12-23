@@ -1,5 +1,12 @@
-# generated js files
-
+# Generated webpack bundles (static assets and hand-maintained scripts stay tracked)
+dist/*.js
+dist/*.js.map
+!dist/lobby.js
+!dist/arena.js
+!dist/sw.js
+!dist/ww-node.js
+!dist/map/*
+dist.tsconfig.tsbuildinfo
 
 # Logs
 logs
@@ -85,8 +92,6 @@ rg.sh
 
 
 
-dist
-test
 telemetry-id
 src/utils/version.ts
 
