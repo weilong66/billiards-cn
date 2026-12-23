@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>环境美化 - 墙壁与地板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo:wght@200;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #12161d;
+        --panel: rgb(18 22 29 / 86%);
+        --panel-border: #2a323e;
+        --text: #e6edf3;
+        --muted: #8b95a5;
+        --accent: #4a9eff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Exo,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        font-weight: 200;
+        user-select: none;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+        font-weight: 200;
+      }
+
+      #view {
+        position: fixed;
+        inset: 0;
+      }
+
+      #view canvas {
+        display: block;
+      }
+
+      #params {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        width: 220px;
+        padding: 10px;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 10px;
+        box-shadow: 0 8px 28px rgb(0 0 0 / 45%);
+        backdrop-filter: blur(8px);
+        max-height: calc(100vh - 16px);
+        overflow-y: auto;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .section-title {
+        margin: 10px 0 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--panel-border);
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+
+      .style-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+
+      .style-btn {
+        padding: 5px 2px;
+        border: 1px solid var(--panel-border);
+        border-radius: 6px;
+        background: rgb(255 255 255 / 5%);
+        color: var(--text);
+        font-size: 0.68rem;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .style-btn:hover {
+        background: rgb(255 255 255 / 12%);
+      }
+
+      .style-btn.active {
+        background: rgb(74 158 255 / 22%);
+        border-color: var(--accent);
+      }
+
+      .swatch-row {
+        margin-bottom: 7px;
+      }
+
+      .swatch-row label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.68rem;
+        margin-bottom: 4px;
+      }
+
+      .swatch-row.inactive {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .swatch {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid rgb(255 255 255 / 20%);
+        cursor: pointer;
+        padding: 0;
+        transition:
+          transform 0.1s ease,
+          box-shadow 0.1s ease;
+      }
+
+      .swatch:hover {
+        transform: scale(1.2);
+      }
+
+      .swatch.active {
+        box-shadow: 0 0 0 2px var(--accent);
+        transform: scale(1.12);
+      }
+
+      .color-input {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        border: 1px solid var(--panel-border);
+        border-radius: 4px;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .done-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--panel-border);
+      }
+
+      .done-row button {
+        flex: 1;
+        padding: 6px 0;
+        border: 1px solid var(--panel-border);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 8%);
+        color: var(--text);
+        font-size: 11px;
+        cursor: pointer;
+        transition: filter 0.1s ease;
+      }
+
+      .done-row button.primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .done-row button:hover {
+        filter: brightness(1.15);
+      }
+
+      .done-row button:active {
+        filter: brightness(0.9);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1 hidden>环境美化 - 墙壁与地板</h1>
+    <div id="view"></div>
+
+    <aside id="params">
+      <h2>环境美化</h2>
+
+      <div class="section-title">墙壁</div>
+      <div class="style-grid" data-group="wallStyle"></div>
+      <div class="swatch-row" data-key="wallColor">
+        <label for="wallColorPicker">主色 <span>自定义</span></label>
+        <div class="swatches"></div>
+        <input type="color" id="wallColorPicker" class="color-input" />
+      </div>
+      <div class="swatch-row" data-key="wallAccent">
+        <label for="wallAccentPicker">辅色 <span>自定义</span></label>
+        <div class="swatches"></div>
+        <input type="color" id="wallAccentPicker" class="color-input" />
+      </div>
+
+      <div class="section-title">地板</div>
+      <div class="style-grid" data-group="floorStyle"></div>
+      <div class="swatch-row" data-key="floorColor">
+        <label for="floorColorPicker">主色 <span>自定义</span></label>
+        <div class="swatches"></div>
+        <input type="color" id="floorColorPicker" class="color-input" />
+      </div>
+      <div class="swatch-row" data-key="floorAccent">
+        <label for="floorAccentPicker">辅色 <span>自定义</span></label>
+        <div class="swatches"></div>
+        <input type="color" id="floorAccentPicker" class="color-input" />
+      </div>
+
+      <div class="done-row">
+        <button id="reset" type="button">恢复默认</button>
+        <button id="done" type="button" class="primary">完成</button>
+      </div>
+    </aside>
+
+    <script type="module">
+      import * as THREE from "three"
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js"
+
+      const WALL_STYLES = [
+        ["pastel", "经典粉彩"],
+        ["solid", "纯色"],
+        ["two-tone", "双色"],
+        ["stripes", "竖条纹"],
+        ["wainscot", "护墙板"],
+        ["brick", "砖墙"],
+        ["dark", "暗色"],
+      ]
+      const FLOOR_STYLES = [
+        ["checker", "棋盘格"],
+        ["solid", "纯色"],
+        ["wood", "木地板"],
+        ["tile", "瓷砖"],
+        ["marble", "大理石"],
+        ["carpet", "地毯"],
+      ]
+      const PASTEL_WALL_COLORS = ["#f2c9c9", "#c9d6f2", "#cdeccd", "#f2e8c9"]
+      const SWATCHES = [
+        "#f2c9c9",
+        "#c9d6f2",
+        "#cdeccd",
+        "#f2e8c9",
+        "#e6e2d8",
+        "#d4cfc3",
+        "#ffffff",
+        "#2b2f36",
+        "#000000",
+        "#003b3b",
+        "#1f3a5f",
+        "#1f4a3a",
+        "#6e2f1f",
+        "#d9a62e",
+        "#d2b48c",
+        "#8c6d4f",
+      ]
+
+      // Persisted as `custom.room` inside the shared `custom` dict in
+      // localStorage; storage access is guarded so the page works inside a
+      // sandboxed iframe. The lobby flattens this dict to custom.room.*
+      // URL params when generating a game.
+      const DEFAULT_STATE = {
+        wallStyle: "pastel",
+        wallColor: "#f2c9c9",
+        wallAccent: "#c9d6f2",
+        floorStyle: "checker",
+        floorColor: "#e6e2d8",
+        floorAccent: "#d4cfc3",
+      }
+      const HEX_COLOR = /^#[0-9a-f]{6}$/i
+
+      function readCustom() {
+        try {
+          const res = JSON.parse(localStorage.getItem("custom") || "null")
+          return res && typeof res === "object" && !Array.isArray(res)
+            ? res
+            : {}
+        } catch {
+          return {}
+        }
+      }
+
+      function loadState() {
+        const saved = readCustom().room || {}
+        const merged = { ...DEFAULT_STATE }
+        for (const key of Object.keys(DEFAULT_STATE)) {
+          if (typeof saved[key] === "string") merged[key] = saved[key]
+        }
+        if (!WALL_STYLES.some(([s]) => s === merged.wallStyle)) {
+          merged.wallStyle = DEFAULT_STATE.wallStyle
+        }
+        if (!FLOOR_STYLES.some(([s]) => s === merged.floorStyle)) {
+          merged.floorStyle = DEFAULT_STATE.floorStyle
+        }
+        for (const key of [
+          "wallColor",
+          "wallAccent",
+          "floorColor",
+          "floorAccent",
+        ]) {
+          if (!HEX_COLOR.test(merged[key])) merged[key] = DEFAULT_STATE[key]
+          merged[key] = merged[key].toLowerCase()
+        }
+        return merged
+      }
+
+      // Read-modify-write: preserve siblings like custom.cue and custom.emoji.
+      function saveState() {
+        try {
+          const custom = readCustom()
+          custom.room = state
+          localStorage.setItem("custom", JSON.stringify(custom))
+        } catch {}
+      }
+
+      const state = loadState()
+
+      // Procedural textures below mirror src/utils/roomtextures.ts exactly.
+      const SIZE = 512
+
+      function toRgb(hex) {
+        return [
+          parseInt(hex.slice(1, 3), 16),
+          parseInt(hex.slice(3, 5), 16),
+          parseInt(hex.slice(5, 7), 16),
+        ]
+      }
+
+      function shade(hex, amount) {
+        const [r, g, b] = toRgb(hex)
+        const mix = (c) =>
+          Math.round(amount >= 0 ? c + (255 - c) * amount : c * (1 + amount))
+            .toString(16)
+            .padStart(2, "0")
+        return `#${mix(r)}${mix(g)}${mix(b)}`
+      }
+
+      function rgba(hex, alpha) {
+        const [r, g, b] = toRgb(hex)
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`
+      }
+
+      function mulberry32(seed) {
+        let a = seed
+        return () => {
+          a |= 0
+          a = (a + 0x6d2b79f5) | 0
+          let t = Math.imul(a ^ (a >>> 15), 1 | a)
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+        }
+      }
+
+      function makeTexture(draw) {
+        const canvas = document.createElement("canvas")
+        canvas.width = SIZE
+        canvas.height = SIZE
+        const ctx = canvas.getContext("2d")
+        draw(ctx)
+        const texture = new THREE.CanvasTexture(canvas)
+        texture.wrapS = THREE.RepeatWrapping
+        texture.wrapT = THREE.RepeatWrapping
+        texture.colorSpace = THREE.SRGBColorSpace
+        return texture
+      }
+
+      function drawWood(ctx, base, accent) {
+        const rng = mulberry32(17)
+        const planks = 8
+        const plankH = SIZE / planks
+        ctx.fillStyle = base
+        ctx.fillRect(0, 0, SIZE, SIZE)
+        for (let row = 0; row < planks; row++) {
+          const y = row * plankH
+          ctx.fillStyle = shade(base, row % 2 === 0 ? 0.04 : -0.04)
+          ctx.fillRect(0, y, SIZE, plankH)
+          for (let i = 0; i < 24; i++) {
+            const gy = y + rng() * plankH
+            ctx.strokeStyle =
+              rng() > 0.45 ? rgba(accent, 0.14) : rgba("#ffffff", 0.09)
+            ctx.lineWidth = 0.5 + rng() * 1.4
+            ctx.beginPath()
+            ctx.moveTo(0, gy)
+            for (let x = 0; x <= SIZE; x += 32) {
+              ctx.lineTo(x, gy + Math.sin(x * 0.02 + i) * 1.8)
+            }
+            ctx.stroke()
+          }
+          const jointX = ((row * 197) % 384) + 64
+          ctx.fillStyle = rgba(accent, 0.45)
+          ctx.fillRect(jointX, y, 2, plankH)
+          ctx.fillStyle = rgba(accent, 0.6)
+          ctx.fillRect(0, y, SIZE, 2)
+        }
+      }
+
+      function drawTile(ctx, base, grout) {
+        const count = 4
+        const step = SIZE / count
+        ctx.fillStyle = grout
+        ctx.fillRect(0, 0, SIZE, SIZE)
+        for (let row = 0; row < count; row++) {
+          for (let col = 0; col < count; col++) {
+            const x = col * step + 3
+            const y = row * step + 3
+            const size = step - 6
+            ctx.fillStyle = shade(base, ((row + col) % 2) * 0.04)
+            ctx.fillRect(x, y, size, size)
+            ctx.fillStyle = rgba("#ffffff", 0.12)
+            ctx.fillRect(x, y, size, 3)
+            ctx.fillStyle = rgba("#000000", 0.06)
+            ctx.fillRect(x, y + size - 3, size, 3)
+          }
+        }
+      }
+
+      function drawMarble(ctx, base, vein) {
+        const rng = mulberry32(43)
+        ctx.fillStyle = base
+        ctx.fillRect(0, 0, SIZE, SIZE)
+        for (let i = 0; i < 24; i++) {
+          const x = rng() * SIZE
+          const y = rng() * SIZE
+          ctx.strokeStyle = rgba(vein, 0.12 + rng() * 0.22)
+          ctx.lineWidth = 0.6 + rng() * 3
+          ctx.beginPath()
+          ctx.moveTo(x, y)
+          let cx = x
+          let cy = y
+          for (let s = 0; s < 5; s++) {
+            cx += 40 + rng() * 70
+            cy += (rng() - 0.5) * 90
+            ctx.quadraticCurveTo(cx - 20, cy + (rng() - 0.5) * 50, cx, cy)
+          }
+          ctx.stroke()
+        }
+        for (let i = 0; i < 10; i++) {
+          const x = rng() * SIZE
+          const y = rng() * SIZE
+          const r = 40 + rng() * 110
+          const grad = ctx.createRadialGradient(x, y, 0, x, y, r)
+          grad.addColorStop(0, rgba("#ffffff", 0.14))
+          grad.addColorStop(1, rgba("#ffffff", 0))
+          ctx.fillStyle = grad
+          ctx.fillRect(x - r, y - r, r * 2, r * 2)
+        }
+      }
+
+      function drawCarpet(ctx, base, fleck) {
+        const rng = mulberry32(71)
+        ctx.fillStyle = base
+        ctx.fillRect(0, 0, SIZE, SIZE)
+        for (let i = 0; i < 7000; i++) {
+          const x = rng() * SIZE
+          const y = rng() * SIZE
+          const pick = rng()
+          ctx.fillStyle =
+            pick < 0.5
+              ? rgba(fleck, 0.18)
+              : pick < 0.75
+                ? rgba("#ffffff", 0.08)
+                : rgba("#000000", 0.08)
+          ctx.fillRect(x, y, 2, 2)
+        }
+      }
+
+      function drawStripes(ctx, base, accent) {
+        const bands = 8
+        const bandW = SIZE / bands
+        for (let i = 0; i < bands; i++) {
+          ctx.fillStyle = i % 2 === 0 ? base : accent
+          ctx.fillRect(i * bandW, 0, bandW, SIZE)
+          ctx.fillStyle = rgba("#000000", 0.06)
+          ctx.fillRect((i + 1) * bandW - 2, 0, 2, SIZE)
+        }
+      }
+
+      function drawWainscot(ctx, base, accent) {
+        const railY = Math.round(SIZE * 0.72)
+        ctx.fillStyle = base
+        ctx.fillRect(0, 0, SIZE, railY)
+        ctx.fillStyle = accent
+        ctx.fillRect(0, railY, SIZE, SIZE - railY)
+        ctx.fillStyle = shade(accent, -0.2)
+        ctx.fillRect(0, railY - 5, SIZE, 9)
+        ctx.fillStyle = rgba("#ffffff", 0.22)
+        ctx.fillRect(0, railY - 8, SIZE, 3)
+        ctx.strokeStyle = rgba("#000000", 0.14)
+        ctx.lineWidth = 2
+        for (let x = 64; x < SIZE; x += 64) {
+          ctx.beginPath()
+          ctx.moveTo(x, railY + 12)
+          ctx.lineTo(x, SIZE)
+          ctx.stroke()
+        }
+      }
+
+      function drawBrick(ctx, base, mortar) {
+        const rng = mulberry32(29)
+        const rows = 8
+        const cols = 4
+        const rowH = SIZE / rows
+        const colW = SIZE / cols
+        ctx.fillStyle = mortar
+        ctx.fillRect(0, 0, SIZE, SIZE)
+        for (let row = 0; row < rows; row++) {
+          const offset = row % 2 === 0 ? 0 : -colW / 2
+          for (let col = -1; col <= cols; col++) {
+            const x = col * colW + offset + 3
+            const y = row * rowH + 3
+            ctx.fillStyle = shade(base, (rng() - 0.5) * 0.16)
+            ctx.fillRect(x, y, colW - 6, rowH - 6)
+            ctx.fillStyle = rgba("#ffffff", 0.08)
+            ctx.fillRect(x, y, colW - 6, 2)
+          }
+        }
+      }
+
+      function createFloorTexture(style, color, accent) {
+        switch (style) {
+          case "wood":
+            return makeTexture((ctx) => drawWood(ctx, color, accent))
+          case "tile":
+            return makeTexture((ctx) => drawTile(ctx, color, accent))
+          case "marble":
+            return makeTexture((ctx) => drawMarble(ctx, color, accent))
+          case "carpet":
+            return makeTexture((ctx) => drawCarpet(ctx, color, accent))
+          default:
+            return null
+        }
+      }
+
+      function createWallTexture(style, color, accent) {
+        switch (style) {
+          case "stripes":
+            return makeTexture((ctx) => drawStripes(ctx, color, accent))
+          case "wainscot":
+            return makeTexture((ctx) => drawWainscot(ctx, color, accent))
+          case "brick":
+            return makeTexture((ctx) => drawBrick(ctx, color, accent))
+          default:
+            return null
+        }
+      }
+
+      // Room dimensions mirror src/view/room.ts (with source @tailuge/messaging
+      // import, R = 0.03275).
+      const R = 0.03275
+      const FLOOR_Z = -0.75
+      const WALL_HEIGHT = 4
+      const FLOOR_PATTERN_SIZE = 2
+      const WALL_PATTERN_SIZE = 2.5
+      const TABLE_X = R * 44
+      const TABLE_Y = R * 22
+      const TILE = TABLE_X / 3
+      const COLS = Math.round((TABLE_X + 2) / TILE)
+      const ROWS = Math.round((TABLE_Y + 2) / TILE - 0.5)
+      const X_WALL = COLS * TILE
+      const Y_WALL = (ROWS + 0.5) * TILE
+
+      const textureCache = new Map()
+      function cachedTexture(key, create) {
+        if (!textureCache.has(key)) textureCache.set(key, create())
+        return textureCache.get(key)
+      }
+
+      function buildRoom() {
+        const group = new THREE.Group()
+        const checker = state.floorStyle === "checker"
+        const floorColors = [
+          state.floorColor,
+          checker ? state.floorAccent : state.floorColor,
+        ]
+        const positions = []
+        const colors = []
+        const normals = []
+        const uvs = []
+        const indices = []
+        const color = new THREE.Color()
+        const half = TILE / 2
+        const invFloor = 1 / FLOOR_PATTERN_SIZE
+
+        for (let i = -COLS; i < COLS; i++) {
+          const x = (i + 0.5) * TILE
+          for (let j = -ROWS; j <= ROWS; j++) {
+            const y = j * TILE
+            if (Math.abs(x) < TABLE_X && Math.abs(y) < TABLE_Y) continue
+            color.set(floorColors[Math.abs(i + j) % 2])
+            const base = positions.length / 3
+            const corners = [
+              [x - half, y - half],
+              [x + half, y - half],
+              [x + half, y + half],
+              [x - half, y + half],
+            ]
+            for (const [px, py] of corners) {
+              positions.push(px, py, FLOOR_Z)
+              colors.push(color.r, color.g, color.b)
+              normals.push(0, 0, 1)
+              uvs.push((px + X_WALL) * invFloor, (py + Y_WALL) * invFloor)
+            }
+            indices.push(base, base + 1, base + 2, base, base + 2, base + 3)
+          }
+        }
+
+        const floorGeom = new THREE.BufferGeometry()
+        floorGeom.setAttribute(
+          "position",
+          new THREE.Float32BufferAttribute(positions, 3)
+        )
+        floorGeom.setAttribute(
+          "color",
+          new THREE.Float32BufferAttribute(colors, 3)
+        )
+        floorGeom.setAttribute(
+          "normal",
+          new THREE.Float32BufferAttribute(normals, 3)
+        )
+        floorGeom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2))
+        floorGeom.setIndex(indices)
+        floorGeom.computeBoundingSphere()
+
+        const floorKey = `${state.floorStyle}:${state.floorColor}:${state.floorAccent}`
+        const floorTex = cachedTexture(floorKey, () =>
+          createFloorTexture(
+            state.floorStyle,
+            state.floorColor,
+            state.floorAccent
+          )
+        )
+        group.add(
+          new THREE.Mesh(
+            floorGeom,
+            floorTex
+              ? new THREE.MeshLambertMaterial({ map: floorTex })
+              : new THREE.MeshLambertMaterial({ vertexColors: true })
+          )
+        )
+
+        const wallColors =
+          state.wallStyle === "pastel"
+            ? PASTEL_WALL_COLORS
+            : state.wallStyle === "dark"
+              ? ["#000000", "#000000", "#000000", "#000000"]
+              : state.wallStyle === "two-tone"
+                ? [
+                    state.wallColor,
+                    state.wallAccent,
+                    state.wallColor,
+                    state.wallAccent,
+                  ]
+                : [
+                    state.wallColor,
+                    state.wallColor,
+                    state.wallColor,
+                    state.wallColor,
+                  ]
+        const walls = [
+          {
+            x: -X_WALL,
+            y: 0,
+            w: WALL_HEIGHT,
+            h: 2 * Y_WALL,
+            rx: 0,
+            ry: Math.PI / 2,
+            color: wallColors[0],
+          },
+          {
+            x: X_WALL,
+            y: 0,
+            w: WALL_HEIGHT,
+            h: 2 * Y_WALL,
+            rx: 0,
+            ry: -Math.PI / 2,
+            color: wallColors[1],
+          },
+          {
+            x: 0,
+            y: -Y_WALL,
+            w: 2 * X_WALL,
+            h: WALL_HEIGHT,
+            rx: -Math.PI / 2,
+            ry: 0,
+            color: wallColors[2],
+          },
+          {
+            x: 0,
+            y: Y_WALL,
+            w: 2 * X_WALL,
+            h: WALL_HEIGHT,
+            rx: Math.PI / 2,
+            ry: 0,
+            color: wallColors[3],
+          },
+        ]
+
+        const wallKey = `${state.wallStyle}:${state.wallColor}:${state.wallAccent}`
+        const wallTex = cachedTexture(wallKey, () =>
+          createWallTexture(state.wallStyle, state.wallColor, state.wallAccent)
+        )
+        const fullHeight =
+          state.wallStyle === "wainscot" || state.wallStyle === "stripes"
+        const z = FLOOR_Z + WALL_HEIGHT / 2
+
+        for (const wall of walls) {
+          const geom = new THREE.PlaneGeometry(wall.w, wall.h)
+          if (wallTex) {
+            const position = geom.getAttribute("position")
+            const uv = geom.getAttribute("uv")
+            const euler = new THREE.Euler(wall.rx, wall.ry, 0)
+            const vertex = new THREE.Vector3()
+            for (let k = 0; k < position.count; k++) {
+              vertex
+                .set(position.getX(k), position.getY(k), position.getZ(k))
+                .applyEuler(euler)
+              const horizontal =
+                wall.ry !== 0 ? vertex.y + wall.y : vertex.x + wall.x
+              const vertical = vertex.z + z - FLOOR_Z
+              uv.setXY(
+                k,
+                horizontal / WALL_PATTERN_SIZE,
+                vertical / (fullHeight ? WALL_HEIGHT : WALL_PATTERN_SIZE)
+              )
+            }
+            uv.needsUpdate = true
+          }
+          const mesh = new THREE.Mesh(
+            geom,
+            wallTex
+              ? new THREE.MeshLambertMaterial({ map: wallTex })
+              : new THREE.MeshLambertMaterial({ color: wall.color })
+          )
+          mesh.rotation.set(wall.rx, wall.ry, 0)
+          mesh.position.set(wall.x, wall.y, z)
+          group.add(mesh)
+        }
+        return group
+      }
+
+      function buildTableProxy() {
+        const table = new THREE.Group()
+        const cloth = new THREE.Mesh(
+          new THREE.BoxGeometry(TABLE_X * 0.94, TABLE_Y * 0.94, 0.08),
+          new THREE.MeshLambertMaterial({ color: 0x1a6b9e })
+        )
+        cloth.position.z = 0.02
+        table.add(cloth)
+        const rail = new THREE.Mesh(
+          new THREE.BoxGeometry(TABLE_X, TABLE_Y, 0.1),
+          new THREE.MeshLambertMaterial({ color: 0x3b2418 })
+        )
+        rail.position.z = -0.04
+        table.add(rail)
+        for (const sx of [-1, 1]) {
+          for (const sy of [-1, 1]) {
+            const leg = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.05, 0.06, 0.78, 8),
+              new THREE.MeshLambertMaterial({ color: 0x2b1c14 })
+            )
+            leg.position.set(sx * TABLE_X * 0.42, sy * TABLE_Y * 0.42, -0.4)
+            table.add(leg)
+          }
+        }
+        return table
+      }
+
+      const view = document.getElementById("view")
+      const scene = new THREE.Scene()
+      scene.up.set(0, 0, 1)
+      scene.background = new THREE.Color(0x141a22)
+      const camera = new THREE.PerspectiveCamera(
+        52,
+        window.innerWidth / window.innerHeight,
+        0.01,
+        100
+      )
+      camera.up.set(0, 0, 1)
+      camera.position.set(2.5, -2.1, 2.2)
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true })
+      renderer.setSize(window.innerWidth, window.innerHeight)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+      renderer.toneMapping = THREE.NoToneMapping
+      view.appendChild(renderer.domElement)
+
+      const controls = new OrbitControls(camera, renderer.domElement)
+      controls.target.set(0, 0, 0.2)
+      controls.enableDamping = true
+      controls.dampingFactor = 0.08
+      controls.minDistance = 1
+      controls.maxDistance = 7
+      controls.maxPolarAngle = Math.PI / 2 + 0.02
+
+      // Mirrors the game's green ambient plus soft overhead fill.
+      scene.add(new THREE.AmbientLight(0x009922, 0.3))
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 0.9))
+      const overhead = new THREE.PointLight(0xfff5e0, 14, 16)
+      overhead.position.set(0, 0, 2.8)
+      scene.add(overhead)
+
+      scene.add(buildTableProxy())
+
+      let roomGroup = null
+      function rebuild() {
+        if (roomGroup) {
+          roomGroup.traverse((obj) => {
+            if (obj.isMesh) {
+              obj.geometry.dispose()
+              obj.material.dispose()
+            }
+          })
+          scene.remove(roomGroup)
+        }
+        roomGroup = buildRoom()
+        scene.add(roomGroup)
+        syncControls()
+      }
+
+      // Style selection buttons
+      const colorRows = {
+        wallColor: document.querySelector('.swatch-row[data-key="wallColor"]'),
+        wallAccent: document.querySelector(
+          '.swatch-row[data-key="wallAccent"]'
+        ),
+        floorColor: document.querySelector(
+          '.swatch-row[data-key="floorColor"]'
+        ),
+        floorAccent: document.querySelector(
+          '.swatch-row[data-key="floorAccent"]'
+        ),
+      }
+
+      function syncControls() {
+        for (const block of document.querySelectorAll(".style-grid")) {
+          const key = block.dataset.group
+          for (const btn of block.querySelectorAll(".style-btn")) {
+            btn.classList.toggle("active", btn.dataset.style === state[key])
+          }
+        }
+        const wallUsesColor = !["pastel", "dark"].includes(state.wallStyle)
+        colorRows.wallColor.classList.toggle("inactive", !wallUsesColor)
+        colorRows.wallAccent.classList.toggle(
+          "inactive",
+          !wallUsesColor || state.wallStyle === "solid"
+        )
+        colorRows.floorAccent.classList.toggle(
+          "inactive",
+          state.floorStyle === "solid"
+        )
+        for (const key of Object.keys(colorRows)) {
+          document.getElementById(`${key}Picker`).value = state[key]
+          for (const sw of colorRows[key].querySelectorAll(".swatch")) {
+            sw.classList.toggle("active", sw.dataset.color === state[key])
+          }
+        }
+      }
+
+      function buildStyleButtons() {
+        for (const [group, list] of [
+          ["wallStyle", WALL_STYLES],
+          ["floorStyle", FLOOR_STYLES],
+        ]) {
+          const box = document.querySelector(
+            `.style-grid[data-group="${group}"]`
+          )
+          for (const [style, label] of list) {
+            const btn = document.createElement("button")
+            btn.type = "button"
+            btn.className = "style-btn"
+            btn.dataset.style = style
+            btn.textContent = label
+            btn.addEventListener("click", () => {
+              state[group] = style
+              rebuild()
+              saveState()
+            })
+            box.appendChild(btn)
+          }
+        }
+      }
+
+      function buildSwatches() {
+        for (const key of Object.keys(colorRows)) {
+          const box = colorRows[key].querySelector(".swatches")
+          for (const hex of SWATCHES) {
+            const btn = document.createElement("button")
+            btn.type = "button"
+            btn.className = "swatch"
+            btn.dataset.color = hex
+            btn.style.background = hex
+            btn.title = hex
+            btn.addEventListener("click", () => {
+              state[key] = hex
+              rebuild()
+              saveState()
+            })
+            box.appendChild(btn)
+          }
+          const picker = document.getElementById(`${key}Picker`)
+          picker.addEventListener("input", (e) => {
+            state[key] = e.target.value.toLowerCase()
+            rebuild()
+            saveState()
+          })
+        }
+      }
+
+      buildStyleButtons()
+      buildSwatches()
+      rebuild()
+
+      document.getElementById("reset").addEventListener("click", () => {
+        Object.assign(state, DEFAULT_STATE)
+        saveState()
+        rebuild()
+      })
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight
+        camera.updateProjectionMatrix()
+        renderer.setSize(window.innerWidth, window.innerHeight)
+      })
+
+      function animate() {
+        requestAnimationFrame(animate)
+        controls.update()
+        renderer.render(scene, camera)
+      }
+      animate()
+
+      // Tell the embedding page we're finished, or return to the lobby when
+      // the editor is opened directly rather than inside an iframe.
+      document.getElementById("done").addEventListener("click", () => {
+        if (window.self === window.top) {
+          window.location.href = "lobby.html"
+          return
+        }
+        try {
+          window.parent.postMessage({ type: "done" }, "*")
+        } catch {}
+      })
+    </script>
+  </body>
+</html>
