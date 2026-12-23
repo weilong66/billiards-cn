@@ -11,6 +11,75 @@
 
 这是一个开源项目，用 TypeScript 把朴素的台球物理引擎搬进浏览器。
 
+
+
+
+## 前言
+
+当前项目 Fork 自 [tailuge/billiards: billiards physics in the browser](https://github.com/tailuge/billiards) ，遵循原项目的**GPL‑3.0**协议。
+
+但是原项目基础上进行了一些个性化修改。
+
+主要修改内容：
+
+- 大部分页面文本机翻为简体中文。
+
+- 多人联机对战使用的服务器改为使用本地轻量级中继服务，不再依赖第三方中继服务。（未进行过压力测试，不建议大流量网站使用）。
+
+- 美食巡游本地化为中华美食。
+
+- 地图巡游增加中国地图。
+
+- README文件翻译为中文。
+
+  
+
+原版英文自述文件：[README_EN.md](README_EN.md)
+
+
+
+## 快速开始
+
+### 在线游玩
+
+你不需要安装任何东西，直接在浏览器里打开[在线大厅](https://billiards.tailuge.workers.dev/lobby)即可游玩。
+
+如果你愿意，也可以安装一个轻量的桌面客户端外壳：
+
+- Windows / macOS / Linux：[下载](https://github.com/tailuge/tbilliards/releases/latest)
+- Android：直接[下载](https://github.com/tailuge/wbilliards/releases/latest)，或通过 [APKPure](https://apkpure.com/billiards/dev.tailuge.billiards) / [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tailuge/wbilliards) 获取
+
+### 安装
+
+```bash
+# 首次：安装依赖并构建
+npm i -g @yarnpkg/cli-dist@4.9.1
+yarn install --immutable
+yarn build
+
+# 跑一次本地化补丁与翻译
+yarn patch:lobby
+
+# 同时启动中继（18765 端口）和静态服务（8080 端口）
+yarn serve:multi
+```
+
+然后：
+
+- 打开 http://localhost:8080/lobby.html 使用大厅；
+- 打开 http://localhost:8080/multi.html 在一个页面上做双人测试；
+- 局域网内其他设备用 `http://<你的局域网IP>:8080/lobby.html` 访问即可一起玩。
+
+
+
+### 部署
+
+快速部署：将整个文件夹放到需要部署的位置，运行 `yarn serve:multi` 同时启动中继和前端静态服务。
+
+静态部署：运行`yarn build` 和`yarn patch:lobby`后，将 `dist` 目录重命名并放到需要部署的位置，将静态路径设置为该文件夹即可。
+
+
+
 ## 在线演示
 
 演示可在所有主流桌面和移动浏览器上运行，使用 WebGL。
@@ -47,15 +116,6 @@
 - 支持九球、斯诺克、三库和 Sagu 台球规则
 - 通过 GitHub Actions 部署到 GitHub Pages、Vercel 和 Render
 - 能在性能很弱的机器（如树莓派 4）上运行，也主要在这样的机器上开发
-
-## 安装
-
-你不需要安装任何东西，直接在浏览器里打开[在线大厅](https://billiards.tailuge.workers.dev/lobby)即可游玩。
-
-如果你愿意，也可以安装一个轻量的桌面客户端外壳：
-
-- Windows / macOS / Linux：[下载](https://github.com/tailuge/tbilliards/releases/latest)
-- Android：直接[下载](https://github.com/tailuge/wbilliards/releases/latest)，或通过 [APKPure](https://apkpure.com/billiards/dev.tailuge.billiards) / [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tailuge/wbilliards) 获取
 
 ## 本地联机与大厅（本仓库当前状态）
 
