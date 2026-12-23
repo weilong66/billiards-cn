@@ -89,7 +89,6 @@
       }
     </script>
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/png" href="assets/threecushion.png" />
     <link rel="manifest" href="manifest.json" />
     <meta
@@ -98,24 +97,6 @@
     />
     <meta name="theme-color" content="#1a1a1a" />
     <style>
-      @font-face {
-        font-family: Exo;
-        font-style: normal;
-        font-weight: 200;
-        font-display: swap;
-        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4tM3CwM.ttf")
-          format("truetype");
-      }
-
-      @font-face {
-        font-family: Exo;
-        font-style: normal;
-        font-weight: 600;
-        font-display: swap;
-        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4o0wCwM.ttf")
-          format("truetype");
-      }
-
       html,
       body {
         margin: 0;
@@ -880,10 +861,12 @@
 
     <script src="lobby.js" type="module"></script>
     <script>
+      // Remove the old pass-through service worker installed by earlier builds.
       if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("sw.js")
-        })
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((regs) => regs.forEach((reg) => reg.unregister()))
+          .catch(() => {})
       }
     </script>
     <script>

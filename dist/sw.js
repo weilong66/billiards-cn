@@ -1,21 +1,19 @@
+// Local-only deployment does not need a service worker. The previous
+// pass-through worker proxied every GET through fetch(), including
+// cross-origin fonts and the local relay on port 80; when any of those were
+// unreachable it raised "Failed to fetch" and could stall the lobby's arena
+// requests. Unregister it so future page loads bypass the worker completely.
 self.addEventListener("install", (_event) => {
-  // skipWaiting() forces the waiting service worker to become the active service worker.
   self.skipWaiting()
 })
 
 self.addEventListener("activate", (event) => {
-  // claim() allows an active service worker to set itself as the controller for all clients within its scope.
-  event.waitUntil(self.clients.claim())
+  event.waitUntil(
+    self.registration.unregister().then(() => self.clients.claim())
+  )
 })
 
-self.addEventListener("fetch", (event) => {
-  // Transparent pass-through to the network.
-  // No caching is performed as per the requirements.
-  // Only GETs are handled. Publishes (POST to Nchan) and the referrer ping go
-  // straight to the network from the page: they skip the worker hop, keep their
-  // `keepalive` semantics on unload, and still work if this worker misbehaves.
-  // The listener stays registered either way, which is what installability
-  // checks look for.
-  if (event.request.method !== "GET") return
-  event.respondWith(fetch(event.request))
+self.addEventListener("fetch", () => {
+  // Deliberately do not call event.respondWith(): let the browser talk to the
+  // network directly, even for the currently controlled page before reload.
 })

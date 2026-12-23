@@ -62,6 +62,20 @@ const patches = [
       // The per-rule hiscore caption links on the lobby point to the local
       // Elo/hiscore page instead of the upstream /leaderboard route.
       ['href="${q}/leaderboard"', 'href="${q}/elo"'],
+      // Bound the arena bootstrap requests so a stalled relay cannot leave the
+      // lobby's arena section spinning forever.
+      [
+        "let e=await fetch(`${I}/api/arena`),t=await e.json();if(!e.ok)throw new Error(t.error||`无法加载竞技场",
+        "let e=await fetch(`${I}/api/arena`,{signal:AbortSignal.timeout?.(8000)}),t=await e.json();if(!e.ok)throw new Error(t.error||`无法加载竞技场",
+      ],
+      [
+        'await fetch(`${I}/api/arena`,{method:"POST",headers:',
+        'await fetch(`${I}/api/arena`,{method:"POST",signal:AbortSignal.timeout?.(8000),headers:',
+      ],
+      [
+        ",e=await fetch(`${I}/api/arena`),t=await e.json(),!e.ok)throw new Error(t.error||`无法重新加载竞技场",
+        ",e=await fetch(`${I}/api/arena`,{signal:AbortSignal.timeout?.(8000)}),t=await e.json(),!e.ok)throw new Error(t.error||`无法重新加载竞技场",
+      ],
     ],
   },
   {
@@ -284,12 +298,61 @@ const htmlLinks = [
   ['href="https://scoreboard-tailuge.vercel.app/', 'href="/'],
   ['src="https://billiards.tailuge.workers.dev/', 'src="/'],
 ]
+// The lobby's pass-through service worker proxied every GET (including the
+// local relay on :80 and Google Fonts) and could stall arena loading offline.
+// Unregister it and drop the external font requests for local-only use.
+const lobbyRemovals = [
+  [
+    '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n',
+    "",
+  ],
+  [
+    `      @font-face {
+        font-family: Exo;
+        font-style: normal;
+        font-weight: 200;
+        font-display: swap;
+        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4tM3CwM.ttf")
+          format("truetype");
+      }
+
+      @font-face {
+        font-family: Exo;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("https://fonts.gstatic.com/s/exo/v25/4UaZrEtFpBI4f1ZSIK9d4LjJ4o0wCwM.ttf")
+          format("truetype");
+      }
+
+`,
+    "",
+  ],
+  [
+    `      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js")
+        })
+      }`,
+    `      // Remove the old pass-through service worker installed by earlier builds.
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then((regs) => regs.forEach((reg) => reg.unregister()))
+          .catch(() => {})
+      }`,
+  ],
+]
 for (const file of htmlFiles(
   fileURLToPath(new URL("../dist/", import.meta.url))
 )) {
   const source = readFileSync(file, "utf8")
   let next = source.split(inlineFetch).join(inlineFetchLocal)
   for (const [before, after] of htmlLinks) next = next.split(before).join(after)
+  if (file.endsWith("lobby.html")) {
+    for (const [before, after] of lobbyRemovals)
+      next = next.split(before).join(after)
+  }
   if (next !== source) {
     writeFileSync(file, next)
     changed++
