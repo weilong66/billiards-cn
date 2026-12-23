@@ -59,6 +59,9 @@ const patches = [
         "https://scoreboard-tailuge.vercel.app/api/replay/534?lod=4",
         "./reveal/reveal.html",
       ],
+      // The per-rule hiscore caption links on the lobby point to the local
+      // Elo/hiscore page instead of the upstream /leaderboard route.
+      ['href="${q}/leaderboard"', 'href="${q}/elo"'],
     ],
   },
   {

@@ -18,8 +18,8 @@ let source = readFileSync(target, "utf8")
 let changed = false
 
 function replaceOnce(before, after, label) {
-  if (source.includes(after)) return true
   if (!source.includes(before)) {
+    if (source.includes(after)) return true
     console.error(`[translate-lobby-zh] ${label}: pattern not found`)
     return false
   }
@@ -173,6 +173,97 @@ const uiText = [
   ],
   ["Seek available opponent", "寻找可用对手"],
   ['aria-label="Place ${', 'aria-label="名次 ${'],
+  // arena panel / leaderboard / status (hardcoded English in arena components)
+  [
+    '${this.expired?"Final standings":"Leaderboard"}',
+    '${this.expired?"最终排名":"排行榜"}',
+  ],
+  ['aria-label="Online" title="Online"', 'aria-label="在线" title="在线"'],
+  ['${s?.active===!1?" (left)":""}', '${s?.active===!1?"（已离开）":""}'],
+  ["Paired with ${this._pairedName}", "已与 ${this._pairedName} 配对"],
+  [
+    `                  Status: \${r?"complete":e.status} ·
+                  \${e.durationMinutes} minutes · \${e.players.length}
+                  participant\${e.players.length===1?"":"s"} ·
+                  \${r?"Ended":"Ends"}:`,
+    `                  状态：\${r?"已结束":e.status==="active"?"进行中":e.status} ·
+                  \${e.durationMinutes} 分钟 · \${e.players.length}
+                  位参与者 ·
+                  \${r?"结束于":"结束时间"}：`,
+  ],
+  ['${e?"ended":"ends"}', '${e?"已结束":"结束"}'],
+  [
+    '${t.creatorName}`:"Arena";this._arenaName=s',
+    '${t.creatorName}`:"竞技场";this._arenaName=s',
+  ],
+  [
+    'this._arenaName="Arena no longer available"',
+    'this._arenaName="竞技场已不可用"',
+  ],
+  [
+    '<a class="manage-link" href="arena">Manage Arenas ↗</a>',
+    '<a class="manage-link" href="arena">管理竞技场 ↗</a>',
+  ],
+  ['placeholder="message…"', 'placeholder="消息…"'],
+  [
+    'this._error=e.message||"Unable to load Arena."',
+    'this._error=e.message||"无法加载竞技场。"',
+  ],
+  ["`${e} failed (${s.status})`", "`${e} 失败（${s.status}）`"],
+  [
+    "this._error=s.message||`Unable to ${e} Arena.`",
+    'this._error=s.message||`无法${e==="join"?"加入":e==="leave"?"离开":"操作"}竞技场。`',
+  ],
+  ["`Unable to load Arena (${s.status})`", "`无法加载竞技场（${s.status}）`"],
+  ["`Unable to load Arenas (${e.status})`", "`无法加载竞技场（${e.status}）`"],
+  [
+    "`Unable to reload Arenas (${e.status})`",
+    "`无法重新加载竞技场（${e.status}）`",
+  ],
+  [
+    'this._error=e.message||"Unable to load Arenas."',
+    'this._error=e.message||"无法加载竞技场。"',
+  ],
+  // lobby tables, chat and tooltips
+  ["<th>Rule</th>", "<th>规则</th>"],
+  ["<th>Match</th>", "<th>对局</th>"],
+  ["<th>Ago</th>", "<th>时间</th>"],
+  ["<span>Ping</span>", "<span>延迟</span>"],
+  [
+    '<span class="loading">Loading…</span>',
+    '<span class="loading">加载中…</span>',
+  ],
+  ['placeholder="Message…"', 'placeholder="消息…"'],
+  ['aria-label="Send message"', 'aria-label="发送消息"'],
+  ['aria-label="Play ${a.label}"', 'aria-label="开始 ${a.label}"'],
+  [
+    'aria-label="Spectate ${e.userName}\'s game"',
+    'aria-label="观战 ${e.userName} 的对局"',
+  ],
+  ['title="Cue"', 'title="球杆"'],
+  ['title="Wall"', 'title="装饰"'],
+  [
+    ">Download for Mac / Windows / Linux</a",
+    ">下载 Mac / Windows / Linux 版</a",
+  ],
+  ['placeholder="Message…"', 'placeholder="消息…"'],
+  [
+    'aria-label="${Ee(r)} ${a.name}, ${i} rankings"',
+    'aria-label="${Ee(r)} ${a.name}，${i} 排名"',
+  ],
+  // hourly arena presets (auto-created arenas also live in the lobby bundle)
+  ['"Nine Ball Mini Hourly Arena"', '"九号球迷你每小时竞技场"'],
+  ['"Eight Ball Mini Hourly Arena"', '"八号球迷你每小时竞技场"'],
+  ['"Snooker Mini Hourly Arena"', '"斯诺克迷你每小时竞技场"'],
+  ['"Sagu Mini Hourly Arena"', '"四球迷你每小时竞技场"'],
+  ['"Sagu Mini Night Arena"', '"四球迷你夜间竞技场"'],
+  ['"Sagu Night Arena"', '"四球夜间竞技场"'],
+  ['"Unable to load Arenas."', '"无法加载竞技场。"'],
+  ["`Unable to load Arenas (${e.status})`", "`无法加载竞技场（${e.status}）`"],
+  [
+    "`Unable to reload Arenas (${e.status})`",
+    "`无法重新加载竞技场（${e.status}）`",
+  ],
 ]
 
 for (const [before, after] of uiText) {

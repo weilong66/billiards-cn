@@ -63,7 +63,7 @@
 
 ### 工作方式
 
-- `tools/local-relay.mjs` 是一个单文件 Node 中继，默认监听 `0.0.0.0:80`：内存维护在线状态、挑战与对局消息；用 `node:sqlite` 把排行榜、战绩、高分、赛区、速通成绩持久化到 `data/relay.sqlite`（已加入 `.gitignore`）。它提供 presence/table/arena 的 WebSocket 订阅与 POST 发布、在线快照、心跳，以及与线上结构一致的大厅数据接口（`/api/summary`、`/api/match-results`、`/api/rank`、`/api/match-replay`、`/api/arena`、`/api/stats` 等）。
+- `tools/local-relay.mjs` 是一个单文件 Node 中继，默认监听 `0.0.0.0:80`：内存维护在线状态、挑战与对局消息；用 `node:sqlite` 把排行榜、战绩、高分、赛区、速通成绩持久化到 `data/relay.sqlite`（已加入 `.gitignore`）。它提供 presence/table/arena 的 WebSocket 订阅与 POST 发布、在线快照、心跳，以及与线上结构一致的大厅数据接口（`/api/summary`、`/api/match-results`、`/api/rank`、`/api/match-replay`、`/api/arena`、`/api/stats` 等）。地图页的球厅积分也由它提供：`GET /api/clubs/points` 按 `matches.club`（来自对局链接的 `?club=`）汇总胜者得分 `points` 与对局数 `visits`，可用 `yarn test:clubs` 独立验证。
 - 页面与源码中所有指向第三方中继的地址都已移除，URL 一律由当前访问的主机名派生（`window.location.hostname`），所以 localhost、LAN IP、生产部署都只会连接随站点一起部署的中继。
 - `tools/patch-lobby-local.mjs` 把 `@tailuge/messaging` crossdeploy 生成的 `lobby` / `arena` / `challenge` / `map` / `reveal` / `speedrun` bundle，以及 dist 下 HTML 里的内联请求与资源链接，全部改为本地地址。
 - `tools/translate-lobby-zh.mjs` 把大厅 bundle 里的繁体语言包、每日提示和硬编码英文 UI 文本统一改为简体中文。

@@ -5,7 +5,8 @@
  * It implements only the surface the @tailuge/messaging client actually uses:
  *   POST /publish/presence/lobby      POST /publish/table/:id
  *   POST /publish/arena/:id           POST /api/presence/heartbeat
- *   GET  /api/online/presence         GET  /health
+ *   GET  /api/online/presence         GET  /api/clubs/points
+ *   GET  /health
  *   WS   /subscribe/presence/lobby    WS   /subscribe/table/:id
  *   WS   /subscribe/arena/:id
  *
@@ -318,6 +319,24 @@ function summaryPayload(url) {
   return { hiscores, topPlayers, recentMatches }
 }
 
+/** Club points served to the local map pages, keyed by the ?club= name. */
+function clubPointsPayload() {
+  const rows = all(
+    `SELECT club,
+            COUNT(*) AS visits,
+            COALESCE(SUM(COALESCE(winnerScore, 1)), 0) AS points
+     FROM matches
+     WHERE club IS NOT NULL AND TRIM(club) <> ''
+     GROUP BY club
+     ORDER BY points DESC, club`
+  )
+  const clubs = {}
+  for (const row of rows) {
+    clubs[row.club] = { points: row.points, visits: row.visits }
+  }
+  return { clubs }
+}
+
 /** Classic Elo, K=32, the same arithmetic as the upstream scoreboard. */
 function updateRatings(ruleType, winner, loser, timestamp) {
   if (!winner || !loser || winner === loser) return
@@ -371,9 +390,10 @@ function recordMatch(body) {
   // Only two-letter country codes are meaningful to the flag renderer; keep
   // the stored value clean so a malformed client payload cannot render as a
   // broken flag (the lobby falls back to XX for anything it cannot handle).
-  const country = typeof body.locationCountry === "string"
-    ? body.locationCountry.trim().toUpperCase()
-    : ""
+  const country =
+    typeof body.locationCountry === "string"
+      ? body.locationCountry.trim().toUpperCase()
+      : ""
   record.locationCountry = /^[A-Z]{2}$/.test(country) ? country : "XX"
   run(
     `INSERT INTO matches (id, timestamp, ruleType, winner, winnerId, loser, loserId,
@@ -552,9 +572,12 @@ const server = http.createServer(async (request, response) => {
     }
   }
 
-  // Player profile links from the lobby: point at the local leaderboard,
-  // which lists every rule's table. The name/ruleType are informational only.
-  if (/^\/player\//.test(path) && request.method === "GET") {
+  // Player profile links and any leftover /leaderboard links from the lobby:
+  // point at the local leaderboard, which lists every rule's table.
+  if (
+    (path === "/leaderboard" || /^\/player\//.test(path)) &&
+    request.method === "GET"
+  ) {
     return redirect(response, "/elo")
   }
 
@@ -626,6 +649,10 @@ const server = http.createServer(async (request, response) => {
 
   if (path === "/api/summary" && request.method === "GET") {
     return json(response, 200, summaryPayload(url))
+  }
+
+  if (path === "/api/clubs/points" && request.method === "GET") {
+    return json(response, 200, clubPointsPayload())
   }
 
   if (path === "/api/stats" && request.method === "GET") {

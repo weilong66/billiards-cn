@@ -32,6 +32,7 @@
     "patch:lobby": "node tools/patch-lobby-local.mjs && node tools/translate-lobby-zh.mjs && node tools/translate-arena-zh.mjs && node tools/translate-bundles-zh.mjs && node tools/translate-html-zh.mjs && node tools/translate-index-zh.mjs && node tools/translate-reveal-html-zh.mjs && node tools/sinicize-challenge.mjs",
     "test:relay": "node tools/smoke-relay.mjs",
     "test:lobby": "node tools/smoke-lobby.mjs",
+    "test:clubs": "node tools/smoke-clubs-points.mjs",
     "relay:reset": "node tools/reset-relay-db.mjs",
     "serve:multi": "concurrently \"npm run relay\" \"npm run serve\"",
     "start-server": "http-server dist -p 8080 -c-1",

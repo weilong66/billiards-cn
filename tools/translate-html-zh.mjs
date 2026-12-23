@@ -13,8 +13,8 @@ let source = readFileSync(target, "utf8")
 let changed = false
 
 function replaceOnce(before, after, label) {
-  if (source.includes(after)) return true
   if (!source.includes(before)) {
+    if (source.includes(after)) return true
     console.error(`[translate-html-zh] ${label}: pattern not found`)
     return false
   }
@@ -25,6 +25,11 @@ function replaceOnce(before, after, label) {
 
 // Document chrome + standalone narrative text nodes (no surrounding <a>).
 const text = [
+  ['<html lang="en">', '<html lang="zh-Hans">'],
+  [
+    'content="Free hourly billiards arenas for nine-ball, eight-ball and snooker. Join, play under the clock, compare scores and climb the leaderboard — no account needed."',
+    'content="免费的九号球、八号球与斯诺克每小时台球竞技场。加入后在限时内对局、比拼分数、登上排行榜，无需注册账号。"',
+  ],
   ["<title>Billiards Arena</title>", "<title>台球竞技场</title>"],
   ["<h1 hidden>Billiards Arena</h1>", "<h1 hidden>台球竞技场</h1>"],
   ['aria-label="Billiards pages"', 'aria-label="台球页面"'],

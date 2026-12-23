@@ -1547,11 +1547,13 @@
       // Points come from one GET on page load. There is no polling. The clubs
       // are keyed by name (the same value the launch URL sends as club), so
       // data for any other name is discarded. A club with no entry shows 0.
-      const API_BASE =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1"
-          ? ""
-          : "https://billiards-network.onrender.com"
+      // The local relay listens on port 80 of this host, matching the game's
+      // score reporter; no third-party backend is used.
+      const host =
+        window.location.hostname === "::1"
+          ? "localhost"
+          : window.location.hostname
+      const API_BASE = `http://${host}`
 
       function fetchClubPoints() {
         return fetch(API_BASE + "/api/clubs/points", { mode: "cors" })

@@ -14,8 +14,8 @@ let source = readFileSync(target, "utf8")
 let changed = false
 
 function replaceOnce(before, after, label) {
-  if (source.includes(after)) return true
   if (!source.includes(before)) {
+    if (source.includes(after)) return true
     console.error(`[translate-arena-zh] ${label}: pattern not found`)
     return false
   }
@@ -107,6 +107,25 @@ const uiText = [
     'aria-label="Arena trophy - view arena ${',
     'aria-label="竞技场奖杯 - 查看竞技场 ${',
   ],
+  // hourly arena presets (used as creatorName for auto-created arenas)
+  ['"Nine Ball Mini Hourly Arena"', '"九号球迷你每小时竞技场"'],
+  ['"Eight Ball Mini Hourly Arena"', '"八号球迷你每小时竞技场"'],
+  ['"Snooker Mini Hourly Arena"', '"斯诺克迷你每小时竞技场"'],
+  ['"Sagu Mini Hourly Arena"', '"四球迷你每小时竞技场"'],
+  ['"Sagu Mini Night Arena"', '"四球迷你夜间竞技场"'],
+  ['"Sagu Night Arena"', '"四球夜间竞技场"'],
+  // status / errors
+  ['${e?"ended":"ends"}', '${e?"已结束":"结束"}'],
+  ['"Choose game parameters first."', '"请先选择对局参数。"'],
+  ['"Unable to create Arena."', '"无法创建竞技场。"'],
+  ['"Unable to load Arenas."', '"无法加载竞技场。"'],
+  ["`Create failed (${e.status})`", "`创建失败（${e.status}）`"],
+  ["`Unable to load Arenas (${e.status})`", "`无法加载竞技场（${e.status}）`"],
+  [
+    "`Unable to reload Arenas (${e.status})`",
+    "`无法重新加载竞技场（${e.status}）`",
+  ],
+  ['<a href="./lobby.html">Billiards</a', '<a href="./lobby.html">台球</a'],
 ]
 
 for (const [before, after] of uiText) {

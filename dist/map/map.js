@@ -2186,7 +2186,7 @@
                 </div>
               </div>
             `:""}
-    `}};customElements.define("remote-inbox",st);function Kt(n){if(["localhost","127.0.0.1"].includes(globalThis.location?.hostname))return;let e=`${W}/api/usage/${n}`;fetch(e,{method:"PUT",mode:"cors"}).then(t=>{t.ok||console.error("HTTP error:",t.status,t.statusText)}).catch(t=>console.error("Fetch error for",e,t))}Kt("map");Nt();function Ys({ruleType:n="threecushion",raceTo:e,opponent:t=!1,club:s,emoji:i,tableSize:r}={}){let a={...p.getCustom(),emoji:i||"\u{1F1EF}\u{1F1F5}"},l={raceTo:e,club:s};return r&&(l.tableSize=r),t?Bt({tableId:"bot-"+Math.random().toString(36).slice(2,4),userId:p.clientId,userName:p.userName,ruleType:n,isFirst:!0,options:l,bot:"TheFarJaw",lod:p.lod,flip:p.flip,custom:a}):zt({ruletype:n,options:l},p.clientId,p.userName,p.lod,p.flip,a)}window.mapGameUrl=Ys;})();
+    `}};customElements.define("remote-inbox",st);function Kt(n){if(["localhost","127.0.0.1"].includes(globalThis.location?.hostname))return;let e=`${W}/api/usage/${n}`;fetch(e,{method:"PUT",mode:"cors"}).then(t=>{t.ok||console.error("HTTP error:",t.status,t.statusText)}).catch(t=>console.error("Fetch error for",e,t))}Kt("map");Nt();function Ys({ruleType:n="threecushion",raceTo:e,opponent:t=!1,club:s,emoji:i,tableSize:r}={}){let a={...p.getCustom(),emoji:i||"\u{1F1EF}\u{1F1F5}"},l={club:s};return e!=null&&(l.raceTo=e),r&&(l.tableSize=r),t?Bt({tableId:"bot-"+Math.random().toString(36).slice(2,4),userId:p.clientId,userName:p.userName,ruleType:n,isFirst:!0,options:l,bot:"TheFarJaw",lod:p.lod,flip:p.flip,custom:a}):zt({ruletype:n,options:l},p.clientId,p.userName,p.lod,p.flip,a)}window.mapGameUrl=Ys;})();
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:
