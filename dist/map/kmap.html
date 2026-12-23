@@ -1083,6 +1083,7 @@
         min-height: 0;
         overflow: hidden;
         border-radius: 0;
+        background: #fbfcfd;
       }
 
       /* Hall dots, grid and zoom controls are styled by local-map.css. */
@@ -1905,14 +1906,20 @@
           })
       }
 
-      // Pure-local graticule map: no external tiles, no API keys.
-      const detailZoom = 11
+      // Official NASG standard map (GS(2023)2766) as a local image; no keys
+      // or external tiles. Hall stars are projected onto the same sheet.
+      const eastAsia = window.LocalMap.eastAsiaStandardProjection()
+      const detailZoom = 9
       const appHomeView = { lat: 36.5, lng: 127.8, zoom: 7 }
       const map = window.LocalMap.create("map", {
         home: appHomeView,
         minZoom: 5,
-        maxZoom: 14,
-        ariaLabel: "경위도 격자 지도：한국 당구장 분포",
+        maxZoom: 11,
+        baseMap: "east-asia-standard-map.jpg",
+        projection: eastAsia,
+        kmPerWorldPx: eastAsia.kmPerWorldPx,
+        credit: "审图号：GS(2023)2766号 · 自然资源部监制",
+        ariaLabel: "国家标准地图（GS(2023)2766号）：한국 당구장 분포",
         labels: { zoomIn: "확대", zoomOut: "축소", reset: "처음 보기" },
       })
       ;[

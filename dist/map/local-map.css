@@ -3,6 +3,8 @@
    either an inline SVG graticule or an official standard-map image. */
 
 .local-map {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -346,7 +348,7 @@
   position: absolute;
   z-index: 0;
   max-width: none;
-  opacity: 0.92;
+  opacity: 0.72;
   pointer-events: none;
   user-select: none;
 }
@@ -371,7 +373,48 @@
    recoloured or simplified. */
 /* stylelint-disable no-descending-specificity */
 .lm-light .local-map {
-  background: #fbfcfd;
+  background: transparent;
+}
+
+.lm-light .lm-minor-grid line,
+.lm-light .lm-grid line {
+  stroke: #4a6670;
+  stroke-opacity: 0.16;
+}
+
+.lm-light .lm-grid .lm-tick {
+  stroke: #1e5b9e;
+  stroke-opacity: 0.55;
+}
+
+.lm-light .lm-grid text {
+  fill: #3f545c;
+  stroke: rgb(255 255 255 / 85%);
+}
+
+.lm-light .lm-cross {
+  stroke: #4a6670;
+  stroke-opacity: 0.35;
+}
+
+.lm-light .lm-lines polyline:not(.lm-line-glow) {
+  stroke: #4d7a24;
+  stroke-opacity: 0.85;
+}
+
+.lm-light .lm-refs text {
+  fill: #354a52;
+  stroke: rgb(255 255 255 / 90%);
+}
+
+.lm-light .lm-refs .lm-hall-label text {
+  fill: #18528f;
+}
+
+.lm-light .lm-refs .lm-city-ring,
+.lm-light .lm-refs .lm-city-dot {
+  stroke: #4a6670;
+  fill: #4a6670;
 }
 
 .lm-light .lm-frame {

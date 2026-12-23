@@ -1200,6 +1200,22 @@
         min-height: 0;
         overflow: hidden;
         border-radius: 0 11px 11px 0;
+        background: #fbfcfd;
+      }
+
+      /* At Tokyo's zoom the 1:7.4M sheet is magnified, so soften the official
+         linework into a background wash while the stars and Yamanote line stay
+         crisp on top. */
+      #map .lm-basemap {
+        opacity: 0.4;
+      }
+
+      /* The story panel owns the bottom right corner; keep the approval
+         credit clear of it at the lower left above the scale bar. */
+      #map .lm-credit {
+        right: auto;
+        bottom: 3.2rem;
+        left: 0.9rem;
       }
 
       /* Hall stars, graticule, station labels and zoom controls all come from
@@ -2565,13 +2581,19 @@
         ["Takanawa Gateway", "高輪ゲートウェイ", 35.63541, 139.74064],
       ]
 
-      // Pure-local graticule map: no external tiles, no API keys, no network.
-      const detailZoom = 15
+      // Official NASG standard map (GS(2023)2766) as a local image; no keys
+      // or external tiles. Hall stars are projected onto the same sheet.
+      const eastAsia = window.LocalMap.eastAsiaStandardProjection()
+      const detailZoom = 11
       const map = window.LocalMap.create("map", {
-        home: { lat: 35.6895, lng: 139.6917, zoom: 12.5 },
-        minZoom: 10,
-        maxZoom: 16,
-        ariaLabel: "経緯度グリッド地図：東京のビリヤード場",
+        home: { lat: 35.6895, lng: 139.6917, zoom: 10 },
+        minZoom: 7,
+        maxZoom: 12,
+        baseMap: "east-asia-standard-map.jpg",
+        projection: eastAsia,
+        kmPerWorldPx: eastAsia.kmPerWorldPx,
+        credit: "审图号：GS(2023)2766号 · 自然资源部监制",
+        ariaLabel: "国家标准地图（GS(2023)2766号）：東京のビリヤード場",
         labels: { zoomIn: "拡大", zoomOut: "縮小", reset: "初期表示" },
       })
 

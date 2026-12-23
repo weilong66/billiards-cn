@@ -53,11 +53,11 @@
     return Math.max(min, Math.min(max, value))
   }
 
-  // Projection for the official NASG 1:7.4M China standard map (GS(2023)2767).
-  // Albers equal-area conic (25°N / 47°N, central meridian 105°E) plus an
-  // affine fit against seven provincial capitals on the 3000×2130 image.
-  // Coordinates are returned in world pixels; zoom 4 frames the whole sheet.
-  function chinaStandardProjection() {
+  // Shared Albers equal-area conic (25°N / 47°N, central meridian 105°E) plus
+  // an affine fit against label coordinates on an official NASG standard map.
+  // Coefficients are normalised to the sheet's width; project() returns world
+  // pixels so zoom 3.5 frames a 3000px-wide sheet at 724px on screen.
+  function fittedAlbersProjection(config) {
     const rad = Math.PI / 180
     const phi1 = 25 * rad
     const phi2 = 47 * rad
@@ -65,16 +65,14 @@
     const n = 0.5 * (Math.sin(phi1) + Math.sin(phi2))
     const C = Math.cos(phi1) ** 2 + 2 * n * Math.sin(phi1)
     const rho0 = Math.sqrt(C) / n
-    const ax = 1.07742491
-    const bx = 0.08955826
-    const tx = 0.42999334
-    const ay = 0.04421032
-    const by = -1.06264113
-    const ty = 1.00884275
+    const ax = config.ax
+    const bx = config.bx
+    const tx = config.tx
+    const ay = config.ay
+    const by = config.by
+    const ty = config.ty
     const det = ax * by - bx * ay
     const BASE = 64
-    const ASPECT = 2130 / 3000
-    const KM_PER_WORLD_PX = 5824 / BASE
 
     function toAlbers(lat, lng) {
       const p = lat * rad
@@ -92,8 +90,8 @@
     }
 
     return {
-      aspect: ASPECT,
-      kmPerWorldPx: KM_PER_WORLD_PX,
+      aspect: config.aspect,
+      kmPerWorldPx: config.kmPerWorldPx,
       worldSize: (zoom) => BASE * Math.pow(2, zoom),
       project(lat, lng, zoom) {
         const a = toAlbers(lat, lng)
@@ -113,6 +111,38 @@
         )
       },
     }
+  }
+
+  // Official NASG 1:7.4M China standard map (GS(2023)2767), 3000×2130.
+  // Affine fit against seven provincial capitals (residual ≤ 44px).
+  function chinaStandardProjection() {
+    return fittedAlbersProjection({
+      aspect: 2130 / 3000,
+      kmPerWorldPx: 5824 / 64,
+      ax: 1.07742491,
+      bx: 0.08955826,
+      tx: 0.42999334,
+      ay: 0.04421032,
+      by: -1.06264113,
+      ty: 1.00884275,
+    })
+  }
+
+  // Official NASG 1:7.4M East Asia standard map with neighbouring countries
+  // (GS(2023)2766), 3000×2121. Fit against Beijing, Tianjin, Shanghai, Seoul
+  // and Tokyo (residual ≤ 30px on the 9912px original, ≈ 18km). This sheet
+  // carries Japan and Korea coastlines in the same approved line style.
+  function eastAsiaStandardProjection() {
+    return fittedAlbersProjection({
+      aspect: 2121 / 3000,
+      kmPerWorldPx: 40,
+      ax: 1.02472414,
+      bx: 0.04914858,
+      tx: 0.45358858,
+      ay: 0.048162,
+      by: -1.01386342,
+      ty: 0.97108858,
+    })
   }
 
   function create(containerId, options) {
@@ -638,5 +668,6 @@
   window.LocalMap = {
     create: create,
     chinaStandardProjection: chinaStandardProjection,
+    eastAsiaStandardProjection: eastAsiaStandardProjection,
   }
 })()
