@@ -1227,7 +1227,7 @@
     </footer>
 
     <script>
-      fetch("http://" + location.hostname + ":18765/api/usage/vietnamese", {
+      fetch((location.protocol==="https:"?location.origin:"http://" + location.hostname + ":18765") + "/api/usage/vietnamese", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})

@@ -203,10 +203,13 @@
       }
 
       async function load() {
-        // The relay listens on port 80 on the current host; /api/summary is
-        // served there regardless of whether this page came from 80 or 8080.
+        // The relay sits next to this page: same origin when the site is behind
+        // a TLS reverse proxy, port 80/18765 on the current host otherwise.
+        // Try the same-origin path first so an HTTPS page never trips mixed
+        // content blocking on the absolute http:// fallback.
         const host = window.location.hostname || "localhost"
-        const urls = [`http://${host}/api/summary`, "/api/summary"]
+        const scheme = window.location.protocol === "https:" ? "https" : "http"
+        const urls = ["/api/summary", `${scheme}://${host}/api/summary`]
         let data
         for (const url of urls) {
           try {

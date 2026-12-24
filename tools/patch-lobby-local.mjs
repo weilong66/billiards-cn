@@ -6,6 +6,8 @@
  * Phase 1 converts the upstream localhost branches to the local relay.
  * Phase 2 removes every remaining third-party host, so the build can only
  * talk to the relay deployed next to it (localhost, a LAN IP, or a host).
+ * Phase 3 makes the relay bases scheme-aware so an HTTPS deployment (relay
+ * paths proxied on the page origin) does not trip mixed-content blocking.
  * Safe to run repeatedly.
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
@@ -262,6 +264,38 @@ function migrateLegacyPort(source) {
     .replace(/(location\.hostname\s*\+\s*":)80(?!\d)/g, `$1${relayPort}`)
 }
 
+// A page served over HTTPS cannot reach http://host:18765 or ws://host:18765
+// (mixed content), so a TLS deployment serves /api, /publish and /subscribe
+// from the page's own origin. Keep the dedicated port for plain HTTP, where the
+// relay is reached directly and nginx may not proxy anything. The swaps stop at
+// the port so templates that continue with a path (…:18765/api/stats) match too.
+const relayHttp = `\${location.protocol==="https:"?location.origin:"http://"+location.hostname+":${relayPort}"}`
+const relayWs = `\${location.protocol==="https:"?location.origin.replace("https","wss"):"ws://"+location.hostname+":${relayPort}"}`
+// Links back to the static site: a TLS deployment is one origin for everything,
+// while plain HTTP keeps the static port (the relay also serves /elo itself).
+const siteHttp = `\${location.protocol==="https:"?location.origin:"http://"+location.hostname+":8080"}`
+
+const secureSwaps = [
+  [`http://\${window.location.hostname}:${relayPort}`, relayHttp],
+  [`http://\${location.hostname}:${relayPort}`, relayHttp],
+  [`ws://\${window.location.hostname}:${relayPort}`, relayWs],
+  [`ws://\${location.hostname}:${relayPort}`, relayWs],
+  [`http://\${window.location.hostname}:8080`, siteHttp],
+  [`http://\${location.hostname}:8080`, siteHttp],
+  // Inline pings in the localized pages use plain string concatenation.
+  [
+    `"http://" + location.hostname + ":${relayPort}/api/`,
+    `(location.protocol==="https:"?location.origin:"http://" + location.hostname + ":${relayPort}") + "/api/`,
+  ],
+]
+
+function migrateSecureRelay(source) {
+  let next = source
+  for (const [before, after] of secureSwaps)
+    next = next.split(before).join(after)
+  return next
+}
+
 let changed = 0
 for (const { file, bootstrap, forceLocal } of patches) {
   const target = new URL(`../${file}`, import.meta.url)
@@ -269,16 +303,24 @@ for (const { file, bootstrap, forceLocal } of patches) {
   let source = migrateLegacyPort(raw)
   let fileChanged = source !== raw
   // Once force-local is applied the bootstrap shape no longer exists; that is
-  // fine, the bundle is already in its final state.
+  // fine, the bundle is already in its final state. A patched file may also
+  // already carry the phase-3 (scheme-aware) spelling of the same constant.
+  const applied = (text) =>
+    source.includes(text) || source.includes(migrateSecureRelay(text))
   const forceLocalMarkers = forceLocal.map(([, after]) => after)
   for (const [before, after] of [...bootstrap, ...forceLocal]) {
-    if (source.includes(after)) continue
+    if (applied(after)) continue
     if (!source.includes(before)) {
-      if (forceLocalMarkers.some((marker) => source.includes(marker))) continue
+      if (forceLocalMarkers.some(applied)) continue
       console.error(`[patch-lobby-local] ${file}: pattern not found: ${before}`)
       process.exit(1)
     }
     source = source.split(before).join(after)
+    fileChanged = true
+  }
+  const secure = migrateSecureRelay(source)
+  if (secure !== source) {
+    source = secure
     fileChanged = true
   }
   if (fileChanged) {
@@ -359,6 +401,7 @@ for (const file of htmlFiles(
   const source = migrateLegacyPort(raw)
   let next = source.split(inlineFetch).join(inlineFetchLocal)
   for (const [before, after] of htmlLinks) next = next.split(before).join(after)
+  next = migrateSecureRelay(next)
   if (file.endsWith("lobby.html")) {
     for (const [before, after] of lobbyRemovals)
       next = next.split(before).join(after)

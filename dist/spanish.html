@@ -1237,14 +1237,14 @@
     </footer>
 
     <script>
-      fetch("http://" + location.hostname + ":18765/api/usage/spanish", {
+      fetch((location.protocol==="https:"?location.origin:"http://" + location.hostname + ":18765") + "/api/usage/spanish", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})
 
       try {
         const ref = new URL(document.referrer)
-        fetch("http://" + location.hostname + ":18765/api/referrer", {
+        fetch((location.protocol==="https:"?location.origin:"http://" + location.hostname + ":18765") + "/api/referrer", {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({

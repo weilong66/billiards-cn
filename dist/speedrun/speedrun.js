@@ -1,6 +1,6 @@
 import { initDiagrams } from "../diagrams/svg.js"
 
-const API_BASE = `http://${window.location.hostname}:18765`
+const API_BASE = `${location.protocol==="https:"?location.origin:"http://"+location.hostname+":18765"}`
 
 let timerStart = 0
 let timerFrame = null

@@ -17,7 +17,9 @@
       const urlParams = new URLSearchParams(window.location.search)
       const websocketserver =
         urlParams.get("websocketserver") ??
-        `ws://${window.location.hostname === "::1" ? "localhost" : window.location.hostname}:18765`
+        (location.protocol === "https:"
+          ? location.origin.replace("https", "wss")
+          : `ws://${window.location.hostname === "::1" ? "localhost" : window.location.hostname}:18765`)
       const ruletype = urlParams.get("ruletype") ?? "nineball"
       const shotClock = urlParams.get("shotClock")
       const practice = urlParams.get("practice")

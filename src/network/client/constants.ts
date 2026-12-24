@@ -30,6 +30,20 @@ export function getLobbyUrl(tournamentId?: string): string {
 // Using the current hostname keeps localhost, LAN IPs and deployments working
 // without any WAN access.
 export const RELAY_PORT = 18765
-export const LOBBY_NCHAN_URL = `ws://${localHost}:${RELAY_PORT}`
-export const ARENA_BASE_URL = `http://${localHost}:${RELAY_PORT}`
-export const SCOREBOARD_BASE_URL = `http://${localHost}:${RELAY_PORT}`
+
+// A page loaded over HTTPS may not call http://…:18765 or ws://…:18765 (mixed
+// content), so a TLS deployment publishes the relay paths (/api, /publish,
+// /subscribe) from its own origin and both bases are derived from `location`.
+const isSecure =
+  typeof globalThis !== "undefined" &&
+  globalThis.location?.protocol === "https:"
+
+const RELAY_BASE_URL = isSecure
+  ? SITE_BASE_URL
+  : `http://${localHost}:${RELAY_PORT}`
+
+export const LOBBY_NCHAN_URL = isSecure
+  ? SITE_BASE_URL.replace(/^http/, "ws")
+  : `ws://${localHost}:${RELAY_PORT}`
+export const ARENA_BASE_URL = RELAY_BASE_URL
+export const SCOREBOARD_BASE_URL = RELAY_BASE_URL

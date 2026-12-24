@@ -78,6 +78,8 @@ yarn serve:multi
 
 静态部署：运行`yarn build` 和`yarn patch:lobby`后，将 `dist` 目录重命名并放到需要部署的位置，将静态路径设置为该文件夹即可。
 
+生产/长期运行部署（Nginx 托管静态 + pm2 守护中继 + Lucky HTTPS 反向代理，含 NSSM、http-server、任务计划等备选方案）：[DEPLOYMENT.md](DEPLOYMENT.md)
+
 
 
 ## 在线演示

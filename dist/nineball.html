@@ -1178,7 +1178,7 @@
     </footer>
 
     <script>
-      fetch("http://" + location.hostname + ":18765/api/usage/nineball", {
+      fetch((location.protocol==="https:"?location.origin:"http://" + location.hostname + ":18765") + "/api/usage/nineball", {
         method: "PUT",
         mode: "cors",
       }).catch(() => {})
