@@ -317,7 +317,9 @@ export class Sound {
   }
 
   playNotify() {
-    this.play(this.pot, 1)
+    // Shared with pot.ogg, but pots are mixed around 0.1-0.5; a full-gain
+    // placement confirmation sounds like a glitch.
+    this.play(this.pot, 0.2)
   }
 
   playSuccess(pitch) {
