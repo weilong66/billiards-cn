@@ -22,6 +22,7 @@ import { Rules } from "../controller/rules/rules"
 import { RuleFactory } from "../controller/rules/rulefactory"
 import { ThreeCushionConfig } from "../utils/threecushionconfig"
 import { Menu } from "../view/menu"
+import { AudioSettings } from "../view/audiosettings"
 import { Comment } from "../view/comment"
 import { Hud } from "../view/hud"
 import { NotificationEvent } from "../events/notificationevent"
@@ -78,6 +79,7 @@ export class Container {
   isSinglePlayer: boolean = true
   rules: Rules
   menu: Menu
+  audioSettings: AudioSettings
   comment: Comment
   hud: Hud
   notification: Notification
@@ -173,6 +175,7 @@ export class Container {
     this.recorder = new Recorder(this, this.linkFormatter)
     this.id = id ?? ""
     this.menu = new Menu(this)
+    this.audioSettings = new AudioSettings(this.sound)
     this.comment = new Comment(this)
     this.table.addToScene(this.view.scene)
     this.view.onLineDrawn = (line) => {

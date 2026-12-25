@@ -132,7 +132,7 @@ yarn serve:multi
 - `tools/translate-bundles-zh.mjs` 还会把 `challenge` / `map` / `reveal` 共用顶栏里的在线人数、奇数人数时的“别独吃，一起吃吧！”提示和大厅链接统一改为简体中文。
 - `/reveal`（打台球翻牌收集页）的标题、SEO 信息、卡片/牌组按钮、重置确认、牌组名称和页脚已译为中文，并默认选中中文说明页签；页内的六种语言说明面板是多语言展示，按语言标签保留原文。
 - `/`（三库开伦分析游戏首页，`dist/index.html`）的“用你的语言玩台球”列表也已译为中文：韩文、日文、繁体中文及土耳其语/德语/西班牙语/荷兰语/越南语/法语条目统一改为简体中文，链接仍指向各自语言页面；页尾关键词列表保留多语言检索词。脚本为 `tools/translate-index-zh.mjs`，幂等可重复执行。
-- `/challenge`（四球刷高分解锁美食的闯关页）已**完整中国化**：`tools/sinicize-challenge.mjs` 把全页韩文文案、JSON-LD/SEO 元信息和运行时提示改为简体中文，并把原本 32 道韩国料理替换为 32 道中国菜（八大菜系 + 小吃甜点，含宫保鸡丁、麻婆豆腐、北京烤鸭……冰糖葫芦）。配图为 Wikimedia Commons 的真实中餐实拍图，已下载到 `dist/challenge/images/` 本地目录，离线/局域网也能显示；每张图的来源与授权信息随菜谱数据保留。菜谱定义在 `tools/challenge-cn-dishes.mjs`，图片清单在 `tools/challenge-cn-images.json`。该脚本已接入 `yarn patch:lobby`，幂等可重复执行。
+- `/challenge`（四球刷高分解锁美食的闯关页）已**完整中国化**：`tools/sinicize-challenge.mjs` 把全页韩文文案、JSON-LD/SEO 元信息和运行时提示改为简体中文，并把原本 32 道韩国料理替换为 32 道中国菜（八大菜系 + 小吃甜点，按解锁顺序从葱油饼、小笼包一路升级到北京烤鸭、佛跳墙）。配图为 Wikimedia Commons 的真实中餐实拍图，已下载到 `dist/challenge/images/` 本地目录，离线/局域网也能显示；每张图的来源与授权信息随菜谱数据保留。菜谱定义在 `tools/challenge-cn-dishes.mjs`，图片清单在 `tools/challenge-cn-images.json`。该脚本已接入 `yarn patch:lobby`，幂等可重复执行。
 
 ### 快速开始
 

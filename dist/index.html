@@ -532,6 +532,60 @@
       </div>
     </div>
 
+    <dialog
+      id="audioSettings"
+      class="audio-settings"
+      aria-labelledby="audioSettingsTitle"
+    >
+      <div class="audio-settings-header">
+        <h2 class="audio-settings-title" id="audioSettingsTitle">音量设置</h2>
+        <button
+          class="audio-settings-close"
+          type="button"
+          id="audioSettingsClose"
+          aria-label="关闭"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="audio-settings-row">
+        <label for="musicVolume">背景音乐</label>
+        <input
+          id="musicVolume"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="35"
+        />
+        <output id="musicVolumeValue" for="musicVolume">35%</output>
+      </div>
+      <div class="audio-settings-row">
+        <label for="sfxVolume">击球音效</label>
+        <input
+          id="sfxVolume"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="100"
+        />
+        <output id="sfxVolumeValue" for="sfxVolume">100%</output>
+      </div>
+      <div class="audio-settings-row">
+        <label for="voiceVolume">语音播报</label>
+        <input
+          id="voiceVolume"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="100"
+        />
+        <output id="voiceVolumeValue" for="voiceVolume">100%</output>
+      </div>
+    </dialog>
+
     <main>
       <div id="viewP1" class="view3d">
         <div id="snookerScoreOverlay">
@@ -777,6 +831,17 @@
                 aria-label="切换精简模式"
               >
                 👁︎
+              </button>
+              <button
+                class="menuButton half-height"
+                title="音量设置"
+                id="settings"
+                type="button"
+                aria-label="音量设置"
+                aria-haspopup="dialog"
+                aria-controls="audioSettings"
+              >
+                🔉
               </button>
               <button
                 class="menuButton half-height"

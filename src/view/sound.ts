@@ -1,5 +1,55 @@
 import { AudioListener, Audio, AudioLoader, MathUtils } from "three"
 
+type VolumeChannel = "music" | "sfx" | "voice"
+
+/** localStorage keys, kept short but specific enough not to clash. */
+const VOLUME_STORAGE_KEYS: Record<VolumeChannel, string> = {
+  music: "musicVolume",
+  sfx: "sfxVolume",
+  voice: "voiceVolume",
+}
+
+/** Music sits under the effects; speech and effects default to full scale. */
+const DEFAULT_VOLUMES: Record<VolumeChannel, number> = {
+  music: 0.35,
+  sfx: 1,
+  voice: 1,
+}
+
+/** Background music, looped. Place the file in dist/sounds/. */
+const MUSIC_SOURCES = [
+  { src: "sounds/bgm.ogg", type: "audio/ogg" },
+  { src: "sounds/bgm.mp3", type: "audio/mpeg" },
+]
+
+function clampVolume(value: number): number {
+  if (!Number.isFinite(value)) {
+    return 0
+  }
+  return Math.min(1, Math.max(0, value))
+}
+
+function readVolume(channel: VolumeChannel): number {
+  try {
+    const raw = globalThis.localStorage?.getItem(VOLUME_STORAGE_KEYS[channel])
+    if (raw === null || raw === undefined) {
+      return DEFAULT_VOLUMES[channel]
+    }
+    const value = Number.parseFloat(raw)
+    return Number.isFinite(value) ? clampVolume(value) : DEFAULT_VOLUMES[channel]
+  } catch {
+    return DEFAULT_VOLUMES[channel]
+  }
+}
+
+function saveVolume(channel: VolumeChannel, value: number): void {
+  try {
+    globalThis.localStorage?.setItem(VOLUME_STORAGE_KEYS[channel], `${value}`)
+  } catch {
+    // localStorage may be unavailable (private mode / sandbox).
+  }
+}
+
 const SAGU_VOICE = [
   "start",
   "1",
@@ -42,6 +92,12 @@ export class Sound {
   cushion
   pot
   success
+  music?: HTMLAudioElement
+
+  musicVolume = readVolume("music")
+  sfxVolume = readVolume("sfx")
+  voiceVolume = readVolume("voice")
+  private musicGestureArmed = false
 
   lastOutcomeTime = 0
   lastOutcomeIndex = 0
@@ -75,6 +131,8 @@ export class Sound {
     this.success = new Audio(this.listener)
     this.load("sounds/success.ogg", this.success)
 
+    this.setupMusic()
+
     if (ruletype === "sagu") {
       this.voice = new Map()
       for (const id of SAGU_VOICE) {
@@ -90,6 +148,76 @@ export class Sound {
         this.load(`tts/${id}.ogg`, audio, () => this.playNextVoice())
       }
     }
+  }
+
+  /**
+   * Background music is HTMLAudio rather than a three.js Audio node: it is not
+   * positional, so it should not follow the camera the way the cushion and
+   * ball effects do. A missing file simply leaves the game silent.
+   */
+  private setupMusic() {
+    // Only the full game page carries the volume dialog; embeds stay silent.
+    if (!document.getElementById("musicVolume")) {
+      return
+    }
+    const music = document.createElement("audio")
+    music.loop = true
+    music.preload = "auto"
+    music.volume = this.musicVolume
+    for (const { src, type } of MUSIC_SOURCES) {
+      const source = document.createElement("source")
+      source.src = src
+      source.type = type
+      music.append(source)
+    }
+    this.music = music
+    this.tryPlayMusic()
+  }
+
+  private tryPlayMusic() {
+    if (!this.music) {
+      return
+    }
+    const started = this.music.play() as Promise<void> | undefined
+    // Autoplay is blocked until the first gesture; retry once it happens.
+    started?.catch(() => this.armMusicGesture())
+  }
+
+  private armMusicGesture() {
+    if (this.musicGestureArmed) {
+      return
+    }
+    this.musicGestureArmed = true
+    const resume = () => {
+      this.musicGestureArmed = false
+      this.tryPlayMusic()
+    }
+    globalThis.addEventListener("pointerdown", resume, {
+      once: true,
+      capture: true,
+    })
+    globalThis.addEventListener("keydown", resume, {
+      once: true,
+      capture: true,
+    })
+  }
+
+  setMusicVolume(value: number) {
+    this.musicVolume = clampVolume(value)
+    if (this.music) {
+      this.music.volume = this.musicVolume
+    }
+    saveVolume("music", this.musicVolume)
+  }
+
+  setSfxVolume(value: number) {
+    this.sfxVolume = clampVolume(value)
+    saveVolume("sfx", this.sfxVolume)
+  }
+
+  setVoiceVolume(value: number) {
+    this.voiceVolume = clampVolume(value)
+    saveVolume("voice", this.voiceVolume)
   }
 
   addCameraToListener(camera) {
@@ -109,7 +237,7 @@ export class Sound {
     )
   }
 
-  play(audio: Audio, volume, detune = 0) {
+  play(audio: Audio, volume, detune = 0, channel: "sfx" | "voice" = "sfx") {
     if (!this.loadAssets) {
       return false
     }
@@ -120,7 +248,9 @@ export class Sound {
       }
       return false
     }
-    audio.setVolume(volume)
+    const channelVolume =
+      channel === "voice" ? this.voiceVolume : this.sfxVolume
+    audio.setVolume(volume * channelVolume)
     if (audio.isPlaying) {
       audio.stop()
     }
@@ -227,7 +357,7 @@ export class Sound {
         return
       }
       this.voicePlaying = true
-      if (!this.play(audio, 0.3)) {
+      if (!this.play(audio, 0.3, 0, "voice")) {
         this.voicePlaying = false
         this.waitForContext()
         return
