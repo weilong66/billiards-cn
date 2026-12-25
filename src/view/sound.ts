@@ -162,7 +162,8 @@ export class Sound {
     }
     const music = document.createElement("audio")
     music.loop = true
-    music.preload = "auto"
+    // Muted players should not even buffer the track.
+    music.preload = this.musicVolume > 0 ? "auto" : "none"
     music.volume = this.musicVolume
     for (const { src, type } of MUSIC_SOURCES) {
       const source = document.createElement("source")
@@ -175,7 +176,7 @@ export class Sound {
   }
 
   private tryPlayMusic() {
-    if (!this.music) {
+    if (!this.music || this.musicVolume === 0) {
       return
     }
     const started = this.music.play() as Promise<void> | undefined
@@ -206,6 +207,14 @@ export class Sound {
     this.musicVolume = clampVolume(value)
     if (this.music) {
       this.music.volume = this.musicVolume
+      if (this.musicVolume === 0) {
+        // volume=0 only silences the output; the element keeps decoding, so
+        // pause it to release the audio pipeline.
+        this.music.pause()
+      } else if (this.music.paused) {
+        this.music.preload = "auto"
+        this.tryPlayMusic()
+      }
     }
     saveVolume("music", this.musicVolume)
   }
