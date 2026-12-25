@@ -272,7 +272,7 @@ export class Sound {
     if (outcome.type === "Collision") {
       this.play(
         this.ballcollision,
-        outcome.incidentSpeed / 80,
+        outcome.incidentSpeed / 25,
         outcome.incidentSpeed * 5
       )
     }
@@ -284,10 +284,10 @@ export class Sound {
       )
     }
     if (outcome.type === "Cushion") {
-      this.play(this.cushion, outcome.incidentSpeed / 70)
+      this.play(this.cushion, outcome.incidentSpeed / 25)
     }
     if (outcome.type === "Hit") {
-      this.play(this.cue, outcome.incidentSpeed / 30)
+      this.play(this.cue, outcome.incidentSpeed / 10)
     }
     if (outcome.type === "Proximity") {
       // tbd
