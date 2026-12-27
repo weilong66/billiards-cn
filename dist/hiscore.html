@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>最高单杆——台球高分榜</title>
+    <meta
+      name="description"
+      content="查看本杆最高单杆成绩，以及本地中继保存的各玩法高分榜。"
+    />
+    <link rel="canonical" href="/hiscore.html" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --panel: #fff;
+        --ink: #1c2430;
+        --muted: #667085;
+        --line: #e4e7ec;
+        --accent: #7a0f1a;
+        --gold: #b8860b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14181f;
+          --panel: #1e242d;
+          --ink: #e7ebf0;
+          --muted: #98a2b3;
+          --line: #2f3742;
+          --accent: #e05252;
+          --gold: #e0b64c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Microsoft YaHei",
+          sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      .back {
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .hero {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.4rem 1.2rem;
+        text-align: center;
+      }
+      .hero .label {
+        color: var(--muted);
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+      }
+      .hero .score {
+        margin: 0.3rem 0 0.1rem;
+        color: var(--gold);
+        font-size: 3rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .hero .rule {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      section {
+        margin-top: 1.25rem;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem 1.1rem;
+      }
+      section h2 {
+        font-size: 1.05rem;
+        margin: 0 0 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      section h2 .en {
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.35rem 0.4rem;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+      td.rank {
+        width: 2.2rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      td.rank.medal {
+        color: var(--gold);
+        font-weight: 700;
+      }
+      td.score {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 0.88rem;
+        font-style: italic;
+      }
+      .status {
+        color: var(--muted);
+        padding: 1rem 0;
+        text-align: center;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.25rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.5rem 0.9rem;
+        color: var(--ink);
+        font-size: 0.9rem;
+        text-decoration: none;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .btn.primary {
+        color: #fff;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .note {
+        margin-top: 1.25rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>最高单杆</h1>
+        <a class="back" href="/lobby.html">← 返回大厅</a>
+      </header>
+
+      <div class="hero" id="hero" hidden>
+        <div class="label">本杆成绩</div>
+        <div class="score" id="score">0</div>
+        <div class="rule" id="rule-name">台球</div>
+      </div>
+
+      <section>
+        <h2>高分榜<span class="en" id="board-rule"></span></h2>
+        <div id="status" class="status">正在加载排行榜…</div>
+        <div id="board" hidden></div>
+      </section>
+
+      <div class="actions">
+        <a class="btn primary" id="again" href="/">再来一局</a>
+        <a class="btn" href="/lobby.html">返回大厅</a>
+        <a class="btn" href="/elo/">查看 Elo 榜</a>
+      </div>
+
+      <p class="note">
+        榜单由本地中继保存，仅统计通过本地服务完成且达到上榜线的成绩；匿名成绩不会计入。
+      </p>
+    </main>
+
+    <script type="module">
+      const RULE_NAMES = {
+        threecushion: "三库开伦",
+        "threecushion:traditional": "三库开伦（传统）",
+        sagu: "四球开伦",
+        snooker: "斯诺克",
+        nineball: "九号球",
+        eightball: "八号球",
+        libre: "自由开伦",
+        reveal: "翻牌",
+      }
+
+      const params = new URLSearchParams(window.location.search)
+      const ruletype = params.get("ruletype") || ""
+      const practice = params.get("practice")
+      const score = Number.parseInt(params.get("score") || "", 10)
+      const boardKey =
+        ruletype === "threecushion" && practice === "false"
+          ? "threecushion:traditional"
+          : ruletype
+      const boardName = RULE_NAMES[boardKey] || ruletype || "台球"
+
+      const heroEl = document.getElementById("hero")
+      const scoreEl = document.getElementById("score")
+      const ruleNameEl = document.getElementById("rule-name")
+      const boardRuleEl = document.getElementById("board-rule")
+      const statusEl = document.getElementById("status")
+      const boardEl = document.getElementById("board")
+      const againEl = document.getElementById("again")
+
+      ruleNameEl.textContent = boardName
+      boardRuleEl.textContent = boardKey
+      if (Number.isFinite(score) && score >= 0) {
+        scoreEl.textContent = `${score}`
+        heroEl.hidden = false
+      }
+      if (ruletype) {
+        const next = new URLSearchParams({ ruletype })
+        if (practice) {
+          next.set("practice", practice)
+        }
+        againEl.href = `/index.html?${next}`
+      }
+
+      const escapeHtml = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (ch) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[ch]
+        )
+
+      function renderBoard(rows) {
+        if (!rows || rows.length === 0) {
+          boardEl.innerHTML = '<p class="empty">暂无记录</p>'
+          boardEl.hidden = false
+          return
+        }
+        const medals = ["🥇", "🥈", "🥉"]
+        const body = rows
+          .map((row, index) => {
+            const rank = index < 3 ? medals[index] : String(index + 1)
+            return `<tr><td class="rank${index < 3 ? " medal" : ""}">${rank}</td><td>${escapeHtml(row.name)}</td><td class="score">${Math.round(Number(row.score) || 0)}</td></tr>`
+          })
+          .join("")
+        boardEl.innerHTML = `<table><thead><tr><th>#</th><th>玩家</th><th style="text-align:right">单杆</th></tr></thead><tbody>${body}</tbody></table>`
+        boardEl.hidden = false
+      }
+
+      async function loadBoard() {
+        const host = window.location.hostname || "localhost"
+        const urls = ["/api/summary"]
+        if (window.location.protocol !== "https:") {
+          // HTTP deployments keep the relay on its own port; HTTPS proxies /api.
+          urls.push(`http://${host}:18765/api/summary`)
+        }
+        let data
+        for (const url of urls) {
+          try {
+            const response = await fetch(url)
+            if (response.ok) {
+              data = await response.json()
+              break
+            }
+          } catch {
+            // try the next candidate
+          }
+        }
+        if (!data) {
+          statusEl.textContent = "无法连接本地排行榜，可稍后重试。"
+          return
+        }
+        statusEl.hidden = true
+        renderBoard((data.hiscores || {})[boardKey])
+      }
+
+      loadBoard()
+    </script>
+  </body>
+</html>

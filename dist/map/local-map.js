@@ -178,16 +178,20 @@
   }
 
   // Japan outline (japon19.svg), fitted against Soya, Nosappu and Oma capes.
+  // That three-cape fit sits the sheet about 8 km north-west of the plotted
+  // Tokyo halls at detail zoom (the stars land in Tokyo Bay), so the final
+  // offsets re-register the coastline against the venues. They are in sheet
+  // units, so they scale with zoom like the rest of the projection.
   function japanOutlineProjection() {
     return fittedLinearProjection({
       aspect: 29700 / 21000,
       kmPerWorldPx: 30.1,
       ax: 989.77,
       bx: 0.14,
-      tx: -125693.46,
+      tx: -125693.46 - 60,
       ay: 19.23,
       by: -1370.13,
-      ty: 61838.18,
+      ty: 61838.18 - 500,
     })
   }
 

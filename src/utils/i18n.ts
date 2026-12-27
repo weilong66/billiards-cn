@@ -111,6 +111,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "Foul: No ball hit": "犯规：未碰到任何球",
     "Lostber 🦞": "被 🦞 打败",
     "You conceded": "你已认输",
+    "opponent conceded": "对手认输",
     "game will end": "本局将结束",
     "opponent will win": "对手将获胜",
     // Practice table controls.

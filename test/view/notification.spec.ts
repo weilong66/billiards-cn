@@ -53,6 +53,7 @@ describe("Notification", () => {
       localised.show({
         type: "GameOver",
         title: "YOU WON",
+        subtext: "opponent conceded",
         extra:
           '<button type="button" class="notification-btn" data-notification-action="lobby">Back to Lobby</button>',
         duration: 0,
@@ -60,6 +61,8 @@ describe("Notification", () => {
 
       const element = document.getElementById("notification")
       expect(element?.innerHTML).toContain("你赢了")
+      expect(element?.innerHTML).toContain("对手认输")
+      expect(element?.innerHTML).not.toContain("opponent conceded")
       expect(element?.innerHTML).toContain("返回大厅")
       expect(element?.innerHTML).not.toContain("Back to Lobby")
       // The action stays English so the click handler still matches.

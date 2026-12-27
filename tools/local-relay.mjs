@@ -40,6 +40,11 @@ const GAME_BASE = process.env.GAME_BASE_URL ?? "http://localhost:8080/"
 const ELO_PAGE_PATH = fileURLToPath(
   new URL("../dist/elo/index.html", import.meta.url)
 )
+// High-break links are built from the relay origin on HTTP, so the relay also
+// serves the hi-score page there (HTTPS serves it from the static site).
+const HISCORE_PAGE_PATH = fileURLToPath(
+  new URL("../dist/hiscore.html", import.meta.url)
+)
 const startedAt = Date.now()
 const RULE_TYPES = [
   "threecushion",
@@ -571,6 +576,18 @@ const server = http.createServer(async (request, response) => {
       return html(response, 200, readFileSync(ELO_PAGE_PATH, "utf8"))
     } catch {
       return json(response, 404, { error: "Leaderboard page not found" })
+    }
+  }
+
+  // Hi-score page for upload links when the relay itself is the scoreboard.
+  if (
+    (path === "/hiscore.html" || path === "/hiscore") &&
+    request.method === "GET"
+  ) {
+    try {
+      return html(response, 200, readFileSync(HISCORE_PAGE_PATH, "utf8"))
+    } catch {
+      return json(response, 404, { error: "Hi-score page not found" })
     }
   }
 

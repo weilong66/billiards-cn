@@ -114,3 +114,4 @@ data/
 
 # WorkBuddy 本地会话数据（显式声明，避免被误提交）
 .workbuddy/
+.trae-html-share-packages/*
