@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SNES 당구장 매니저｜실시간 온라인 당구장</title>
+    <meta
+      name="description"
+      content="사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을 어슬렁거리는 실시간 온라인 당구장입니다. 잠시 머물며 구경하거나 다른 사람들의 게임을 지켜보세요."
+    />
+    <meta
+      name="keywords"
+      content="당구, 온라인 당구, 실시간 온라인 당구장, 당구장 구경하기, 3쿠션, 쓰리쿠션, 사구, 4구, 포켓볼, 캐롬, 당구장, 당구장 등록, 실시간"
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://billiards.tailuge.workers.dev/map/snes"
+    />
+    <meta
+      property="og:title"
+      content="SNES 당구장 매니저｜실시간 온라인 당구장"
+    />
+    <meta
+      property="og:description"
+      content="사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을 어슬렁거리는 실시간 온라인 당구장입니다. 잠시 머물며 구경하거나 다른 사람들의 게임을 지켜보세요."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta
+      property="og:url"
+      content="https://billiards.tailuge.workers.dev/map/snes"
+    />
+    <meta
+      property="og:image"
+      content="https://billiards.tailuge.workers.dev/images/snes.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="실시간 온라인 당구장 – SNES 당구장 매니저"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SNES 당구장 매니저｜실시간 온라인 당구장"
+    />
+    <meta
+      name="twitter:description"
+      content="사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을 어슬렁거리는 실시간 온라인 당구장입니다. 잠시 머물며 구경하거나 다른 사람들의 게임을 지켜보세요."
+    />
+    <meta
+      name="twitter:image"
+      content="https://billiards.tailuge.workers.dev/images/snes.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="실시간 온라인 당구장 – SNES 당구장 매니저"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>"
+    />
+    <link
+      rel="preconnect"
+      href="https://billiards-network.onrender.com"
+      crossorigin
+    />
+    <style>
+      :root {
+        --page-bg: #120d0a;
+        --page-border-light: #2a3033;
+        --page-text: #f4ebd8;
+        --page-muted: #a8aeab;
+        --serif:
+          "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP",
+          serif;
+
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      /* Text for screen readers only: describes the hall that the canvas
+         draws. The accessible equivalent of the visible scene. */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: var(--page-bg);
+        color: var(--page-text);
+        font-family:
+          "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Courier New",
+          sans-serif;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0 1rem 1rem;
+      }
+
+      app-topbar,
+      header {
+        width: 100%;
+        max-width: min(80rem, 100%);
+        margin-inline: auto;
+      }
+
+      /* 480 x 1.5: the hall canvas scaled up by one and a half. */
+      snes-hall {
+        width: 100%;
+        max-width: min(720px, 100%);
+        margin-inline: auto;
+        border-radius: 4px;
+      }
+
+      /* Reserve the shared top bar's height before its deferred module upgrades
+         the custom element, so the panel does not jump. */
+      app-topbar {
+        display: block;
+        min-height: 40px;
+      }
+
+      header {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 0.15rem 0 0.2rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        line-height: 1.2;
+      }
+
+      header p {
+        margin: 0.2rem 0 0;
+        color: var(--page-text);
+        font-size: 0.85rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      /* Reserve the panel's rounded border before the deferred module upgrades
+         <snes-hall>, so the canvas does not jump when the element first paints.
+         It fills the space left above the counter panel. */
+      snes-hall {
+        display: block;
+        flex: 0 0 auto;
+        aspect-ratio: 480 / 300;
+        min-height: 0;
+        margin-top: 2px;
+      }
+
+      /* Counter panel below the game: full width up to a readable size,
+         centred under the hall. The note is slotted inside the panel; hide
+         it until the element upgrades so it does not flash below the panel. */
+      .manager-col {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        width: 100%;
+        max-width: min(720px, 100%);
+        margin: 2px auto 0;
+      }
+
+      won-counter {
+        --won-radius: 4px;
+
+        display: block;
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 100px;
+        min-height: 7.5rem;
+      }
+
+      won-counter:not(:defined) .manager-note {
+        visibility: hidden;
+      }
+
+      .manager-note {
+        max-width: 100%;
+        margin: 0.4rem 0 0;
+        color: var(--page-muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .manager-note + .manager-note {
+        margin-top: 0.15rem;
+      }
+
+      /* The quiet tagline below the counter panel, centred like the panel. */
+      .manager-col + .manager-note {
+        max-width: min(720px, 100%);
+        margin-inline: auto;
+      }
+
+      /* Share button: a small icon inline with the note, sharing this page
+         without its query parameters. The tick shows after a desktop copy. */
+      .manager-note .share-page {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 0.3em;
+        padding: 0.15em;
+        border: 0;
+        border-radius: 4px;
+        background: none;
+        color: inherit;
+        vertical-align: middle;
+        cursor: pointer;
+      }
+
+      .manager-note .share-page svg {
+        width: 1em;
+        height: 1em;
+      }
+
+      .manager-note .share-page:hover,
+      .manager-note .share-page:focus-visible {
+        background: rgb(128 128 128 / 0.2);
+      }
+
+      .manager-note .share-page.copied svg {
+        display: none;
+      }
+
+      .manager-note .share-page.copied::after {
+        content: "✓";
+      }
+
+      /* "Register a club" link: same button style as the share icon. */
+      .manager-note a.share-page {
+        margin-left: 0;
+        padding: 0.15em 0.4em;
+        text-decoration: underline;
+      }
+
+      /* Folded description: a small triangle unfolds the text. The text stays
+         in the DOM so crawlers can read it. */
+      .about-more {
+        margin: 0.4rem 0 0;
+        color: var(--page-muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .about-more summary {
+        display: inline-block;
+        padding: 0.15em 0.4em;
+        border-radius: 4px;
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .about-more summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .about-more summary::before {
+        content: "▸";
+        display: inline-block;
+        margin-right: 0.35em;
+        transition: transform 0.15s;
+      }
+
+      .about-more[open] summary::before {
+        transform: rotate(90deg);
+      }
+
+      .about-more summary:hover,
+      .about-more summary:focus-visible {
+        background: rgb(128 128 128 / 0.2);
+        color: var(--page-text);
+      }
+
+      .about-more p {
+        margin: 0.35rem 0 0;
+        text-align: left;
+      }
+
+      @media (width <= 520px) {
+        body {
+          padding: 0 0.5rem 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <lobby-session rule-type="snes" handoff>
+      <app-topbar></app-topbar>
+    </lobby-session>
+
+    <header>
+      <div class="masthead">
+        <h1>SNES 당구장 매니저</h1>
+        <p lang="ko">가끔은 그냥 여기 있어도 좋아요</p>
+      </div>
+    </header>
+
+    <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+    <div class="manager-col">
+      <won-counter>
+        <p class="manager-note" lang="ko">
+          <a class="share-page" href="kmap.html">클럽을 등록하고</a> 새로운
+          친구들을 초대하면 매출이 쑥쑥 올라가요!<button
+            type="button"
+            class="share-page"
+            title="이 페이지 공유"
+            aria-label="이 페이지 공유"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+          – 참, 고양이 간식도 챙겨 주세요. 🐈
+        </p>
+      </won-counter>
+      <p class="manager-note" lang="ko">
+        사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을 어슬렁거립니다. 잠시
+        머물며 구경하거나 다른 사람들의 게임을 지켜보세요.
+      </p>
+      <details class="about-more">
+        <summary aria-label="당구장 소개 펼치기" lang="ko">
+          나만의 온라인 당구장을 만들어 보세요
+        </summary>
+        <p lang="ko">
+          당구장을 등록하고 친구들과 함께 나만의 클럽을 키워보세요. 다른
+          플레이어들이 방문하고 게임을 즐길수록 당구장 포인트가 쌓입니다. 3쿠션,
+          사구(4구), 포켓볼, 스누커 등 다양한 종목을 즐기는 사람들이 실시간으로
+          모이는 공간입니다. 새로운 당구장을 발견하고, 다른 클럽과 경쟁하며,
+          온라인에서도 실제 당구장처럼 단골과 친구들을 만들어 보세요. 직접
+          게임을 하지 않을 때도 작은 캐릭터들이 당구장을 돌아다니는 모습을
+          구경하며 편하게 쉬어갈 수 있습니다.
+        </p>
+      </details>
+    </div>
+    <p class="sr-only" lang="ko" id="hall-desc">
+      실시간 온라인 당구장 – 사람들이 모여 당구를 치고, 작은 캐릭터들이 당구장을
+      어슬렁거립니다. 잠시 머물며 구경하거나 다른 사람들의 게임을 지켜보세요.
+    </p>
+
+    <script>
+      // Share this page without its query parameters: the OS share sheet on
+      // phones, else a clipboard copy with a tick on the button.
+      const shareUrl = window.location.origin + window.location.pathname;
+      document.querySelectorAll(".share-page").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (
+            navigator.share &&
+            /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+          ) {
+            navigator
+              .share({ title: document.title, url: shareUrl })
+              .catch(function () {});
+            return;
+          }
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            button.classList.add("copied");
+            setTimeout(function () {
+              button.classList.remove("copied");
+            }, 1500);
+          });
+        });
+      });
+    </script>
+
+    <script type="module" src="snes.js"></script>
+  </body>
+</html>
