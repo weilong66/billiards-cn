@@ -1,4 +1,4 @@
-/* Pure-local coordinate map shared by index.html, kmap.html and cmap.html.
+/* Pure-local coordinate map for index.html (China halls).
  *
  * Draws a latitude/longitude graticule (or an official standard-map image with
  * an approval number) and plots halls by projected coordinates as inline SVG.
