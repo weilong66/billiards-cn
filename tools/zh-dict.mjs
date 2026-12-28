@@ -54,7 +54,7 @@ export const zhSimplified = {
   "Sagu (5)": "四球 (5)",
   "Billiard collections": "台球收藏",
   Speedrun: "极速清台",
-  Trickshot: "花式击球",
+  Trickshot: "台球练习",
   Research: "研究",
   Exam: "测验",
   "Reds 3": "红球 3",
