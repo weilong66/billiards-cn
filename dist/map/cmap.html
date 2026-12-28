@@ -690,6 +690,74 @@
           scroll-behavior: auto !important;
         }
       }
+      /* 像素大厅嵌在地图下方，布局与上游一致：左侧固定 480x300 画布，
+         右侧经营面板占满剩余宽度。两个都是自定义元素，snes.js 注册前不渲染。 */
+      .hall-row {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: stretch;
+        gap: 2px;
+        width: 100%;
+        max-width: min(80rem, 100%);
+        margin: 2px auto 0;
+      }
+
+      .hall-row snes-hall {
+        display: block;
+        flex: 0 0 auto;
+        width: min(100%, 480px);
+        aspect-ratio: 480 / 300;
+        border-radius: 4px;
+      }
+
+      .hall-row .manager-col {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 100px;
+      }
+
+      .hall-row won-counter {
+        --won-radius: 4px;
+
+        display: block;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 100px;
+        min-height: 7.5rem;
+      }
+
+      .manager-note {
+        max-width: 100%;
+        margin: 0.4rem auto 0;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      won-counter:not(:defined) .manager-note {
+        visibility: hidden;
+      }
+
+      @media (width <= 700px) {
+        .hall-row {
+          flex-direction: column;
+        }
+
+        .hall-row snes-hall {
+          margin-inline: auto;
+        }
+
+        .hall-row .manager-col {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+
+        .hall-row won-counter {
+          width: 100%;
+        }
+      }
     </style>
   </head>
   <body>
@@ -746,6 +814,24 @@
       </div>
       <div id="map"></div>
     </main>
+
+    <!-- 上游的像素台球厅。snes.js 注册 <snes-hall> 与 <won-counter>，
+         页尾内联模块把顶栏已建立的 presence 转成 users-change 事件喂给大厅。 -->
+    <div class="hall-row">
+      <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+      <div class="manager-col">
+        <won-counter>
+          <p class="manager-note" lang="zh-CN">
+            登记球厅、邀请新朋友，收入就会一路涨！
+            对了，别忘了给猫咪喂小零食 🐈
+            现在其他球友也正在台球厅里切磋呢！
+          </p>
+        </won-counter>
+      </div>
+    </div>
+    <p class="sr-only" id="hall-desc" lang="zh-CN">
+      像素风的台球厅里，在线的球友会绕着球桌活动。
+    </p>
 
     <footer>
       <details class="clubs-more" id="clubs">
@@ -2321,5 +2407,25 @@
     </script>
 
     <script type="module" src="map.js"></script>
+    <script type="module" src="snes.js"></script>
+    <script type="module">
+      // <snes-hall> 监听 document 上的 users-change。顶栏（app-topbar）已经
+      // 持有本页唯一的 presence 连接，并通过 lobby-ready 事件交出 lobby 客户端，
+      // 这里复用该连接，不再新开一条。
+      const bindHallUsers = (lobby) => {
+        if (!lobby || lobby.__hallUsersBound) return
+        lobby.__hallUsersBound = true
+        lobby.onUsersChange?.((users) => {
+          document.dispatchEvent(
+            new CustomEvent("users-change", { detail: users })
+          )
+        })
+      }
+      document.addEventListener("lobby-ready", (event) =>
+        bindHallUsers(event.detail?.lobby)
+      )
+      // 顶栏可能在本模块执行前就已连上。
+      bindHallUsers(document.querySelector("app-topbar")?.lobby)
+    </script>
   </body>
 </html>
