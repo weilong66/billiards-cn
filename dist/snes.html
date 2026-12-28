@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>SNES Billiards Hall</title>
+    <title>SNES 台球厅</title>
     <style>
       :root {
         --bg: #120d0a;
@@ -32,7 +32,7 @@
         overflow: hidden;
         background-color: var(--bg);
         font-family:
-          "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Courier New",
+          "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Courier New",
           sans-serif;
         color: var(--text);
       }
@@ -240,21 +240,21 @@
     <!-- Minimal top HUD -->
     <div id="hud">
       <div class="snes-box">
-        <span class="snes-title">당구장</span>
-        <span>NPC 클릭</span>
+        <span class="snes-title">台球厅</span>
+        <span>点击 NPC</span>
       </div>
 
-      <div class="snes-box" role="group" aria-label="Patron Controls">
+      <div class="snes-box" role="group" aria-label="客人控制">
         <button
           id="btn-minus"
           type="button"
           class="btn-ctrl"
-          title="Remove Patron"
+          title="减少一位客人"
         >
           -
         </button>
         <span id="count-display">22/50</span>
-        <button id="btn-plus" type="button" class="btn-ctrl" title="Add Patron">
+        <button id="btn-plus" type="button" class="btn-ctrl" title="增加一位客人">
           +
         </button>
       </div>
@@ -263,11 +263,11 @@
     <!-- Compact bottom dialog box when an avatar is selected -->
     <div id="inspector" class="snes-box" role="status" aria-live="polite">
       <div class="inspector-row">
-        <span id="insp-name">이름</span>
-        <button id="insp-close" type="button" title="닫기">[x]</button>
+        <span id="insp-name">名字</span>
+        <button id="insp-close" type="button" title="关闭">[x]</button>
       </div>
       <div class="inspector-row">
-        <span id="insp-status">돌아다니는 중</span>
+        <span id="insp-status">正在闲逛</span>
       </div>
     </div>
 
@@ -305,56 +305,56 @@
         let lastInspStatus = ""
         // ============================================================
         const NAMES = [
-          "민수",
-          "지영",
-          "현우",
-          "서연",
-          "준호",
-          "수빈",
-          "도윤",
-          "하은",
-          "성민",
-          "예진",
-          "태현",
-          "지민",
-          "동욱",
-          "유진",
-          "재호",
-          "소희",
-          "영수",
-          "미경",
-          "상훈",
-          "은지",
-          "진우",
-          "다은",
-          "기태",
-          "채원",
-          "우진",
-          "보라",
-          "승호",
-          "나영",
-          "경민",
-          "혜린",
-          "정우",
-          "윤서",
-          "시우",
-          "가은",
-          "석진",
-          "아름",
-          "형준",
-          "민지",
-          "건우",
-          "세아",
-          "철수",
-          "영희",
-          "호진",
-          "지혜",
-          "태영",
-          "수진",
-          "민재",
-          "연우",
-          "준영",
-          "하윤",
+          "敏秀",
+          "智英",
+          "贤宇",
+          "书妍",
+          "俊浩",
+          "秀彬",
+          "道允",
+          "河恩",
+          "成民",
+          "艺珍",
+          "泰贤",
+          "智敏",
+          "东旭",
+          "有珍",
+          "在浩",
+          "素熙",
+          "英秀",
+          "美京",
+          "相勋",
+          "恩智",
+          "镇宇",
+          "多恩",
+          "基泰",
+          "彩媛",
+          "宇镇",
+          "宝拉",
+          "承浩",
+          "娜英",
+          "景民",
+          "惠琳",
+          "正宇",
+          "允书",
+          "时宇",
+          "佳恩",
+          "锡镇",
+          "雅琳",
+          "亨俊",
+          "敏智",
+          "建宇",
+          "世雅",
+          "哲洙",
+          "英姬",
+          "浩镇",
+          "智慧",
+          "泰英",
+          "秀珍",
+          "民载",
+          "延宇",
+          "俊英",
+          "河允",
         ]
 
         const SKIN_TONES = [
@@ -1046,7 +1046,7 @@
             speed: 22 + Math.random() * 14,
             state: "idle", // "idle" | "walk" | "to_stool" | "eating"
             targetStool: null,
-            statusText: "구경 중",
+            statusText: "观战中",
             timer: 1 + Math.random() * 3,
             animTime: Math.random() * 10,
             skin: SKIN_TONES[Math.floor(Math.random() * SKIN_TONES.length)],
@@ -1072,7 +1072,7 @@
               a.tx = stool.x
               a.ty = stool.y
               a.desiredFace = stool.face
-              a.statusText = "국수 먹으러 가는 중"
+              a.statusText = "去吃面"
               a.state = "to_stool"
               a.timer = 7 + Math.random() * 3
               return
@@ -1084,13 +1084,13 @@
             a.tx = s.x
             a.ty = s.y
             a.desiredFace = s.face
-            a.statusText = Math.random() < 0.5 ? "각도 잡는 중" : "게임 구경 중"
+            a.statusText = Math.random() < 0.5 ? "瞄准中" : "观战中"
           } else {
             const s = getRandomOpenSpot()
             a.tx = s.x
             a.ty = s.y
             a.desiredFace = null
-            a.statusText = "돌아다니는 중"
+            a.statusText = "正在闲逛"
           }
           a.state = "walk"
           a.timer = 4 + Math.random() * 4
@@ -1128,7 +1128,7 @@
           selectedAvatarId = avatar.id
           inspName.textContent = avatar.name
           const nextStatus =
-            avatar.state === "walk" ? "돌아다니는 중" : avatar.statusText
+            avatar.state === "walk" ? "正在闲逛" : avatar.statusText
           lastInspStatus = nextStatus
           inspStatus.textContent = nextStatus
           inspector.classList.add("visible")
@@ -1167,7 +1167,7 @@
                     a.dir = a.targetStool.face
                     a.state = "eating"
                     a.statusText =
-                      Math.random() < 0.5 ? "국수 먹는 중" : "라면 후루룩"
+                      Math.random() < 0.5 ? "吃面中" : "吸溜拉面"
                     a.timer = 6 + Math.random() * 7
                   } else {
                     releaseStool(a)
@@ -1220,7 +1220,7 @@
             // Keep inspector status synced (only touch DOM when text changes)
             if (a.id === selectedAvatarId) {
               const nextStatus =
-                a.state === "walk" ? "돌아다니는 중" : a.statusText
+                a.state === "walk" ? "正在闲逛" : a.statusText
               if (nextStatus !== lastInspStatus) {
                 lastInspStatus = nextStatus
                 inspStatus.textContent = nextStatus
