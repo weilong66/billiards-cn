@@ -708,6 +708,77 @@
         color: var(--text);
       }
 
+      /* The pixel-art hall sits under the map, laid out the way upstream does
+         it: the fixed 480x300 canvas on the left and the counter panel taking
+         the rest of the column. Both are custom elements, so nothing renders
+         until the deferred snes.js registers them. */
+      .hall-row {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: stretch;
+        gap: 2px;
+        width: 100%;
+        max-width: min(80rem, 100%);
+        margin: 2px auto 0;
+      }
+
+      .hall-row snes-hall {
+        display: block;
+        flex: 0 0 auto;
+        width: min(100%, 480px);
+        aspect-ratio: 480 / 300;
+        border-radius: 4px;
+      }
+
+      .hall-row .manager-col {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 100px;
+      }
+
+      .hall-row won-counter {
+        --won-radius: 4px;
+
+        display: block;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 100px;
+        min-height: 7.5rem;
+      }
+
+      .manager-note {
+        max-width: 100%;
+        margin: 0.4rem auto 0;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      won-counter:not(:defined) .manager-note {
+        visibility: hidden;
+      }
+
+      @media (width <= 700px) {
+        .hall-row {
+          flex-direction: column;
+        }
+
+        .hall-row snes-hall {
+          margin-inline: auto;
+        }
+
+        .hall-row .manager-col {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+
+        .hall-row won-counter {
+          width: 100%;
+        }
+      }
+
       /* The site header, the panel and the directory line below share one
          centred, width-capped column so the layout reads like the lobby page
          rather than edge-to-edge. */
@@ -1521,6 +1592,25 @@
         </svg>
       </div>
     </main>
+
+    <!-- The pixel-art hall upstream ships with the map. snes.js registers
+         <snes-hall> and <won-counter>; the inline module at the foot of the
+         page feeds them the lobby user list the top bar already holds. -->
+    <div class="hall-row">
+      <snes-hall fill aria-describedby="hall-desc"></snes-hall>
+      <div class="manager-col">
+        <won-counter>
+          <p class="manager-note" lang="ja">
+            クラブを登録して新しい友だちを招待すると、売上がぐんぐん上がります！
+            – そうそう、猫のおやつをあげるのも忘れないでくださいね 🐈
+            いま、ほかのみんなもビリヤード場でゲームを楽しんでいますよ！
+          </p>
+        </won-counter>
+      </div>
+    </div>
+    <p class="sr-only" id="hall-desc" lang="ja">
+      ピクセル画のビリヤード店で、いまオンラインのプレイヤーがテーブルを回っています。
+    </p>
 
     <!-- The hall directory: every club the map plots, as real HTML rather than
          a script array, so a crawler that runs no script still reads each
@@ -2751,5 +2841,26 @@
     </script>
 
     <script type="module" src="map.js"></script>
+    <script type="module" src="snes.js"></script>
+    <script type="module">
+      // <snes-hall> listens for users-change on the document. The top bar
+      // (app-topbar) already owns the page's single presence connection and
+      // announces it with lobby-ready, so the hall reuses it rather than
+      // opening a second connection.
+      const bindHallUsers = (lobby) => {
+        if (!lobby || lobby.__hallUsersBound) return
+        lobby.__hallUsersBound = true
+        lobby.onUsersChange?.((users) => {
+          document.dispatchEvent(
+            new CustomEvent("users-change", { detail: users })
+          )
+        })
+      }
+      document.addEventListener("lobby-ready", (event) =>
+        bindHallUsers(event.detail?.lobby)
+      )
+      // The top bar may have connected before this module ran.
+      bindHallUsers(document.querySelector("app-topbar")?.lobby)
+    </script>
   </body>
 </html>

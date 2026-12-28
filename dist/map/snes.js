@@ -1345,7 +1345,7 @@
           Close
         </button>
       </div>
-    </div>`}};customElements.define("message-modal",es);var Kn=[{userId:"bot-clawbreak",userName:"ClawBreak",isBot:!0,meta:{country:"BOT"}},{userId:"bot-thefarjaw",userName:"TheFarJaw",isBot:!0,meta:{country:"BOT"}}],ts=class extends U{static properties={theme:{type:String,reflect:!0,attribute:"theme"},handoff:{type:Boolean},ruleType:{type:String,attribute:"rule-type"},noVersion:{type:Boolean,attribute:"no-version"}};static styles=[Ue,R`
+    </div>`}};customElements.get("message-modal")||customElements.define("message-modal",es);var Kn=[{userId:"bot-clawbreak",userName:"ClawBreak",isBot:!0,meta:{country:"BOT"}},{userId:"bot-thefarjaw",userName:"TheFarJaw",isBot:!0,meta:{country:"BOT"}}],ts=class extends U{static properties={theme:{type:String,reflect:!0,attribute:"theme"},handoff:{type:Boolean},ruleType:{type:String,attribute:"rule-type"},noVersion:{type:Boolean,attribute:"no-version"}};static styles=[Ue,R`
       :host {
         display: contents;
       }
@@ -1417,7 +1417,7 @@
         @keydown=${this._onKeydown}
       />
       ${t?x`<span class="pencil">🖉</span>`:""}
-    </div>`}};customElements.define("user-badge",ss);var vi="visits",Vn=1e4,Xn=o=>{if(!rt(o))return 0;try{let e=Number(localStorage.getItem(vi)||0)+1;return localStorage.setItem(vi,String(e)),e}catch{return 0}},Qn=o=>o>5&&o%6===0,is=class extends F{static properties={_hint:{state:!0}};static styles=R`
+    </div>`}};customElements.get("user-badge")||customElements.define("user-badge",ss);var vi="visits",Vn=1e4,Xn=o=>{if(!rt(o))return 0;try{let e=Number(localStorage.getItem(vi)||0)+1;return localStorage.setItem(vi,String(e)),e}catch{return 0}},Qn=o=>o>5&&o%6===0,is=class extends F{static properties={_hint:{state:!0}};static styles=R`
     :host {
       display: contents;
     }
@@ -1459,7 +1459,7 @@
     }
   `;constructor(){super(),this._hint=!1}connectedCallback(){if(super.connectedCallback(),!this._counted){this._counted=!0;let e=new URLSearchParams(window.location.search);this._hint=!te&&!e.has("nohint")&&Qn(Xn(A.userName)),this._hint&&(this._timer=setTimeout(()=>this._hint=!1,Vn)),this._onNameChanged=()=>this._hint=!1,window.addEventListener("user-name-changed",this._onNameChanged)}}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._timer),this._onNameChanged&&window.removeEventListener("user-name-changed",this._onNameChanged)}render(){return this._hint?x`<div class="name-hint" role="status">
       ${k.t("Click to pick a nickname")}
-    </div>`:x``}};customElements.define("name-hint",is);var pt=null,Zn=()=>(pt||(pt=fetch(`${ot}/api/arena/winners`).then(o=>o.ok?o.json():Promise.reject(new Error(String(o.status)))).then(o=>Array.isArray(o?.winners)?o.winners.filter(e=>e&&typeof e=="object"&&typeof e.userName=="string"):[]).catch(()=>(pt=null,null))),pt),ns=class extends _e{static styles=R`
+    </div>`:x``}};customElements.get("name-hint")||customElements.define("name-hint",is);var pt=null,Zn=()=>(pt||(pt=fetch(`${ot}/api/arena/winners`).then(o=>o.ok?o.json():Promise.reject(new Error(String(o.status)))).then(o=>Array.isArray(o?.winners)?o.winners.filter(e=>e&&typeof e=="object"&&typeof e.userName=="string"):[]).catch(()=>(pt=null,null))),pt),ns=class extends _e{static styles=R`
     :host {
       position: relative;
       display: inline-flex;
@@ -1500,7 +1500,7 @@
             >
           `)}
       </span>
-    `}};customElements.define("trophy-item",ns);var ea=`${zt?ot:"https://"+Oe}/api/stats`,as=class extends U{static styles=R`
+    `}};customElements.get("trophy-item")||customElements.define("trophy-item",ns);var ea=`${zt?ot:"https://"+Oe}/api/stats`,as=class extends U{static styles=R`
     :host {
       display: block;
       font-family: inherit;
@@ -1544,7 +1544,7 @@
               <span class="count">${p}</span>
             </li>
           `)}
-      </ul>`}};customElements.define("stats-panel",as);var os=class o extends F{static properties={_open:{state:!0},_notifEnabled:{state:!0},_copied:{state:!0},_picker:{state:!0},_ping:{state:!0}};static LOD_LABELS=["pixelated","polygons","high poly","shaders","antialiased"];static styles=[Q,ke,R`
+      </ul>`}};customElements.get("stats-panel")||customElements.define("stats-panel",as);var os=class o extends F{static properties={_open:{state:!0},_notifEnabled:{state:!0},_copied:{state:!0},_picker:{state:!0},_ping:{state:!0}};static LOD_LABELS=["pixelated","polygons","high poly","shaders","antialiased"];static styles=[Q,ke,R`
       .modal {
         padding: 0.7rem 1rem;
         gap: 0.3rem;
@@ -1934,7 +1934,7 @@
                         </div>
                       </div>
                     `:""}`:""}
-    `}};customElements.define("settings-modal",os);var ta=typeof location<"u"&&(location.hostname==="localhost"||location.hostname==="127.0.0.1"),rs=ta?"../lobby.html":"../lobby",sa="../assets/threecushion.png",ia=()=>{try{return localStorage.getItem("theme")||"dark"}catch{return"dark"}},ls=class extends U{static properties={theme:{type:String,reflect:!0,attribute:"theme"},onlineCount:{type:Boolean,attribute:"online-count"},nameHint:{type:Boolean,attribute:"name-hint"},noLobbyLink:{type:Boolean,attribute:"no-lobby-link"},_onlineUsers:{state:!0},_glinting:{state:!0}};static styles=[Ue,Q,R`
+    `}};customElements.get("settings-modal")||customElements.define("settings-modal",os);var ta=typeof location<"u"&&(location.hostname==="localhost"||location.hostname==="127.0.0.1"),rs=ta?"../lobby.html":"../lobby",sa="../assets/threecushion.png",ia=()=>{try{return localStorage.getItem("theme")||"dark"}catch{return"dark"}},ls=class extends U{static properties={theme:{type:String,reflect:!0,attribute:"theme"},onlineCount:{type:Boolean,attribute:"online-count"},nameHint:{type:Boolean,attribute:"name-hint"},noLobbyLink:{type:Boolean,attribute:"no-lobby-link"},_onlineUsers:{state:!0},_glinting:{state:!0}};static styles=[Ue,Q,R`
       :host {
         display: block;
         background: var(--bg);
@@ -2171,7 +2171,7 @@
           @theme-changed=${u=>this._onThemeChanged(u)}
         ></settings-modal>
       </header>
-    `}};customElements.define("app-topbar",ls);var cs=class extends U{static properties={fill:{type:Boolean,reflect:!0},club:{type:String}};static styles=R`
+    `}};customElements.get("app-topbar")||customElements.define("app-topbar",ls);var cs=class extends U{static properties={fill:{type:Boolean,reflect:!0},club:{type:String}};static styles=R`
     :host {
       box-sizing: border-box;
       --snes-bg: #120d0a;
