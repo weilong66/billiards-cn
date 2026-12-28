@@ -796,8 +796,8 @@
       <div class="manager-col">
         <won-counter>
           <p class="manager-note" lang="zh-CN">
-            登记球厅、邀请新朋友，收入就会一路涨！
-            对了，别忘了给猫咪喂小零食 🐈
+            邀请新朋友一起游玩，收入就会一路上涨！
+            对了，别忘了给猫咪喂小零食 🐈<br />
             现在其他球友也正在台球厅里切磋呢！
           </p>
         </won-counter>
@@ -2032,13 +2032,15 @@
         }
       })
 
-      // The local relay listens on port 80 of this host, matching the game's
-      // score reporter; no third-party backend is used.
+      // The relay answers on the page's own origin when the page is served
+      // over HTTPS (nginx proxies /api/ to it), and on port 80 of this host
+      // for the plain-HTTP deployment. Never mix http:// into an HTTPS page.
       const host =
         window.location.hostname === "::1"
           ? "localhost"
           : window.location.hostname
-      const API_BASE = `http://${host}`
+      const API_BASE =
+        window.location.protocol === "https:" ? "" : `http://${host}`
 
       // Live points from the local relay override the directory's initial 0
       // values; the directory stays usable when the relay is offline.
