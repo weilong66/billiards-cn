@@ -679,7 +679,8 @@
          and outlined so it sits beside the tagline without competing with the
          title. min-height 28px gives a tap target past the 24px WCAG minimum,
          and inline-flex keeps the label centred in the taller pill. */
-      .help {
+      .help,
+      .snes-hall-link {
         display: inline-flex;
         flex: 0 0 auto;
         align-items: center;
@@ -692,6 +693,7 @@
         font-family: inherit;
         font-size: 0.7rem;
         letter-spacing: 0.04em;
+        text-decoration: none;
         cursor: pointer;
         transition:
           color 0.15s ease,
@@ -699,7 +701,8 @@
           background-color 0.15s ease;
       }
 
-      .help:hover {
+      .help:hover,
+      .snes-hall-link:hover {
         border-color: var(--accent);
         background: var(--hover);
         color: var(--text);
@@ -1379,6 +1382,7 @@
 
       @media (prefers-reduced-motion: reduce) {
         .help,
+        .snes-hall-link,
         #list li,
         #story-play,
         .clubs-more summary {
@@ -1450,6 +1454,9 @@
         <p>東京のビリヤード場をすべて訪ねられますか？</p>
       </div>
       <div class="header-actions">
+        <!-- Upstream ships the SNES-style billiards hall as its own standalone,
+             asset-free page; this is the only entry to it from the map. -->
+        <a class="snes-hall-link" href="../snes.html">SNES ビリヤード店</a>
         <!-- Opens the directory at the instructions (see the click handler).
              title, not aria-label, so the visible ヘルプ stays the accessible
              name (WCAG 2.5.3). -->
