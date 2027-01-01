@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
-    <title>Three Cushion Billiards Physics Research &amp; Simulation</title>
+    <title>三库台球物理研究与模拟</title>
     <link rel="icon" type="image/png" href="../favicon.png" />
     <meta charset="utf-8" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta
       name="description"
-      content="Explore three-cushion billiards physics with an interactive simulator. Test Han, Mathavan and Stronge cushion models, spin, power, elevation and shot trajectories."
+      content="用交互式模拟器探索三库台球的物理。测试 Han、Mathavan 与 Stronge 库边模型，以及旋转、力度、杆身仰角与击球轨迹。"
     />
     <!-- The page is served from the workers.dev route, so that is the
          canonical address and the base every card URL is absolute against. -->
@@ -19,11 +19,11 @@
          description, and the microscope artwork as the image. -->
     <meta
       property="og:title"
-      content="Three Cushion Billiards Physics Research &amp; Simulation"
+      content="三库台球物理研究与模拟"
     />
     <meta
       property="og:description"
-      content="Explore three-cushion billiards physics with an interactive simulator. Test Han, Mathavan and Stronge cushion models, spin, power, elevation and shot trajectories."
+      content="用交互式模拟器探索三库台球的物理。测试 Han、Mathavan 与 Stronge 库边模型，以及旋转、力度、杆身仰角与击球轨迹。"
     />
     <meta property="og:type" content="website" />
     <meta
@@ -41,17 +41,17 @@
     <meta property="og:image:height" content="48" />
     <meta
       property="og:image:alt"
-      content="Pixel-art billiards icon: three-cushion physics research"
+      content="像素风台球图标：三库物理研究"
     />
-    <meta property="og:site_name" content="Three Cushion Research" />
+    <meta property="og:site_name" content="三库研究" />
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="Three Cushion Billiards Physics Research &amp; Simulation"
+      content="三库台球物理研究与模拟"
     />
     <meta
       name="twitter:description"
-      content="Explore three-cushion billiards physics with an interactive simulator. Test Han, Mathavan and Stronge cushion models, spin, power, elevation and shot trajectories."
+      content="用交互式模拟器探索三库台球的物理。测试 Han、Mathavan 与 Stronge 库边模型，以及旋转、力度、杆身仰角与击球轨迹。"
     />
     <meta
       name="twitter:image"
@@ -1302,31 +1302,31 @@
 
   <body>
     <header>
-      <h1>Three Cushion Billiards Physics Research &amp; Simulation</h1>
+      <h1>三库台球物理研究与模拟</h1>
     </header>
 
     <main class="layout">
       <!-- Order matters: the simulation output sits above the table it is
            plotted from, and the flow follows the markup. -->
-      <section class="panel panel-output" aria-label="Simulation output">
+      <section class="panel panel-output" aria-label="模拟输出">
         <!-- The lobby link rides the title bar's right end rather than the
              header's, so it stays with the panel on a wide screen. -->
         <h2>
-          simulation output
+          模拟输出
           <!-- The game type is read from the URL and fixed for the page load:
                the rule decides the rack, the ball colours and the physics the
                game and the exporter run, and the diagram bundle builds its
                rules once, at construction. Picking another one reloads the
                page on it, carrying the shot across as a share link. -->
-          <select id="ruletype" class="ruletype-select" aria-label="Game type">
-            <option value="threecushion">three cushion</option>
+          <select id="ruletype" class="ruletype-select" aria-label="打法类型">
+            <option value="threecushion">三库</option>
             <option value="libre">libre</option>
             <option value="sagu">sagu</option>
           </select>
           <a
             class="lobby-button"
             href="/lobby"
-            >lobby</a
+            >大厅</a
           >
         </h2>
         <!-- The diagram bundle's contract, as three.html writes it: a
@@ -1339,8 +1339,8 @@
         </div>
       </section>
 
-      <section class="panel panel-input" aria-label="Shot input">
-        <h2>shot input</h2>
+      <section class="panel panel-input" aria-label="击球输入">
+        <h2>击球输入</h2>
         <div class="panel-body">
           <div class="table-panel">
             <svg class="billiards-table"></svg>
@@ -1360,7 +1360,7 @@
               min="0"
               max="1"
               step="0.01"
-              aria-label="Power"
+              aria-label="力度"
             />
             <div class="shot-side">
               <!-- ViewBox is padded past the ball so the ball's outline, which is
@@ -1369,7 +1369,7 @@
                 class="spin-widget"
                 viewBox="-1.05 -1.05 2.1 2.1"
                 role="img"
-                aria-label="Cue tip contact point on the cue ball"
+                aria-label="主球上球杆皮头的击球点"
               >
                 <circle class="spin-ball" r="1" />
                 <circle class="spin-limit" r="0.45" />
@@ -1385,7 +1385,7 @@
                 class="elevation-widget"
                 viewBox="0 0 100 100"
                 role="slider"
-                aria-label="Cue elevation in degrees"
+                aria-label="杆身仰角（度）"
                 aria-valuemin="0"
                 aria-valuemax="72"
                 aria-valuenow="0"
@@ -1422,7 +1422,7 @@
                      its assets are in, so it is the editor's only way to
                      replay. -->
                   <button id="replay" class="action-button" type="button">
-                    replay
+                    回放
                   </button>
                   <!-- Also bound by the bundle, which looks the button up by
                      this id and clears the ghost trails the replay leaves
@@ -1433,10 +1433,10 @@
                     id="cleartraces"
                     class="action-button"
                     type="button"
-                    title="Clear traces"
-                    aria-label="Clear traces"
+                    title="清除轨迹"
+                    aria-label="清除轨迹"
                   >
-                    clr
+                    清
                   </button>
                 </div>
                 <!-- Named open-constants rather than constants: the constants
@@ -1450,7 +1450,7 @@
                   aria-expanded="false"
                   aria-controls="constants-modal"
                 >
-                  constants
+                  常量
                 </button>
                 <!-- Where the shot goes next, in the column itself rather than
                      behind an "action" button: each one builds a link out of the
@@ -1463,23 +1463,23 @@
                   id="play"
                   class="action-button"
                   type="button"
-                  title="Play the shot in the game"
+                  title="在游戏中打出这一杆"
                 >
-                  play
+                  打球
                 </button>
                 <button
                   id="solution"
                   class="action-button"
                   type="button"
-                  title="Computer search solutions"
+                  title="计算机搜索解法"
                 >
-                  solution
+                  解法
                 </button>
                 <button
                   id="svg"
                   class="action-button"
                   type="button"
-                  title="SVG diagram"
+                  title="SVG 示意图"
                 >
                   svg
                 </button>
@@ -1487,9 +1487,9 @@
                   id="analysis"
                   class="action-button"
                   type="button"
-                  title="Analysis tool"
+                  title="分析工具"
                 >
-                  analysis
+                  分析
                 </button>
                 <button
                   id="open-presets"
@@ -1499,7 +1499,7 @@
                   aria-expanded="false"
                   aria-controls="presets-modal"
                 >
-                  presets
+                  预设
                 </button>
                 <!-- Bound here, not by the bundle: it hands the shot on the table
                    to someone else as a link, rather than playing it anywhere.
@@ -1511,8 +1511,8 @@
                   id="share-shot"
                   class="action-button icon-only"
                   type="button"
-                  title="Share shot"
-                  aria-label="Share shot link"
+                  title="分享这一杆"
+                  aria-label="分享这一杆的链接"
                   data-confirm-icon
                 >
                   <svg
@@ -1556,23 +1556,23 @@
             class="modal"
             role="dialog"
             aria-modal="true"
-            aria-label="Constants"
+            aria-label="常量"
           >
             <div class="modal-header">
-              <h2 class="modal-title">constants</h2>
+              <h2 class="modal-title">常量</h2>
               <button
                 id="reset-constants"
                 class="action-button modal-reset"
                 type="button"
-                title="Restore every constant to its system default"
+                title="把每个常量恢复为系统默认值"
               >
-                reset
+                重置
               </button>
               <button
                 class="modal-close"
                 type="button"
                 data-close
-                aria-label="Close constants"
+                aria-label="关闭常量"
               >
                 &times;
               </button>
@@ -1582,7 +1582,7 @@
                    the replay, a share link and the launch links all follow it;
                    the constants below are left for the sliders to set. -->
               <fieldset class="model-toggle">
-                <legend class="visually-hidden">Cushion model</legend>
+                <legend class="visually-hidden">库边模型</legend>
                 <label>
                   <input
                     type="radio"
@@ -1622,10 +1622,10 @@
                     <input
                       id="ee"
                       type="range"
-                      aria-label="Cushion restitution"
+                      aria-label="库边恢复系数"
                     />
                     <div class="constant-row">
-                      Cushion restitution <label for="ee"></label>
+                      库边恢复系数 <label for="ee"></label>
                     </div>
                   </div>
                 </div>
@@ -1640,18 +1640,18 @@
                     <input
                       id="mu"
                       type="range"
-                      aria-label="Han rolling friction"
+                      aria-label="Han 滚动摩擦"
                     />
                     <div class="constant-row">
-                      Han rolling friction <label for="mu"></label>
+                      Han 滚动摩擦 <label for="mu"></label>
                     </div>
                     <input
                       id="muS"
                       type="range"
-                      aria-label="Han sliding friction"
+                      aria-label="Han 滑动摩擦"
                     />
                     <div class="constant-row">
-                      Han sliding friction <label for="muS"></label>
+                      Han 滑动摩擦 <label for="muS"></label>
                     </div>
                   </div>
                 </div>
@@ -1668,15 +1668,15 @@
                     <input
                       id="stronge_omega_ratio"
                       type="range"
-                      aria-label="Stronge ω ratio"
+                      aria-label="Stronge ω 比值"
                     />
                     <div class="constant-row">
-                      Stronge ω ratio <label for="stronge_omega_ratio"></label>
+                      Stronge ω 比值 <label for="stronge_omega_ratio"></label>
                     </div>
                     <input
                       id="stronge_e_n"
                       type="range"
-                      aria-label="Stronge normal restitution"
+                      aria-label="Stronge 法向恢复系数"
                     />
                     <div class="constant-row">
                       Stronge eₙ <label for="stronge_e_n"></label>
@@ -1696,15 +1696,15 @@
             class="modal"
             role="dialog"
             aria-modal="true"
-            aria-label="Presets"
+            aria-label="预设"
           >
             <div class="modal-header">
-              <h2 class="modal-title">presets</h2>
+              <h2 class="modal-title">预设</h2>
               <button
                 class="modal-close"
                 type="button"
                 data-close
-                aria-label="Close presets"
+                aria-label="关闭预设"
               >
                 &times;
               </button>
@@ -1716,10 +1716,10 @@
                    them. -->
               <div class="action-list">
                 <button id="add-preset" class="action-button" type="button">
-                  save this shot
+                  保存这一杆
                 </button>
                 <button id="share-presets" class="action-button" type="button">
-                  share presets
+                  分享预设
                 </button>
                 <!-- Destructive, and marked as such: it throws away every
                      preset the user has saved and cannot be undone. -->
@@ -1728,7 +1728,7 @@
                   class="action-button destructive"
                   type="button"
                 >
-                  reset presets
+                  重置预设
                 </button>
               </div>
               <!-- The list itself, built by renderPresets. Wraps rather than
@@ -1737,7 +1737,7 @@
                    to scroll through. -->
               <div id="presets-list" class="presets-list"></div>
               <p id="presets-empty" class="presets-empty">
-                No presets yet. Set up a shot and save it.
+                还没有预设。先布置一杆，再保存它。
               </p>
             </div>
           </div>
@@ -1750,54 +1750,49 @@
          whole document while the tool keeps its one-window layout. -->
     <footer>
       <details class="research">
-        <summary>Three cushion research details</summary>
+        <summary>三库研究详情</summary>
         <div class="research-body">
           <section>
-            <h2>Three-cushion billiards physics</h2>
+            <h2>三库台球物理</h2>
             <p>
-              This interactive simulator explores the physics of three-cushion
-              billiards, including ball motion, cushion rebounds, spin, power
-              and cue elevation. Set up a shot and compare the simulated ball
-              trajectory using different cushion models. Explore this project
-              <a href="/lobby">lobby</a>
-              and
+              这个交互式模拟器探讨三库台球的物理，涵盖球的运动、库边反弹、
+              旋转、力度与杆身仰角。布置一杆，并用不同的库边模型比较模拟出的
+              球轨迹。探索本项目：<a href="/lobby">大厅</a>
+              与
               <a href="https://github.com/tailuge/billiards"
                 >github.com/tailuge/billiards</a
               >
             </p>
 
-            <h2>Cushion physics models</h2>
+            <h2>库边物理模型</h2>
             <p>
-              The simulator includes the Han, Mathavan and Stronge cushion
-              physics models. The adjustable parameters include rolling and
-              sliding friction, coefficient of restitution, spin and other
-              variables affecting ball-cushion interaction. They can be tuned in
-              the constants panel to investigate how they affect the rebound
-              angle and speed.
+              模拟器包含 Han、Mathavan 与 Stronge 三种库边物理模型。可调参数
+              包括滚动摩擦与滑动摩擦、恢复系数、旋转，以及其他影响球与库边
+              相互作用的变量。可以在常量面板中调节这些参数，研究它们如何影响
+              反弹角与速度。
             </p>
 
-            <h2>Three-cushion shot simulation</h2>
+            <h2>三库击球模拟</h2>
             <p>
-              Move the balls on the table, set the aim, spin, power and cue
-              elevation, then replay the shot or export its trajectory. Shots
-              can also be sent to the computer search tool to find possible
-              solutions.
+              在台面上移动球，设定瞄准方向、旋转、力度与杆身仰角，然后回放
+              这一杆，或导出它的轨迹。击球也可以发送到计算机搜索工具，寻找
+              可能的解法。
             </p>
 
-            <h2>Physics references</h2>
+            <h2>物理参考资料</h2>
             <ul>
               <li>
-                Han —
+                Han ——
                 <cite>Dynamics in Carom and Three Cushion Billiards</cite>
                 (
                 <a
                   href="https://billiards.colostate.edu/physics_articles/Han_paper.pdf"
-                  >Han 2005 paper</a
+                  >Han 2005 论文</a
                 >
                 )
               </li>
               <li>
-                Mathavan, Jackson &amp; Parkin —
+                Mathavan, Jackson &amp; Parkin ——
                 <cite
                   >A theoretical analysis of billiard ball dynamics under
                   cushion impacts</cite
@@ -1805,25 +1800,23 @@
                 (
                 <a
                   href="https://billiards.colostate.edu/physics_articles/Mathavan_IMechE_2010.pdf"
-                  >Mathavan paper</a
+                  >Mathavan 论文</a
                 >
                 )
               </li>
               <li>
-                Model diagrams in this project:
-                <a href="./mathavan">Mathavan</a> and
+                本项目的模型示意图：
+                <a href="./mathavan">Mathavan</a> 与
                 <a href="./stronge">Stronge</a>
               </li>
               <li>
-                Also see
-                <a href="https://github.com/ekiefl/pooltool">pooltool</a> — a
-                related open source Python billiards simulator with rigorous
-                physics
+                另可参阅
+                <a href="https://github.com/ekiefl/pooltool">pooltool</a>
+                —— 一个相关的开源 Python 台球模拟器，物理建模严谨
               </li>
               <li>
-                The
-                <a href="https://discord.gg/8Y8qUgzZhz">pooltool Discord</a> — a
-                good place to discuss billiards physics
+                <a href="https://discord.gg/8Y8qUgzZhz">pooltool Discord</a>
+                —— 讨论台球物理的好去处
               </li>
             </ul>
           </section>
@@ -2013,7 +2006,7 @@
       // The status line under the table doubles as the readout: the hint, then
       // the two numbers a shot is defined by once spin and elevation are set on
       // their own widgets.
-      const STATUS_HINT = "drag balls, scroll or pinch to zoom"
+      const STATUS_HINT = "拖动球，滚轮或双指缩放"
 
       function renderStatus() {
         const degrees = (normalizeAngle(aimAngle) * 180) / Math.PI
@@ -2977,7 +2970,7 @@
           if (
             Array.isArray(incoming) &&
             incoming.length &&
-            confirm(`Import ${incoming.length} shared presets?`)
+            confirm(`导入 ${incoming.length} 个分享预设？`)
           ) {
             presets = incoming
             savePresets(presets)
@@ -3004,7 +2997,7 @@
           name.className = "preset-name"
           name.type = "button"
           name.textContent = preset.name
-          name.title = `${preset.name} — load this shot`
+          name.title = `${preset.name} —— 载入这一杆`
           name.addEventListener("click", () => applyPreset(preset))
           row.appendChild(name)
 
@@ -3012,8 +3005,8 @@
           remove.className = "preset-delete"
           remove.type = "button"
           remove.textContent = "×"
-          remove.title = `Delete ${preset.name}`
-          remove.setAttribute("aria-label", `Delete ${preset.name}`)
+          remove.title = `删除 ${preset.name}`
+          remove.setAttribute("aria-label", `删除 ${preset.name}`)
           remove.addEventListener("click", () => deletePreset(preset))
           row.appendChild(remove)
 
@@ -3022,7 +3015,7 @@
       }
 
       function addPreset() {
-        const name = window.prompt("Preset name (max 16 chars):")
+        const name = window.prompt("预设名称（最多 16 个字符）：")
         if (!name) return
         // Captured from currentState, so a preset is exactly what the replay is
         // being run on right now -- and the constants are left out on purpose,
@@ -3032,7 +3025,7 @@
       }
 
       function deletePreset(preset) {
-        if (!confirm(`Delete preset "${preset.name}"?`)) return
+        if (!confirm(`删除预设「${preset.name}」？`)) return
         presets = presets.filter((p) => p !== preset)
         if (savePresets(presets)) renderPresets()
       }
@@ -3050,10 +3043,8 @@
         ?.addEventListener("click", () => {
           const saved = presets.filter((p) => !BUILT_IN_NAMES.has(p.name))
           const warning = saved.length
-            ? `Reset all presets? This clears your ${saved.length} saved ${
-                saved.length === 1 ? "preset" : "presets"
-              } and restores the built-in set.`
-            : "Reset all presets? This restores the built-in set."
+            ? `重置所有预设？这会清除你保存的 ${saved.length} 个预设，并恢复内置预设。`
+            : "重置所有预设？这会恢复内置预设。"
           if (!confirm(warning)) return
           if (!clearPresets()) return
           presets = loadPresets()
@@ -3112,9 +3103,9 @@
               ' aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
             if (button.hasAttribute("data-confirm-icon")) {
               button.innerHTML = tick
-              button.setAttribute("aria-label", "Copied")
+              button.setAttribute("aria-label", "已复制")
             } else {
-              button.textContent = "copied!"
+              button.textContent = "已复制！"
             }
             setTimeout(() => {
               button.innerHTML = original

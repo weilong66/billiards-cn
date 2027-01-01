@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Billiard Capture Import &amp; Telemetry Visualizer</title>
+    <title>台球采集导入与遥测可视化工具</title>
     <style>
       body {
         margin: 0;
@@ -203,29 +203,27 @@
   </head>
   <body>
     <header>
-      <h1>billiard capture import</h1>
+      <h1>台球采集导入</h1>
       <input type="file" id="file-input" accept=".txt,.json" />
-      <div id="status-msg" class="status">
-        Waiting for user telemetry file upload...
-      </div>
+      <div id="status-msg" class="status">正在等待用户上传遥测文件...</div>
     </header>
 
     <div class="container">
       <!-- Visualization Side -->
       <div class="panel">
-        <div class="panel-title">Table</div>
+        <div class="panel-title">球台</div>
         <div class="table-canvas-container">
           <canvas id="table-canvas" width="800" height="400"></canvas>
         </div>
 
         <div class="controls">
           <div class="control-group">
-            <button id="btn-play-pause" type="button">Play</button>
-            <button id="btn-reset" type="button">Reset</button>
-            <button id="btn-export" type="button">Export</button>
+            <button id="btn-play-pause" type="button">播放</button>
+            <button id="btn-reset" type="button">重置</button>
+            <button id="btn-export" type="button">导出</button>
           </div>
           <div class="control-group right">
-            <span>Speed:</span>
+            <span>速度：</span>
             <select id="play-speed">
               <option value="0.25">0.25x</option>
               <option value="0.5">0.5x</option>
@@ -238,17 +236,17 @@
 
         <div class="sparkline-container">
           <div class="sparkline-label">
-            <span class="legend-velocity">■ Velocity (m/s)</span> |
+            <span class="legend-velocity">■ 速度 (m/s)</span> |
             <span class="legend-acceleration"
-              >■ -Acceleration &times; 10 (m/s&sup2;)</span
+              >■ -加速度 &times; 10 (m/s&sup2;)</span
             >
-            <span class="legend-hint">- Click to scrub</span>
+            <span class="legend-hint">- 点击拖动查看</span>
           </div>
           <canvas id="sparkline-canvas" width="800" height="180"></canvas>
         </div>
 
         <div class="slider-container">
-          <span>Timeline:</span>
+          <span>时间轴：</span>
           <input
             type="range"
             id="timeline"
@@ -262,9 +260,9 @@
 
       <!-- Data Side -->
       <div class="panel">
-        <div class="panel-title">Data</div>
+        <div class="panel-title">数据</div>
         <pre id="telemetry-output">
-No telemetry file loaded. Please select a valid tracking file.</pre>
+尚未加载遥测文件，请选择一个有效的跟踪文件。</pre>
       </div>
     </div>
 
@@ -321,7 +319,7 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
             telemetryData = JSON.parse(event.target.result)
             parseTelemetry(telemetryData)
           } catch (err) {
-            showError("Parsing Error: Invalid JSON structure. " + err.message)
+            showError("解析错误：JSON 结构无效。" + err.message)
           }
         }
         reader.readAsText(file)
@@ -330,8 +328,7 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
       function showError(msg) {
         statusMsg.textContent = msg
         statusMsg.className = "status error"
-        telemetryOutput.textContent =
-          "Error: System failed to execute dataset instructions."
+        telemetryOutput.textContent = "错误：系统无法执行数据集指令。"
       }
 
       // Mathematical central moving average filter (symmetric boundary extension)
@@ -362,12 +359,12 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
             !json.PathTracking ||
             !Array.isArray(json.PathTracking.DataSets)
           ) {
-            throw new Error("Missing PathTracking.DataSets root hierarchy.")
+            throw new Error("缺少 PathTracking.DataSets 根层级。")
           }
 
           const dataSets = json.PathTracking.DataSets
           if (dataSets.length === 0) {
-            throw new Error("No telemetry tracks found inside DataSets.")
+            throw new Error("DataSets 中未找到任何遥测轨迹。")
           }
 
           // Dynamically select target tracking array based on maximum sample counts
@@ -385,7 +382,7 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
           }
 
           if (!targetSet || maxPoints === 0) {
-            throw new Error("All loaded datasets contain zero coordinates.")
+            throw new Error("所有已加载的数据集都不包含坐标。")
           }
 
           selectedBallColor = targetSet.BallColor
@@ -475,19 +472,19 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
           currentTimeMs = 0
           lastAnimFrameTime = null
           isPlaying = false
-          btnPlayPause.textContent = "Play"
+          btnPlayPause.textContent = "播放"
 
           // Update Timeline attributes
           timeline.max = totalTimeMs
           timeline.value = 0
 
-          statusMsg.textContent = `Successfully parsed ${coordinates.length} frames (${totalTimeMs.toFixed(1)} ms). Auto-selected BallColor ${selectedBallColor} (longest track).`
+          statusMsg.textContent = `解析成功：共 ${coordinates.length} 帧（${totalTimeMs.toFixed(1)} ms）。已自动选择 BallColor ${selectedBallColor}（最长轨迹）。`
           statusMsg.className = "status"
 
           renderFrame()
           drawSparkline()
         } catch (err) {
-          showError("Data Error: " + err.message)
+          showError("数据错误：" + err.message)
         }
       }
 
@@ -518,19 +515,19 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
         if (!isPlaying) {
           // Toggle to Play
           isPlaying = true
-          btnPlayPause.textContent = "Pause"
+          btnPlayPause.textContent = "暂停"
           lastAnimFrameTime = performance.now()
           requestAnimationFrame(tickPlayback)
         } else {
           // Toggle to Pause
           isPlaying = false
-          btnPlayPause.textContent = "Play"
+          btnPlayPause.textContent = "播放"
         }
       })
 
       btnReset.addEventListener("click", () => {
         isPlaying = false
-        btnPlayPause.textContent = "Play"
+        btnPlayPause.textContent = "播放"
         currentTimeMs = 0
         timeline.value = 0
         renderFrame()
@@ -539,7 +536,7 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
       // Console Exporter for Selected Ball
       btnExport.addEventListener("click", () => {
         if (coordinates.length === 0) {
-          console.warn("Telemetry Exporter: No active dataset to export.")
+          console.warn("遥测导出器：没有可导出的活动数据集。")
           return
         }
         // Map points to compact nested arrays: [t, x, y]
@@ -555,7 +552,7 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
 
         // Flash status feedback
         const originalText = statusMsg.textContent
-        statusMsg.textContent = `SUCCESS: BallColor ${selectedBallColor} tracking array string printed to developer console.`
+        statusMsg.textContent = `成功：BallColor ${selectedBallColor} 的跟踪数组字符串已输出到开发者控制台。`
         setTimeout(() => {
           statusMsg.textContent = originalText
         }, 4000)
@@ -574,7 +571,7 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
         if (currentTimeMs >= totalTimeMs) {
           currentTimeMs = totalTimeMs
           isPlaying = false
-          btnPlayPause.textContent = "Play"
+          btnPlayPause.textContent = "播放"
         }
 
         timeline.value = currentTimeMs
@@ -841,26 +838,29 @@ No telemetry file loaded. Please select a valid tracking file.</pre>
       function updateTelemetryOutput(point) {
         const rawLines = [
           `==================================================`,
-          `         RAW UTILITARIAN TELEMETRY DATA           `,
+          `                原始遥测数据报告                  `,
           `==================================================`,
-          `Status           : Tracking Loaded (BallColor ${selectedBallColor})`,
-          `Playback Progress: [${generateProgressBar(currentTimeMs / totalTimeMs)}]`,
-          `Current Time     : ${currentTimeMs.toFixed(2)} ms / ${totalTimeMs.toFixed(2)} ms`,
-          `Time Step Ratio  : ${(currentTimeMs / 1000).toFixed(4)} s`,
-          `Position X       : ${point.x.toFixed(4)} (Normalized Coordinate)`,
-          `Position Y       : ${point.y.toFixed(4)} (Normalized Coordinate)`,
-          `Table X (Meters) : ${(point.x * REAL_TABLE_WIDTH).toFixed(3)} m`,
-          `Table Y (Meters) : ${(point.y * REAL_TABLE_HEIGHT).toFixed(3)} m`,
-          `Estimated Speed  : ${point.speed.toFixed(3)} m/s`,
-          `Estimated Accel  : ${point.accel.toFixed(3)} m/s²`,
-          `Array Index      : Frame ${point.index + 1} of ${coordinates.length}`,
+          `状态             : 跟踪数据已加载 (BallColor ${selectedBallColor})`,
+          `回放进度         : [${generateProgressBar(currentTimeMs / totalTimeMs)}]`,
+          `当前时间         : ${currentTimeMs.toFixed(2)} ms / ${totalTimeMs.toFixed(2)} ms`,
+          `时间步进         : ${(currentTimeMs / 1000).toFixed(4)} s`,
+          `位置 X           : ${point.x.toFixed(4)} (归一化坐标)`,
+          `位置 Y           : ${point.y.toFixed(4)} (归一化坐标)`,
+          `台面 X (米)      : ${(point.x * REAL_TABLE_WIDTH).toFixed(3)} m`,
+          `台面 Y (米)      : ${(point.y * REAL_TABLE_HEIGHT).toFixed(3)} m`,
+          `估算速度         : ${point.speed.toFixed(3)} m/s`,
+          `估算加速度       : ${point.accel.toFixed(3)} m/s²`,
+          `数组索引         : 第 ${point.index + 1} 帧 / 共 ${coordinates.length} 帧`,
           `==================================================`,
         ]
 
         telemetryOutput.innerHTML = rawLines
           .join("\n")
           .replace(/(-?\d+\.\d+)/g, '<span class="highlight">$1</span>')
-          .replace(/(Frame \d+ of \d+)/g, '<span class="highlight">$1</span>')
+          .replace(
+            /(第 \d+ 帧 \/ 共 \d+ 帧)/g,
+            '<span class="highlight">$1</span>'
+          )
       }
 
       function generateProgressBar(ratio) {

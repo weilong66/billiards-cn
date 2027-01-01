@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
-    <title>Billiard Shot Viewer</title>
+    <title>台球击球查看器</title>
     <meta
       name="description"
-      content="View and analyze billiard shots with this interactive simulation tool."
+      content="用这款交互式模拟工具查看并分析台球击球。"
     />
     <!-- Preconnect to Google Fonts to establish early TCP/TLS handshake -->
     <!-- Load Google Fonts stylesheet asynchronously and in parallel with local CSS -->
@@ -279,7 +279,7 @@
   </head>
 
   <body>
-    <h1 hidden>Billiard Shot Viewer</h1>
+    <h1 hidden>台球击球查看器</h1>
     <div id="canvas-container">
       <canvas id="overlaycanvas" width="826" height="418"></canvas>
       <div id="myIframe" class="replaydiagram">
@@ -290,9 +290,9 @@
     <div id="container">
       <div id="controls">
         <input type="file" id="fileInput" />
-        <span id="shotIndexDisplay">Shot: 1</span>
+        <span id="shotIndexDisplay">击球：1</span>
         <select id="shotSelector"></select>
-        <button id="replay" type="button">replay</button>
+        <button id="replay" type="button">重播</button>
       </div>
     </div>
 
@@ -343,7 +343,7 @@
 
       <div class="diagram diagram-group" id="aim-controls">
         <div class="diagram-group-header">
-          <span>Aim</span>
+          <span>瞄准</span>
         </div>
         <div class="aim-column">
           <div id="aim-ball-container">
@@ -351,9 +351,9 @@
           </div>
           <div id="aim-coordinates">x: 0, y: 0</div>
           <div id="aim-power-direction">
-            <label for="power">Power:</label>
+            <label for="power">力度：</label>
             <input type="range" id="power" min="0" max="5" value="0" />
-            <label for="direction">Direction:</label>
+            <label for="direction">方向：</label>
             <input type="range" id="direction" min="0" max="6.3" value="0" />
           </div>
         </div>
@@ -361,11 +361,11 @@
     </div>
 
     <footer>
-      Data source:
+      数据来源：
       <a href="https://www.youtube.com/c/NightCaféBilliard"
         >Night Café Billiard</a
       >
-      - Match between Cemal Cay and Ersin Dogan in December 2022
+      - 2022 年 12 月 Cemal Cay 与 Ersin Dogan 的对局
     </footer>
 
     <script defer src="../three_core.js"></script>

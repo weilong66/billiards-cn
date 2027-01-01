@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Export Diagram — Billiards</title>
+    <title>导出示意图 — 台球</title>
     <meta
       name="description"
-      content="Export billiards shot diagrams as SVG or PNG. Simulate a three-cushion, pool or snooker shot, analyse the physics, then copy the generated diagram for blog posts and documentation."
+      content="将台球击球示意图导出为 SVG 或 PNG。模拟三库、普尔或斯诺克击球，分析其中的物理过程，然后复制生成的示意图用于博客文章和文档。"
     />
     <link rel="stylesheet" href="../css/ball-colors.css" />
     <style>
@@ -198,45 +198,45 @@
   </head>
   <body>
     <header>
-      <h1>Diagram Export</h1>
+      <h1>示意图导出</h1>
       <a class="lobby-link" href="/lobby"
-        >lobby</a
+        >大厅</a
       >
     </header>
 
     <svg class="billiards-table"></svg>
 
     <div id="controls">
-      <button id="play-btn" class="btn" type="button">Play in game</button>
-      <button id="analyze-btn" class="btn" type="button">Analyse</button>
-      <button id="setup-btn" class="btn" type="button">Setup</button>
-      <button id="edit-btn" class="btn" type="button">Edit SVG</button>
-      <button id="png-btn" class="btn" type="button">Open PNG</button>
+      <button id="play-btn" class="btn" type="button">在游戏中播放</button>
+      <button id="analyze-btn" class="btn" type="button">分析</button>
+      <button id="setup-btn" class="btn" type="button">布置球型</button>
+      <button id="edit-btn" class="btn" type="button">编辑 SVG</button>
+      <button id="png-btn" class="btn" type="button">打开 PNG</button>
     </div>
 
     <div id="panels">
       <div>
         <div class="panel-header">
-          <h2>Simulation SVG</h2>
+          <h2>仿真 SVG</h2>
           <button
             class="btn btn-sm"
             type="button"
             onclick="selectAll('simulation-json')"
           >
-            Select All
+            全选
           </button>
         </div>
         <pre id="simulation-json"></pre>
       </div>
       <div>
         <div class="panel-header">
-          <h2>Computed SVG</h2>
+          <h2>计算 SVG</h2>
           <button
             class="btn btn-sm"
             type="button"
             onclick="selectAll('computed-svg')"
           >
-            Select All
+            全选
           </button>
         </div>
         <pre id="computed-svg"></pre>
@@ -293,7 +293,7 @@
 
       if (!initRaw || !initShotRaw) {
         document.querySelector("header h1").textContent =
-          "Missing init or initShot parameters"
+          "缺少 init 或 initShot 参数"
       } else {
         const init = JSON.parse(initRaw)
         const initShot = JSON.parse(initShotRaw)

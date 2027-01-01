@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <title>About — Open Source Billiards &amp; Pool Physics Simulator</title>
+    <title>关于 — 开源台球与美式落袋物理模拟器</title>
     <link rel="icon" type="image/png" href="favicon.png" />
     <meta
       name="description"
-      content="Inside this open-source billiards simulator: the pool, snooker and carom games it plays, the published billiards physics behind the shots, the practice table and three-cushion exam, and where to read the code."
+      content="走进这款开源台球模拟器：它支持的美式落袋、斯诺克与开仑项目，每一杆背后所依据的已发表台球物理，练习台与三库技能测试，以及在哪里阅读代码。"
     />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta
@@ -20,14 +20,14 @@
     />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="zh_CN" />
     <meta
       property="og:title"
-      content="About — Open Source Billiards &amp; Pool Physics Simulator"
+      content="关于 — 开源台球与美式落袋物理模拟器"
     />
     <meta
       property="og:description"
-      content="A free browser billiards and pool simulator built on published ball and cushion physics. What it plays, how to practise, and how to run and contribute to the source."
+      content="基于已发表的球体与库边物理、在浏览器里免费运行的台球与美式落袋模拟器。能玩什么、怎么练习，以及如何运行源码并参与开发。"
     />
     <meta property="og:site_name" content="Tailuge Billiards" />
     <meta
@@ -42,16 +42,16 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="WebGL pool table in a browser with the cue ball behind the cue"
+      content="浏览器中的 WebGL 美式落袋球台，主球停在球杆之后"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="About — Open Source Billiards &amp; Pool Physics Simulator"
+      content="关于 — 开源台球与美式落袋物理模拟器"
     />
     <meta
       name="twitter:description"
-      content="A free browser billiards and pool simulator built on published ball and cushion physics. What it plays, how to practise, and how to run the source."
+      content="基于已发表的球体与库边物理、在浏览器里免费运行的台球与美式落袋模拟器。能玩什么、怎么练习，以及如何运行源码。"
     />
     <meta
       name="twitter:image"
@@ -66,9 +66,9 @@
             "@type": "AboutPage",
             "@id": "https://billiards.tailuge.workers.dev/about#page",
             "url": "https://billiards.tailuge.workers.dev/about",
-            "name": "About the Billiards Physics Simulator",
-            "description": "An overview of this open-source browser billiards and pool project: the rule sets it plays, the reference physics models behind it, practice, the three-cushion exam, online play, and where to find the source code.",
-            "inLanguage": "en",
+            "name": "关于台球物理模拟器",
+            "description": "这款开源浏览器台球与美式落袋项目的总览：它支持的规则、背后的参考物理模型、练习、三库技能测试、在线对战，以及在哪里找到源代码。",
+            "inLanguage": "zh-CN",
             "isPartOf": {
               "@id": "https://billiards.tailuge.workers.dev/#website"
             },
@@ -81,7 +81,7 @@
             "@id": "https://billiards.tailuge.workers.dev/#website",
             "url": "https://billiards.tailuge.workers.dev/",
             "name": "Tailuge Billiards",
-            "inLanguage": "en"
+            "inLanguage": "zh-CN"
           },
           {
             "@type": "BreadcrumbList",
@@ -90,13 +90,13 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "Billiards",
+                "name": "台球",
                 "item": "https://billiards.tailuge.workers.dev/"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "About",
+                "name": "关于",
                 "item": "https://billiards.tailuge.workers.dev/about"
               }
             ]
@@ -513,46 +513,38 @@
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to main content</a>
+    <a class="skip-link" href="#content">跳到主要内容</a>
 
     <header class="site">
-      <a class="brand" href="./" aria-label="Billiards simulator home">
+      <a class="brand" href="./" aria-label="台球模拟器首页">
         <span class="brand-mark">🎱</span>
         <span>TAILUGE BILLIARDS</span>
       </a>
-      <nav class="site-nav" aria-label="Main menu">
-        <a href="#play">Play</a>
-        <a href="#physics">Physics</a>
-        <a href="#online">Online play</a>
-        <a href="#open-source">Open source</a>
-        <a href="#research">Research</a>
-        <a href="#more">More</a>
-        <a class="nav-lobby" href="lobby">Lobby</a>
+      <nav class="site-nav" aria-label="主菜单">
+        <a href="#play">玩法</a>
+        <a href="#physics">物理</a>
+        <a href="#online">在线对战</a>
+        <a href="#open-source">开源</a>
+        <a href="#research">研究</a>
+        <a href="#more">更多</a>
+        <a class="nav-lobby" href="lobby">大厅</a>
       </nav>
     </header>
 
     <main id="content">
       <section class="intro" aria-labelledby="about-title">
         <h1 id="about-title">
-          An open-source billiards simulator that runs in the browser
+          在浏览器中运行的开源台球模拟器
         </h1>
         <p class="intro-text">
-          This is a free, open-source billiards and pool physics simulator
-          written in TypeScript. It runs in any modern desktop or mobile browser
-          with nothing to install and no account to create — open a page and
-          play, practise, analyse shots or explore how billiards physics works.
-          Behind it is a small physics engine built from published work on ball
-          motion, collisions and cushion impacts, and the table is drawn in 3D
-          with WebGL and three.js.
+          这是一个用 TypeScript 编写的免费开源台球与美式落袋物理模拟器。它能在任何现代桌面或移动浏览器中运行，不必安装任何东西，也不用注册账号——打开页面就能打球、练习、分析每一杆，或者弄清楚台球物理是怎么运作的。它背后是一个小型的物理引擎，依据已发表的球体运动、碰撞与库边碰撞研究成果搭建，球台则用 WebGL 和 three.js 做 3D 绘制。
         </p>
         <p class="intro-text">
-          The project began in 2018 and has been developed in public ever since,
-          mostly on a Raspberry Pi 4. It is maintained by an independent
-          developer, not a studio, and contributions are welcome.
+          这个项目始于 2018 年，此后一直公开开发，大部分时间是在一台 Raspberry Pi 4 上完成的。它由一位独立开发者维护，而不是一个工作室，欢迎任何人参与贡献。
         </p>
         <ul class="intro-actions">
           <li>
-            <a class="btn btn-primary" href="./">Play in your browser</a>
+            <a class="btn btn-primary" href="./">在浏览器中开打</a>
           </li>
           <li>
             <a
@@ -560,7 +552,7 @@
               href="https://github.com/tailuge/billiards"
               target="_blank"
               rel="noopener"
-              >Source on GitHub</a
+              >GitHub 上的源码</a
             >
           </li>
         </ul>
@@ -568,210 +560,171 @@
         <figure class="screenshot">
           <img
             src="images/promo.png"
-            alt="A 3D WebGL pool table viewed from behind the cue ball, ready for a shot"
+            alt="从主球后方看去的 3D WebGL 美式落袋球台，已经摆好准备击球"
             width="1120"
             height="707"
             fetchpriority="high"
           />
           <figcaption>
-            The 8-ball table in Hi-Res mode, running in a browser.
+            在高清模式下运行的八球球台，正在浏览器中进行。
           </figcaption>
         </figure>
       </section>
 
       <section id="explore" class="section" aria-labelledby="explore-title">
-        <h2 id="explore-title">Explore</h2>
+        <h2 id="explore-title">探索</h2>
         <div class="prose">
           <p>
-            A few pages worth knowing about, depending on what you came for.
+            下面这几页值得一看，视你来的目的而定。
           </p>
         </div>
         <ul class="links">
           <li>
-            <a href="fit/research">Shot sensitivity analysis &amp; training</a>
+            <a href="fit/research">击球敏感度分析与训练</a>
             —
             <span class="what"
-              >explore how variations in aim, spin, power and elevation affect
-              results.</span
+              >看看瞄准、旋转、力度与杆身倾角的变化会怎样影响结果。</span
             >
           </li>
           <li>
-            <a href="diagrams/three">Three-cushion physics</a> —
+            <a href="diagrams/three">三库物理</a> —
             <span class="what"
-              >tune the cushion constants and watch the models respond.</span
+              >调整库边常数，看模型如何随之变化。</span
             >
           </li>
           <li>
-            <a href="diagrams/diagrams">Interactive physics diagrams</a> —
+            <a href="diagrams/diagrams">交互式物理图解</a> —
             <span class="what"
-              >the published models recreated as live figures.</span
+              >把已发表的模型重做成可以实时操作的图。</span
             >
           </li>
           <li>
-            <a href="practice">Practice table</a> and
-            <a href="exam/">three-cushion exam</a> —
+            <a href="practice">练习台</a>与
+            <a href="exam/">三库技能测试</a> —
             <span class="what"
-              >set up shots, then grade your level of play.</span
+              >摆好球型，然后给你的水平打个分。</span
             >
           </li>
           <li>
-            <a href="nineball">Nine-ball</a>, <a href="eightball">8-ball</a> and
-            <a href="snooker">snooker</a> —
-            <span class="what">the main game modes.</span>
+            <a href="nineball">九球</a>、<a href="eightball">八球</a>与
+            <a href="snooker">斯诺克</a> —
+            <span class="what">主要的几种玩法。</span>
           </li>
           <li>
-            <a href="#research">Research and references</a> —
-            <span class="what">the papers the simulation is built from.</span>
+            <a href="#research">研究与参考文献</a> —
+            <span class="what">模拟所依据的那些论文。</span>
           </li>
         </ul>
       </section>
 
       <section id="play" class="section" aria-labelledby="play-title">
-        <h2 id="play-title">What you can play</h2>
+        <h2 id="play-title">能玩什么</h2>
         <div class="prose">
           <p>
-            Five rule sets share the same tables and physics, so you can move
-            between them without changing anything on your device.
+            五种规则共用同样的球台和物理，所以你可以在它们之间随意切换，设备上什么都不用改。
           </p>
           <ul class="plain">
             <li>
-              <a href="nineball">Nine-ball</a> — the fast rotation game.
-              Practice mode lets you build a layout and share a replay link of a
-              break with whoever you like.
+              <a href="nineball">九球</a> — 节奏很快的轮转打法。
+              练习模式让你摆出球型，还能把开球的回放链接分享给任何人。
             </li>
             <li>
-              <a href="eightball">8-ball</a> — solids and stripes, with a Hi-Res
-              rendering mode.
+              <a href="eightball">八球</a> — 全色球与花色球，另有高清渲染模式。
             </li>
             <li>
-              <a href="snooker">Snooker</a> — full-size 12-foot tables with 15
-              reds, plus shorter games on a 6-foot table.
+              <a href="snooker">斯诺克</a> — 带 15 颗红球的全尺寸 12 英尺球台，另有 6 英尺小球台上的短局。
             </li>
             <li>
-              <a href="threecushion">Three-cushion carom</a>
-              — the discipline the cushion model has been tuned hardest against.
-              A beginner mode is available, and drills can be set up in
-              practice.
+              <a href="threecushion">三库开仑</a>
+              — 库边模型针对这一项目调校得最多。有新手模式，练习台里也能摆出专项练习。
             </li>
             <li>
-              <a href="./?ruletype=sagu">Sagu</a> — the Korean four-ball carom
-              game, also playable on a small 5-foot table.
+              <a href="./?ruletype=sagu">四球</a> — 韩式四球开仑，也能在小尺寸的 5 英尺球台上打。
             </li>
           </ul>
           <p>
-            Two practice bots, ClawBreak and TheFarJaw, will play you when
-            nobody else is around, and a
-            <a href="speedrun/">speedrun challenge</a> races you against the
-            clock. The <a href="reveal/">reveal game</a>
-            uses straight pool potting to uncover hidden pictures.
+            两个练习机器人 ClawBreak 和 TheFarJaw，会在没人陪的时候陪你打；<a href="speedrun/">速通挑战</a>则让你和时钟赛跑。<a href="reveal/">揭图游戏</a>用连续落袋的方式揭开隐藏的图案。
           </p>
         </div>
 
-        <h3>Practice and the three-cushion exam</h3>
+        <h3>练习与三库技能测试</h3>
         <div class="prose">
           <p>
-            For deliberate billiards practice, the
-            <a href="practice">practice table</a> lets you set up any shot or
-            position and repeat it, with no opponent and no clock. When you want
-            to measure progress rather than just practise, the
-            <a href="exam/">three-cushion exam</a> works through a graded list
-            of three-cushion billiards shots and marks each attempt, reporting
-            an assessment level, completion and score. It stays an exam on
-            purpose, but it is also this project's structured training:
-            accuracy, cue-ball control, positional play and consistency all
-            count towards the result.
+            想要有针对性地练球，<a href="practice">练习台</a>可以让你摆出任意一杆或任意球位并反复重来，既没有对手，也没有计时。当你想衡量进步而不只是练习时，<a href="exam/">三库技能测试</a>会依次给出分级排列的三库球型，为每一次尝试判分，并给出评估等级、完成度和得分。它刻意保持“考试”的形式，但同时也是这个项目的体系化训练：准度、主球控制、走位和稳定性都会计入结果。
           </p>
         </div>
       </section>
 
       <section id="physics" class="section" aria-labelledby="physics-title">
-        <h2 id="physics-title">How the physics works</h2>
+        <h2 id="physics-title">物理是怎么运作的</h2>
         <div class="prose">
           <p>
-            The engine is deliberately lightweight and deterministic rather than
-            exhaustive; the project's own README calls the physics
-            “unsophisticated”. The intention is to model the effects a player
-            actually notices — spin, throw, and how the ball leaves a cushion —
-            and each of those behaviours follows a specific published model that
-            acts as its reference, rather than being tuned by feel until it
-            looks realistic.
+            这个引擎刻意做得轻量、确定，而不追求面面俱到；项目自己的 README 就称这套物理“不够精细”。它的意图是模拟球员真正能察觉到的那些效应——旋转、挤偏，以及球离开库边时怎么走——而每一种行为都遵循一个具体的已发表模型作为参照，而不是靠手感反复去调、直到看起来像真的。
           </p>
           <p>
-            Ball motion follows
+            球体运动遵循
             <a
               href="https://billiards.colostate.edu/physics_articles/Han_paper.pdf"
               target="_blank"
               rel="noopener"
               >Han (2005)</a
             >
-            with
+            并采用
             <a
               href="https://ekiefl.github.io/2020/04/24/pooltool-theory/#3-han-2005"
               target="_blank"
               rel="noopener"
-              >corrections noted by Kiefl</a
-            >; ball-to-ball collisions follow
+              >Kiefl 指出的修正</a
+            >；球与球之间的碰撞遵循
             <a
               href="https://billiards.colostate.edu/technical_proofs/new/TP_A-14.pdf"
               target="_blank"
               rel="noopener"
               >Alciatore</a
-            >, including the small throw effect caused by friction between the
-            balls; cushion impacts use
+            >，其中包括球间摩擦引起的轻微挤偏效应；库边碰撞默认使用
             <a
               href="https://billiards.colostate.edu/physics_articles/Mathavan_IMechE_2010.pdf"
               target="_blank"
               rel="noopener"
               >Mathavan (2010)</a
             >
-            by default, with the analytical compliant-cushion model from
-            Stronge's <cite>Impact Mechanics</cite> available as an alternative.
+            的模型，也可以改用 Stronge 的 <cite>Impact Mechanics</cite> 中的解析柔性库边模型。
           </p>
         </div>
 
-        <h3>Ball motion on the cloth</h3>
+        <h3>台布上的球体运动</h3>
         <p class="prose">
-          The engine tracks the ball's velocity and angular velocity, and the
-          relative velocity at the point where the ball touches the cloth tells
-          it whether the ball is sliding or rolling. That surface velocity is
-          built from linear velocity and spin:
+          引擎会跟踪球的速度和角速度，而球与台布接触点上的相对速度，告诉它球是在滑动还是在滚动。这个表面速度由线速度和旋转叠加而成：
         </p>
         <div class="equation">
           \[ \vec{v}_a = \vec{v} + (\vec{up} \times R\vec{\omega}) \]
         </div>
         <p class="prose">
-          While contact is slipping, friction opposes the slip direction and
-          slows both the ball and its spin:
+          接触点还在打滑时，摩擦力与滑动方向相反，同时减慢球的速度和它的旋转：
         </p>
         <div class="equation">
           \[ \dot{v} = -\mu g \frac{\vec{v}_a}{|\vec{v}_a|} \]
         </div>
         <p class="prose">
-          Once contact rolls, a smaller deceleration sets in, and the ball
-          curves as spin carries it off line:
+          一旦接触点转为滚动，减速度就变小，而旋转会把球带离直线，于是球走出一条弧线：
         </p>
         <div class="equation">
           \[ \dot{v} = -\frac{5}{7}\frac{M_{xy}}{mR} \frac{\vec{up} \times
           \vec{\omega}}{|\vec{\omega}|} \]
         </div>
 
-        <h3>Ball-to-ball collisions</h3>
+        <h3>球与球的碰撞</h3>
         <p class="prose">
-          On contact, a normal impulse separates the balls and a tangential
-          impulse applies the throw effect. For the striking ball:
+          接触时，法向冲量把两球分开，切向冲量则产生挤偏效应。对撞上去的那颗球：
         </p>
         <div class="equation">
           \[ \vec{v}_a \leftarrow \vec{v}_a + \frac{J_{\text{normal}}}{m}\hat{n}
           + \frac{J_{\text{tangential}}}{m}\hat{t} \]
         </div>
 
-        <h3>Ball-to-cushion collisions</h3>
+        <h3>球与库边的碰撞</h3>
         <p class="prose">
-          Cushion behaviour is the hardest part to get right. Play uses the
-          numerical model from Mathavan (2010) by default: the compression and
-          restitution phases are solved step by step, tracking slip at both the
-          cushion contact point \(I\) and the cloth contact point \(C\). At the
-          cushion that slip velocity is the surface velocity there:
+          库边行为是最难做对的部分。对局默认使用 Mathavan (2010) 的数值模型：压缩阶段和恢复阶段逐步求解，同时跟踪库边接触点 \(I\) 与台布接触点 \(C\) 处的滑动。在库边处，这个滑动速度就是该处的表面速度：
         </p>
         <div class="equation">
           \[ \dot{x}_I = \dot{v}_x + \dot{\omega}_y R \sin\theta -
@@ -779,10 +732,7 @@
           \dot{\omega}_x R \]
         </div>
         <p class="prose">
-          The slip direction at each contact \(\phi\) (cushion) and \(\phi'\)
-          (cloth), together with its magnitude \(s\), sets the friction acting
-          over each increment of normal impulse \(\Delta P_I\), which is what
-          advances the centroid velocity through the collision:
+          各接触点处的滑动方向 \(\phi\)（库边）与 \(\phi'\)（台布），连同其大小 \(s\)，决定了在每个法向冲量增量 \(\Delta P_I\) 上起作用的摩擦，而正是它推动质心速度穿过整个碰撞过程：
         </p>
         <div class="equation">
           \[ (\dot{v}_x)_{n+1} - (\dot{v}_x)_n = -\frac{1}{M}\left[\mu_w
@@ -790,203 +740,168 @@
           \cos\theta)\right]\Delta P_I \]
         </div>
         <p class="prose">
-          Compression iterates until the ball stops approaching the cushion
-          (\(\dot{v}_y \le 0\)); restitution continues until the work done on
-          the cushion reaches \(e_e^2\) times the work done in compression.
-          Equations the paper leaves out had to be inferred to close that
-          numerical solution; that is documented rather than hidden.
+          压缩阶段反复迭代，直到球不再靠近库边（\(\dot{v}_y \le 0\)）；恢复阶段则持续到对库边所做的功达到压缩阶段所做功的 \(e_e^2\) 倍为止。论文没有写出的公式，只能另行推导才能把这个数值解闭合起来；这些推导都有记录，而不是藏起来。
         </p>
 
-        <h3>The Stronge compliant cushion model</h3>
+        <h3>Stronge 柔性库边模型</h3>
         <p class="prose">
-          The engine can instead use the analytical compliant-cushion model from
-          Stronge's <cite>Impact Mechanics</cite>, selectable on the
-          <a href="diagrams/three">three-cushion physics page</a> or with
-          <code>cushionModel=stronge</code> in the URL. There the contact
-          velocity is simply the velocity at the cushion contact point:
+          引擎也可以改用 Stronge 的 <cite>Impact Mechanics</cite> 中的解析柔性库边模型，在
+          <a href="diagrams/three">三库物理页面</a>上，或者在 URL 里加上
+          <code>cushionModel=stronge</code> 即可选择。在这个模型里，接触速度就是库边接触点处的速度：
         </p>
         <div class="equation">
           \[ \vec{V}_c = \vec{v} - (\vec{\omega} \times R \hat{n}) \]
         </div>
         <p class="prose">
-          The Stronge solution then classifies the impact into one of three slip
-          regimes before reconstructing the outgoing velocity:
+          接着，Stronge 的解会把这次碰撞归入三种滑动状态之一，再重建出射速度：
         </p>
         <table class="regimes">
           <caption class="visually-hidden">
-            Slip regimes in the Stronge compliant cushion model
+            Stronge 柔性库边模型中的滑动状态
           </caption>
           <thead>
             <tr>
-              <th scope="col">Regime</th>
-              <th scope="col">Condition</th>
+              <th scope="col">状态</th>
+              <th scope="col">条件</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Gross slip</td>
-              <td>High tangential-to-normal velocity ratio</td>
+              <td>整体滑动</td>
+              <td>切向速度与法向速度之比较大</td>
             </tr>
             <tr>
-              <td>Initial stick</td>
-              <td>Low tangential-to-normal velocity ratio</td>
+              <td>初始粘滞</td>
+              <td>切向速度与法向速度之比较小</td>
             </tr>
             <tr>
-              <td>Slip–stick–slip</td>
-              <td>Between the two — the contact sticks, then slips again</td>
+              <td>滑动–粘滞–滑动</td>
+              <td>介于两者之间——接触点先粘住，随后再次滑动</td>
             </tr>
           </tbody>
         </table>
         <p class="prose">
-          Both models can be inspected and re-tuned yourself: the
-          <a href="diagrams/three">three-cushion physics page</a> exposes the
-          constants, and the <a href="diagrams/mathavan">Mathavan</a> and
-          <a href="diagrams/stronge">Stronge</a> diagram pages recreate figures
-          from the papers to check the code against them.
+          两个模型都可以自己查看、自己重新调参：<a href="diagrams/three">三库物理页面</a>把常数暴露出来，而
+          <a href="diagrams/mathavan">Mathavan</a> 与
+          <a href="diagrams/stronge">Stronge</a> 图解页面则复刻了论文中的图表，方便用它们核对代码。
         </p>
       </section>
 
       <section id="features" class="section" aria-labelledby="features-title">
-        <h2 id="features-title">Features</h2>
+        <h2 id="features-title">功能</h2>
         <ul class="plain">
-          <li>Backspin, sidespin and cushion bounces are modelled.</li>
+          <li>下旋、侧旋和吃库反弹都有建模。</li>
           <li>
-            Presentation uses WebGL in any modern browser on mobile, Linux, Mac
-            or Windows.
+            在手机、Linux、Mac 或 Windows 上的任何现代浏览器里，画面都用 WebGL 呈现。
           </li>
-          <li>Breaks can be recorded and played back.</li>
+          <li>开球可以录制并回放。</li>
           <li>
-            A two-player online mode served by an nchan nginx server, with
-            public lobbies.
+            由 nchan nginx 服务器支撑的双人在线模式，带公开大厅。
           </li>
           <li>
-            Nine-ball, 8-ball, snooker, three-cushion and Sagu (four-ball)
-            rules.
+            九球、八球、斯诺克、三库和四球（Sagu）规则。
           </li>
           <li>
-            Aim, spin, power, elevation and camera are all reachable by mouse,
-            trackpad, touch or keyboard; press <kbd>H</kbd> in-game for the full
-            control list.
+            瞄准、旋转、力度、杆身倾角和视角，用鼠标、触控板、触摸或键盘都能操作；在游戏里按 <kbd>H</kbd> 可以看完整操作列表。
           </li>
           <li>
-            Deploys to GitHub Pages, Vercel and Render through GitHub Actions.
+            通过 GitHub Actions 部署到 GitHub Pages、Vercel 和 Render。
           </li>
           <li>
-            Runs on modest hardware — it was developed mostly on a Raspberry Pi
-            4.
+            在配置一般的硬件上也能跑——它大部分时间是在一台 Raspberry Pi 4 上开发的。
           </li>
         </ul>
       </section>
 
       <section id="online" class="section" aria-labelledby="online-title">
-        <h2 id="online-title">Playing against other people</h2>
+        <h2 id="online-title">和其他人对战</h2>
         <div class="prose">
           <p>
-            The <a href="lobby">lobby</a> lists who is online so you can
-            challenge someone directly; the session runs over a public nchan
-            server. There is also a <a href="2tab">two-tab mode</a> for playing
-            across two windows on one machine, and
-            <a href="arena">hourly arenas</a> in the style of lichess, where you
-            try to win as many games as possible in half an hour.
+            <a href="lobby">大厅</a>会列出谁在线，方便你直接找某人挑战；对局经由一个公开的
+            nchan
+            服务器进行。另外还有<a href="2tab">双标签模式</a>，可以在同一台机器的两个窗口之间对打，也有仿 lichess 的<a href="arena">每小时竞技场</a>——半小时内尽量多赢几局。
           </p>
           <p>
-            Long-running progress is tracked outside the game: the highest
-            breaks go to a
+            长期进度在游戏之外记录：单杆最高分会进入 Vercel 上的
             <a
               href="/leaderboard"
               target="_blank"
               rel="noopener"
-              >leaderboard</a
-            >
-            on Vercel, and rated games contribute to an
+              >排行榜</a
+            >，计分对局则计入使用 Glicko2 的
             <a
               href="/elo"
               target="_blank"
               rel="noopener"
-              >ELO rating using Glicko2</a
-            >. If you would rather not play in a browser at all, thin client
-            wrappers are published for
+              >ELO 等级分</a
+            >。如果你根本不想在浏览器里打，也发布了轻客户端套壳，支持
             <a
               href="https://github.com/tailuge/tbilliards/releases/latest"
               target="_blank"
               rel="noopener"
-              >Windows, macOS and Linux</a
+              >Windows、macOS 和 Linux</a
             >
-            and for
+            以及
             <a
               href="https://github.com/tailuge/wbilliards/releases/latest"
               target="_blank"
               rel="noopener"
               >Android</a
-            >.
+            >。
           </p>
         </div>
       </section>
 
       <section id="open-source" class="section" aria-labelledby="os-title">
-        <h2 id="os-title">Open source and licence</h2>
+        <h2 id="os-title">开源与许可</h2>
         <div class="prose">
           <p>
-            The project is open source under the GNU General Public License —
-            the full text is in the
+            本项目以 GNU 通用公共许可证开源——完整条款在
             <a
               href="https://github.com/tailuge/billiards/blob/master/LICENSE"
               target="_blank"
               rel="noopener"
-              >LICENSE file</a
-            >. The code lives at
+              >LICENSE 文件</a
+            >里。代码在
             <a
               href="https://github.com/tailuge/billiards"
               target="_blank"
               rel="noopener"
               >github.com/tailuge/billiards</a
-            >
-            and contributions are welcome, whether that is a bug, a physics
-            tweak, a translation or a new rule set.
+            >，欢迎各种贡献，无论是报告缺陷、微调物理、贡献翻译，还是新增一套规则。
           </p>
           <p>
-            Local development uses Node and Yarn: <code>yarn install</code>,
-            <code>yarn build</code>, then <code>yarn serve</code> to play at
-            <code>localhost:8080</code>. <code>yarn test</code> runs the Jest
-            suite and <code>yarn coverage</code> reports on it. The README in
-            the repository has the up-to-date commands and the exact tool
-            versions.
+            本地开发使用 Node 和 Yarn：先 <code>yarn install</code>、
+            <code>yarn build</code>，再用 <code>yarn serve</code> 在
+            <code>localhost:8080</code> 上开打。<code>yarn test</code> 运行 Jest
+            测试套件，<code>yarn coverage</code> 给出覆盖率报告。仓库里的 README
+            有最新的命令和确切的工具版本。
           </p>
         </div>
       </section>
 
       <section id="tech" class="section" aria-labelledby="tech-title">
-        <h2 id="tech-title">Development and technology</h2>
+        <h2 id="tech-title">开发与技术</h2>
         <div class="prose">
           <p>
-            The simulation itself is plain TypeScript with no engine dependency;
-            <a href="https://threejs.org/">three.js</a> handles the 3D
-            rendering. Because the engine is deterministic and light, a single
-            run can be rolled forward thousands of times — about 500 rollouts
-            per second on four CPU cores — which makes it usable for shot
-            analysis and optimisation as well as play.
+            模拟本身是纯 TypeScript，不依赖任何引擎；3D
+            渲染由 <a href="https://threejs.org/">three.js</a> 负责。由于引擎既确定又轻量，一次运行可以向前推演上千次——在四个 CPU 核心上大约每秒 500 次推演——所以它既能用来打球，也能用来做击球分析和优化。
           </p>
           <p>
-            Those rollouts run either in the browser through Web Workers or
-            headlessly under Node.js. That is what supports
-            <a href="fit/common">multi-shot parameter fitting</a>,
-            <a href="fit/viewer">physics optimiser runs</a>, and calibration
-            against recorded real-world trajectories for friction, spin decay,
-            restitution and cushion deflection. The
-            <a href="ww">worker and simulation research page</a> documents the
-            protocol and the runtime parameter overrides.
+            这些推演既可以在浏览器里通过 Web Worker 运行，也可以在 Node.js
+            下无头运行。正是靠它，才做得出
+            <a href="fit/common">多杆参数拟合</a>、
+            <a href="fit/viewer">物理优化器运行</a>，以及针对真实录制的轨迹对摩擦、旋转衰减、恢复系数和库边偏转做校准。
+            <a href="ww">Worker 与模拟研究页面</a>记录了通信协议和运行时的参数覆盖。
           </p>
         </div>
       </section>
 
       <section id="research" class="section" aria-labelledby="research-title">
-        <h2 id="research-title">Research and references</h2>
+        <h2 id="research-title">研究与参考文献</h2>
         <div class="prose">
           <p>
-            The models implemented here are not presented as new research; each
-            is a published model used as the reference for that part of the
-            engine, with validation figures kept alongside the code so the
-            results can be compared with the papers.
+            这里实现的模型并不宣称是什么新研究；每一个都是已发表的模型，被当作引擎相应部分的参照，验证图表与代码放在一起，方便把结果与论文对照。
           </p>
         </div>
         <ul class="links">
@@ -997,13 +912,13 @@
               rel="noopener"
               >Han (2005)</a
             >
-            — ball mechanics, with
+            — 球体力学，含
             <a
               href="https://ekiefl.github.io/2020/04/24/pooltool-theory/#3-han-2005"
               target="_blank"
               rel="noopener"
-              >Kiefl's corrections</a
-            >. <span class="what">Surface velocity, sliding and rolling.</span>
+              >Kiefl 的修正</a
+            >。 <span class="what">表面速度、滑动与滚动。</span>
           </li>
           <li>
             <a
@@ -1012,7 +927,7 @@
               rel="noopener"
               >Alciatore</a
             >
-            — collision impulse and throw.
+            — 碰撞冲量与挤偏。
           </li>
           <li>
             <a
@@ -1021,123 +936,118 @@
               rel="noopener"
               >Mathavan (2010)</a
             >
-            — ball–cushion interaction, the model used by default in play and
-            recreated in the
-            <a href="diagrams/mathavan">model validation diagrams</a>.
+            — 球与库边的相互作用，对局中默认使用的模型，并在
+            <a href="diagrams/mathavan">模型验证图解</a>中复刻。
           </li>
           <li>
             <a
               href="https://doi.org/10.1017/9781139050227"
               target="_blank"
               rel="noopener"
-              >Stronge, <cite>Impact Mechanics</cite></a
+              >Stronge，<cite>Impact Mechanics</cite></a
             >
-            — the analytical compliant cushion model, selectable as an
-            alternative, with
-            <a href="diagrams/stronge">its own diagram page</a>.
+            — 解析柔性库边模型，可以另行选用，另有
+            <a href="diagrams/stronge">自己的图解页面</a>。
           </li>
           <li>
             <a
               href="https://billiards.colostate.edu/technical_proofs/new/TP_B-17.pdf"
               target="_blank"
               rel="noopener"
-              >Maximum spin</a
+              >最大旋转</a
             >
-            — limits on how much spin a cue can impart.
+            — 球杆能施加的旋转上限。
           </li>
         </ul>
         <div class="prose">
           <p>
-            Two forks have taken the simulation in their own directions: a
+            有两个分支把模拟带向了各自的方向：一个带敏感度分析的
             <a
               href="https://github.com/velikodimov/billiards"
               target="_blank"
               rel="noopener"
-              >three-cushion trainer with sensitivity analysis</a
-            >
-            and an
+              >三库训练器</a
+            >，以及一个
             <a
               href="https://gameland.altervista.org/italian_billiards/lobby.html"
               target="_blank"
               rel="noopener"
-              >Italian five-pin game</a
-            >. The <a href="blog1">writing</a> covers how the physics feels and
-            how the models were implemented, in
-            <a href="blog3">more depth for the cushion work</a>.
+              >意大利五瓶球游戏</a
+            >。<a href="blog1">随笔</a>讲了这套物理的手感如何、模型是怎么实现的，库边部分则在
+            <a href="blog3">另一篇里讲得更深</a>。
           </p>
         </div>
       </section>
 
       <section id="more" class="section" aria-labelledby="more-title">
-        <h2 id="more-title">More</h2>
+        <h2 id="more-title">更多</h2>
         <div class="prose">
-          <p>Everything else the project ships, in one place.</p>
+          <p>项目提供的其他所有内容，都汇总在这里。</p>
         </div>
 
-        <h3>Play and practise</h3>
+        <h3>打球与练习</h3>
         <ul class="links">
-          <li><a href="./">Play in the browser</a></li>
-          <li><a href="lobby">Online lobby</a></li>
-          <li><a href="practice">Practice table</a></li>
-          <li><a href="arena">Hourly arenas</a></li>
-          <li><a href="speedrun/">Speedrun challenge</a></li>
-          <li><a href="exam/">Billiards exam</a></li>
-          <li><a href="reveal/">Picture-reveal game</a></li>
-          <li><a href="2tab">Two-player, two tabs</a></li>
-          <li><a href="cue">Customise your cue</a></li>
-          <li><a href="wall">Customise your emblem</a></li>
+          <li><a href="./">在浏览器中开打</a></li>
+          <li><a href="lobby">在线大厅</a></li>
+          <li><a href="practice">练习台</a></li>
+          <li><a href="arena">每小时竞技场</a></li>
+          <li><a href="speedrun/">速通挑战</a></li>
+          <li><a href="exam/">台球技能测试</a></li>
+          <li><a href="reveal/">揭图游戏</a></li>
+          <li><a href="2tab">双人双标签</a></li>
+          <li><a href="cue">定制你的球杆</a></li>
+          <li><a href="wall">定制你的徽标</a></li>
         </ul>
 
-        <h3>Physics and analysis</h3>
+        <h3>物理与分析</h3>
         <ul class="links">
           <li>
-            <a href="fit/research">Interactive shot analysis &amp; training</a>
+            <a href="fit/research">交互式击球分析与训练</a>
           </li>
           <li>
-            <a href="diagrams/diagrams">Interactive physics diagrams</a>
+            <a href="diagrams/diagrams">交互式物理图解</a>
           </li>
           <li>
-            <a href="diagrams/three">Three-cushion physics page</a> — tune the
-            constants yourself
+            <a href="diagrams/three">三库物理页面</a> — 自己动手调常数
           </li>
           <li>
-            <a href="diagrams/mathavan">Mathavan model validation</a>
+            <a href="diagrams/mathavan">Mathavan 模型验证</a>
           </li>
-          <li><a href="diagrams/stronge">Stronge cushion model</a></li>
+          <li><a href="diagrams/stronge">Stronge 库边模型</a></li>
           <li>
-            <a href="diagrams/diamond">Three-cushion diamond system</a>
+            <a href="diagrams/diamond">三库钻石体系</a>
           </li>
-          <li><a href="diagrams/nineball">Nine-ball shot diagrams</a></li>
+          <li><a href="diagrams/nineball">九球击球图解</a></li>
           <li>
-            <a href="diagrams/export">Export shot diagrams as SVG or PNG</a>
+            <a href="diagrams/export">把击球图解导出为 SVG 或 PNG</a>
           </li>
-          <li><a href="ww">Web Worker simulation research</a></li>
-          <li><a href="fit/viewer">Physics optimiser</a></li>
-          <li><a href="fit/common">Multi-shot parameter fitting</a></li>
+          <li><a href="ww">Web Worker 模拟研究</a></li>
+          <li><a href="fit/viewer">物理优化器</a></li>
+          <li><a href="fit/common">多杆参数拟合</a></li>
         </ul>
 
-        <h3>Writing</h3>
+        <h3>随笔</h3>
         <ul class="links">
           <li>
-            <a href="blog1">Why most pool games feel wrong</a>
+            <a href="blog1">为什么大多数台球游戏手感都不对</a>
           </li>
-          <li><a href="blog2">Clearing the line-up — practice log</a></li>
+          <li><a href="blog2">终于清了台 — 练习日志</a></li>
           <li>
-            <a href="blog3">Implementing Mathavan cushion physics</a>
+            <a href="blog3">实现 Mathavan 库边物理</a>
           </li>
           <li>
-            <a href="blog4">Snooker and three-cushion notes</a>
+            <a href="blog4">斯诺克与三库笔记</a>
           </li>
         </ul>
 
-        <h3>Source, scores and downloads</h3>
+        <h3>源码、成绩与下载</h3>
         <ul class="links">
           <li>
             <a
               href="https://github.com/tailuge/billiards"
               target="_blank"
               rel="noopener"
-              >Source code on GitHub</a
+              >GitHub 上的源代码</a
             >
           </li>
           <li>
@@ -1145,7 +1055,7 @@
               href="/leaderboard"
               target="_blank"
               rel="noopener"
-              >Break leaderboard</a
+              >单杆最高分排行榜</a
             >
           </li>
           <li>
@@ -1153,7 +1063,7 @@
               href="/elo"
               target="_blank"
               rel="noopener"
-              >ELO ratings</a
+              >ELO 等级分</a
             >
           </li>
           <li>
@@ -1161,7 +1071,7 @@
               href="https://github.com/tailuge/tbilliards/releases/latest"
               target="_blank"
               rel="noopener"
-              >Desktop client for Windows, macOS and Linux</a
+              >Windows、macOS 和 Linux 桌面客户端</a
             >
           </li>
           <li>
@@ -1169,22 +1079,21 @@
               href="https://github.com/tailuge/wbilliards/releases/latest"
               target="_blank"
               rel="noopener"
-              >Android client</a
-            >
-            (also on
+              >Android 客户端</a
+            >（也可在
             <a
               href="https://apkpure.com/billiards/dev.tailuge.billiards"
               target="_blank"
               rel="noopener"
               >APKPure</a
             >
-            and via
+            上获取，或通过
             <a
               href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/tailuge/wbilliards"
               target="_blank"
               rel="noopener"
               >Obtainium</a
-            >)
+            >安装）
           </li>
         </ul>
       </section>
@@ -1192,24 +1101,23 @@
 
     <footer class="site">
       <p>
-        An open source billiards project built on published ball and cushion
-        physics. Source code on
+        一个基于已发表的球体与库边物理构建的开源台球项目。源代码在
         <a
           href="https://github.com/tailuge/billiards"
           target="_blank"
           rel="noopener"
           >GitHub</a
-        >, scores on the
+        >上，成绩在
         <a
           href="/leaderboard"
           target="_blank"
           rel="noopener"
-          >leaderboard</a
-        >. Other game modes: <a href="nineball">9-ball pool</a>,
-        <a href="eightball">8-ball pool</a>, <a href="snooker">snooker</a> and
-        <a href="./">all billiards games</a>.
+          >排行榜</a
+        >里。其他玩法：<a href="nineball">九球（美式落袋）</a>、
+        <a href="eightball">八球（美式落袋）</a>、<a href="snooker">斯诺克</a>，以及
+        <a href="./">全部台球游戏</a>。
       </p>
-      <ul class="lang-list" aria-label="Other languages">
+      <ul class="lang-list" aria-label="其他语言">
         <li><a href="chinese" hreflang="zh-Hant">中文 斯诺克</a></li>
         <li><a href="spanish" hreflang="es">Billar español</a></li>
         <li><a href="dutch" hreflang="nl">Biljart Nederlands</a></li>

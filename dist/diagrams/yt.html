@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pool Table</title>
+    <title>球台</title>
     <style>
       body {
         margin: 0;
@@ -24,12 +24,12 @@
     </style>
   </head>
   <body>
-    <h1 hidden>Pool Table Shot Video</h1>
+    <h1 hidden>球台击球视频</h1>
     <div>
       <div id="player"></div>
-      <div id="loading">Loading player...</div>
+      <div id="loading">正在加载播放器...</div>
 
-      <button id="play-default-btn" type="button" disabled>Play</button>
+      <button id="play-default-btn" type="button" disabled>播放</button>
       <p><span id="timer">0.0s / 6.5s</span></p>
       <p id="dimensions"></p>
     </div>
@@ -90,10 +90,10 @@
           player.setSize(w, h)
           document.getElementById("dimensions").innerText = w + "x" + h
         } catch (e) {
-          document.getElementById("dimensions").innerText = "could not fetch"
+          document.getElementById("dimensions").innerText = "无法获取"
         }
         playDefaultBtn.disabled = false
-        playDefaultBtn.innerText = "Play"
+        playDefaultBtn.innerText = "播放"
       }
 
       function onPlayerStateChange(event) {
@@ -136,6 +136,6 @@
         executePlayback(0, 6.5)
       })
     </script>
-    <img src="pooltable.svg" alt="Pool table" />
+    <img src="pooltable.svg" alt="球台" />
   </body>
 </html>
