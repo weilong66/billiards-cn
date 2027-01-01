@@ -1,12 +1,12 @@
 :root {
-  /* CJK faces follow Exo so Chinese, Japanese and Korean copy keeps a proper
-     typeface instead of whatever the browser substitutes for a Latin-only
-     family. Latin glyphs still come from Exo. */
+  /* Local system faces only: no web fonts are downloaded, so the site renders
+     correctly offline. The CJK families come first so Chinese, Japanese and
+     Korean copy keeps a proper typeface instead of a Latin-only substitution. */
   --font-family-primary:
-    "Exo", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
     "Source Han Sans SC", sans-serif;
   --font-family-mono:
-    "Exo", ui-monospace, "Cascadia Mono", "Noto Sans Mono CJK SC", monospace;
+    ui-monospace, "Cascadia Mono", "Noto Sans Mono CJK SC", monospace;
 }
 
 body,

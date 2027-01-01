@@ -34,7 +34,7 @@ html {
 }
 
 body {
-  font-family: Exo, "Segoe UI", system-ui, sans-serif;
+  font-family:  "Segoe UI", system-ui, sans-serif;
   font-weight: 300;
   background-color: var(--room-950);
   background-image: radial-gradient(

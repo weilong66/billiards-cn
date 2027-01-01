@@ -80,7 +80,7 @@
 
 .lm-compass text {
   fill: #b5c6c7;
-  font-family: Exo, system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -117,7 +117,7 @@
 
 .lm-grid text {
   fill: #7b8b8d;
-  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family:  "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 10px;
   font-weight: 200;
   letter-spacing: 0.03em;
@@ -153,7 +153,7 @@
 
 .lm-refs text {
   fill: #9acd32;
-  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family:  "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 10px;
   paint-order: stroke;
   stroke: #14191b;
@@ -278,7 +278,7 @@
   flex-direction: column;
   gap: 3px;
   color: var(--muted, #a8aeab);
-  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family:  "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 0.64rem;
   letter-spacing: 0.04em;
   pointer-events: none;
@@ -363,7 +363,7 @@
   border-radius: 4px;
   background: rgb(255 255 255 / 86%);
   color: #3d464a;
-  font-family: Exo, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family:  "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   font-size: 0.66rem;
   pointer-events: none;
 }
