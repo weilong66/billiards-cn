@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <title>Common Optimiser</title>
+    <title>通用优化器</title>
     <link rel="icon" type="image/png" href="../favicon.png" />
     <script src="../worker.js"></script>
     <style>
@@ -127,23 +127,23 @@
     </style>
   </head>
   <body>
-    <h1 hidden>Multi-Shot Billiards Physics Optimiser</h1>
-    <div class="app-title">Multi-Shot Physics Optimiser</div>
+    <h1 hidden>多球型台球物理优化器</h1>
+    <div class="app-title">多球型物理优化器</div>
 
     <div class="container">
       <div class="controls">
         <div class="button-row">
-          <button id="loadBtn" type="button">Load shots.json</button>
-          <button id="clearBtn" type="button">Clear All</button>
-          <button id="resetBtn" type="button">Reset</button>
+          <button id="loadBtn" type="button">加载 shots.json</button>
+          <button id="clearBtn" type="button">全部清空</button>
+          <button id="resetBtn" type="button">重置</button>
           <button id="restoreBestBtn" type="button" disabled>
-            Restore Best
+            恢复最优
           </button>
         </div>
 
         <div class="file-list" id="fileList">
           <label
-            >min RMSE (cm)
+            >最小 RMSE（cm）
             <input
               type="number"
               id="minRmse"
@@ -153,7 +153,7 @@
               class="rmse-input"
           /></label>
           <label
-            >max RMSE (cm)
+            >最大 RMSE（cm）
             <input
               type="number"
               id="maxRmse"
@@ -165,32 +165,32 @@
         </div>
 
         <div class="toolbar">
-          <label><input type="checkbox" id="trackAll" /> track all</label>
+          <label><input type="checkbox" id="trackAll" /> 追踪全部</label>
           <select id="optimiserSelect">
             <option value="nm">Nelder-Mead</option>
             <option value="pso">PSO</option>
           </select>
-          <button id="optBtn" type="button" disabled>Start Optimisation</button>
-          <button id="stopBtn" type="button" disabled>Stop</button>
+          <button id="optBtn" type="button" disabled>开始优化</button>
+          <button id="stopBtn" type="button" disabled>停止</button>
         </div>
 
-        <div id="status">Status: Idle</div>
-        <div id="optStatus">Iterations: 0</div>
+        <div id="status">状态：空闲</div>
+        <div id="optStatus">迭代次数：0</div>
 
         <canvas id="rmseCanvas" width="300" height="100"></canvas>
-        <div id="rmseLabel">Global RMSE</div>
+        <div id="rmseLabel">全局 RMSE</div>
       </div>
 
       <div class="param-table-wrap">
         <table id="paramTable">
           <thead id="paramHeader">
             <tr>
-              <th>Tune</th>
-              <th>Parameter</th>
-              <th>Min</th>
-              <th>Max</th>
-              <th>System</th>
-              <th>Current</th>
+              <th>调参</th>
+              <th>参数</th>
+              <th>最小值</th>
+              <th>最大值</th>
+              <th>系统值</th>
+              <th>当前值</th>
             </tr>
           </thead>
           <tbody id="paramRows"></tbody>
@@ -296,11 +296,11 @@
           !Number.isFinite(maxRmse) ||
           maxRmse < 0
         ) {
-          status.textContent = "Status: invalid RMSE range"
+          status.textContent = "状态：RMSE 范围无效"
           return
         }
 
-        status.textContent = "Status: Loading shots.json..."
+        status.textContent = "状态：正在加载 shots.json..."
         try {
           const r = await fetch("./shots.json")
           const entries = await r.json()
@@ -311,14 +311,14 @@
               continue
             const { sim, truth } = convertEntry(entry)
             allData.push({
-              name: `shot ${entry.id} (${rmse.toFixed(1)}cm)`,
+              name: `球型 ${entry.id} (${rmse.toFixed(1)}cm)`,
               sim,
               truth,
             })
           }
         } catch (err) {
           console.error("Failed to load shots.json", err)
-          status.textContent = "Status: Error loading shots.json"
+          status.textContent = "状态：加载 shots.json 出错"
           return
         }
 
@@ -359,7 +359,7 @@
           bestParams,
           allData.map((d) => d.sim)
         )
-        status.textContent = `Status: Restored best RMSE ${(bestRmse * 100).toFixed(3)}cm`
+        status.textContent = `状态：已恢复最优 RMSE ${(bestRmse * 100).toFixed(3)}cm`
         await plotAllData()
       }
 
@@ -367,15 +367,15 @@
         if (allData.length === 0) {
           paramRows.innerHTML = ""
           document.getElementById("paramHeader").innerHTML =
-            "<tr><th>Tune</th><th>Parameter</th><th>Min</th><th>Max</th><th>System</th><th>Current</th></tr>"
+            "<tr><th>调参</th><th>参数</th><th>最小值</th><th>最大值</th><th>系统值</th><th>当前值</th></tr>"
           optBtn.disabled = true
-          status.textContent = "Status: No files loaded"
+          status.textContent = "状态：未加载文件"
           return
         }
 
         buildParamTable(allData)
         optBtn.disabled = false
-        status.textContent = `Status: ${allData.length} files loaded`
+        status.textContent = `状态：已加载 ${allData.length} 个文件`
       }
 
       async function plotAllData() {
@@ -419,7 +419,7 @@
         // shots are loaded — the shared "Current" column is what matters)
         const showPerShotCols = allData.length <= 12
         let headerHtml =
-          "<tr><th>Tune</th><th>Parameter</th><th>Min</th><th>Max</th><th>System</th><th>Current</th>"
+          "<tr><th>调参</th><th>参数</th><th>最小值</th><th>最大值</th><th>系统值</th><th>当前值</th>"
         if (showPerShotCols) {
           for (const d of allData) {
             headerHtml += `<th>${d.name}</th>`
@@ -589,7 +589,7 @@
       optBtn.onclick = async () => {
         const specs = getSpecs()
         if (specs.length === 0) {
-          alert("Please select at least one parameter to tune.")
+          alert("请至少选择一个要调整的参数。")
           return
         }
 
@@ -603,7 +603,7 @@
         bestParams = null
         bestRmse = Infinity
         restoreBestBtn.disabled = true
-        status.textContent = "Status: Measuring starting RMSE..."
+        status.textContent = "状态：正在测量初始 RMSE..."
 
         const configs = allData.map((d) => d.sim)
         const truths = allData.map((d) => d.truth)
@@ -615,10 +615,10 @@
           console.warn("Failed to measure starting RMSE", err)
         }
         restoreBestBtn.disabled = false
-        status.textContent = "Status: Optimising..."
+        status.textContent = "状态：正在优化..."
 
         const onStep = ({ iter, rmse, params }) => {
-          optStatus.textContent = `Iteration ${iter} | Global RMSE: ${(rmse * 100).toFixed(3)}cm`
+          optStatus.textContent = `第 ${iter} 次迭代 | 全局 RMSE：${(rmse * 100).toFixed(3)}cm`
           rmseHistory.push(rmse)
           drawRMSEGraph(rmseCanvas, rmseHistory)
           applyParams(params, configs)
@@ -639,15 +639,15 @@
             abortController.signal,
             trackAll
           )
-          status.textContent = "Status: Finished"
+          status.textContent = "状态：已完成"
 
           // Final plotting with optimised parameters
           await plotAllData()
         } catch (err) {
           if (err.name === "AbortError") {
-            status.textContent = "Status: Stopped"
+            status.textContent = "状态：已停止"
           } else {
-            status.textContent = `Status: Error - ${err.message}`
+            status.textContent = `状态：错误 - ${err.message}`
             console.error(err)
           }
         }

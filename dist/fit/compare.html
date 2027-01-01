@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Compare</title>
+    <title>对比</title>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.8em%22 font-size=%2290%22>═</text></svg>"
@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="compare.css" />
   </head>
   <body>
-    <h1 hidden>Compare Billiards Physics Parameters</h1>
+    <h1 hidden>对比台球物理参数</h1>
     <div class="page">
       <div class="controls-bar">
         <div class="controls-row">
@@ -207,7 +207,7 @@
       function makeEditBtn(sourceSvg) {
         const btn = document.createElement("button")
         btn.className = "edit-btn"
-        btn.title = "Edit in three cushion research view"
+        btn.title = "在三库研究视图中编辑"
         btn.textContent = "🔧"
         btn.addEventListener("click", () => {
           const config = JSON.parse(sourceSvg.dataset.jsonShots)[0]

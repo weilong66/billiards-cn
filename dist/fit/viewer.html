@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <title>Billiards Physics Optimiser — Fit Cushion Model Constants</title>
+    <title>台球物理优化器 — 拟合库边模型常数</title>
     <meta
       name="description"
-      content="Optimise billiards physics constants against recorded shots using Nelder-Mead or particle swarm optimisation, then compare the simulated and reference ball tracks on the plot."
+      content="用 Nelder-Mead 或粒子群算法对录制的球型优化台球物理常数，然后在图上对比模拟轨迹与参考轨迹。"
     />
     <link
       rel="canonical"
@@ -138,19 +138,19 @@
     </style>
   </head>
   <body>
-    <h1 hidden>Billiards Physics Constants Optimiser</h1>
+    <h1 hidden>台球物理常数优化器</h1>
     <div class="subtitle">
-      Constants Optimiser - Nelder-Mead / Particle Swarm
+      常数优化器 - Nelder-Mead / 粒子群
     </div>
     <div class="main-row">
       <div class="sim-column">
         <textarea id="simEdit" rows="12" cols="44" disabled></textarea>
         <div class="button-grid">
-          <button id="simBtn" type="button" disabled>View Shot</button>
-          <button id="saveBtn" type="button" disabled>Save JSON</button>
-          <button id="simplifyBtn" type="button" disabled>Simplify</button>
+          <button id="simBtn" type="button" disabled>查看球型</button>
+          <button id="saveBtn" type="button" disabled>保存 JSON</button>
+          <button id="simplifyBtn" type="button" disabled>简化</button>
           <label class="tol-label"
-            >MinDist(mm):<input
+            >最小间距(mm):<input
               type="range"
               id="simplifyTol"
               value="100"
@@ -161,13 +161,13 @@
             /><span id="simplifyTolVal">100</span></label
           >
           <select id="trajectoryShots" class="shot-select">
-            <option value="">trajectory shots</option>
+            <option value="">轨迹球型</option>
           </select>
           <label class="check-label"
-            ><input type="checkbox" id="trackAll" />track all</label
+            ><input type="checkbox" id="trackAll" />追踪全部</label
           >
           <label class="check-label"
-            >cutoff(s):<input
+            >截断(s):<input
               type="number"
               id="cutoffInput"
               value="4"
@@ -178,23 +178,23 @@
             <option value="nm">Nelder-Mead</option>
             <option value="pso">PSO</option>
           </select>
-          <button id="optBtn" type="button" disabled>Optimise</button>
-          <button id="stopBtn" type="button" disabled>Stop</button>
+          <button id="optBtn" type="button" disabled>优化</button>
+          <button id="stopBtn" type="button" disabled>停止</button>
         </div>
-        <span id="status">Click 'view shot' to see the simulated path</span>
-        <span id="optStatus">Iterations:0</span>
+        <span id="status">点击“查看球型”以查看模拟轨迹</span>
+        <span id="optStatus">迭代次数:0</span>
         <canvas id="rmseCanvas" width="320" height="86"></canvas>
         <span id="rmseLabel">RMSE</span>
       </div>
       <table id="paramTable">
         <thead>
           <tr>
-            <th>tune</th>
-            <th>param</th>
-            <th>min</th>
-            <th>max</th>
-            <th>system</th>
-            <th>current</th>
+            <th>调参</th>
+            <th>参数</th>
+            <th>最小值</th>
+            <th>最大值</th>
+            <th>系统值</th>
+            <th>当前值</th>
           </tr>
         </thead>
         <tbody id="paramRows"></tbody>
@@ -203,8 +203,8 @@
 
     <div class="canvas-wrap">
       <canvas id="c"></canvas>
-      <button id="playBtn" type="button" disabled>play</button>
-      <button id="editBtn" type="button" disabled>edit</button>
+      <button id="playBtn" type="button" disabled>播放</button>
+      <button id="editBtn" type="button" disabled>编辑</button>
     </div>
     <pre id="report"></pre>
     <script type="module">
@@ -410,13 +410,13 @@
         try {
           sim = JSON.parse(document.getElementById("simEdit").value)
         } catch (e) {
-          document.getElementById("status").textContent = "Invalid sim JSON"
+          document.getElementById("status").textContent = "模拟 JSON 无效"
           return
         }
 
         loadedData.sim = sim
         btn.disabled = true
-        status.textContent = "Running..."
+        status.textContent = "运行中..."
         try {
           const t0 = performance.now()
           const result = await runSim(
@@ -425,16 +425,16 @@
             trackAll,
             cutoff
           )
-          status.textContent = `Shot done in ${Math.round(performance.now() - t0)}ms — ${result.frames.length} steps`
+          status.textContent = `球型计算完成，用时 ${Math.round(performance.now() - t0)}ms — ${result.frames.length} 步`
           simTracks = result.simTracks
           if (result.rmse !== null) {
             status.textContent += `  RMSE=${(result.rmse * 100).toFixed(1)}cm`
             document.getElementById("optStatus").textContent =
-              `Initial RMSE: ${(result.rmse * 100).toFixed(2)}cm`
+              `初始 RMSE：${(result.rmse * 100).toFixed(2)}cm`
           }
           updateDrawing()
         } catch (err) {
-          status.textContent = `Error: ${err.message}`
+          status.textContent = `错误：${err.message}`
         }
         btn.disabled = false
       }
@@ -459,7 +459,7 @@
         const tolVal = parseFloat(simplifyTolInput.value)
         if (isNaN(tolVal) || tolVal < 0) {
           document.getElementById("status").textContent =
-            "Invalid minimum distance value"
+            "最小间距值无效"
           return
         }
 
@@ -471,7 +471,7 @@
         const removed = originalCount - newCount
         const pct = ((newCount / originalCount) * 100).toFixed(1)
         document.getElementById("status").textContent =
-          `Simplified: ${originalCount} -> ${newCount} samples (${removed} points removed, ${pct}%) at ${tolVal}mm`
+          `已简化：${originalCount} -> ${newCount} 个采样点（移除 ${removed} 个点，${pct}%），最小间距 ${tolVal}mm`
 
         updateDrawing()
       }
@@ -483,14 +483,14 @@
         const cutoff = readCutoff()
         if (specs.length === 0) {
           document.getElementById("optStatus").textContent =
-            "Check at least one param"
+            "请至少勾选一个参数"
           return
         }
 
         try {
           loadedData.sim = JSON.parse(document.getElementById("simEdit").value)
         } catch (e) {
-          document.getElementById("status").textContent = "Invalid sim JSON"
+          document.getElementById("status").textContent = "模拟 JSON 无效"
           return
         }
 
@@ -498,13 +498,13 @@
         document.getElementById("optBtn").disabled = true
         document.getElementById("stopBtn").disabled = false
         document.getElementById("simEdit").disabled = true
-        document.getElementById("optStatus").textContent = "iter 0"
+        document.getElementById("optStatus").textContent = "第 0 次迭代"
         rmseHistory = []
         drawRMSEGraph(document.getElementById("rmseCanvas"), rmseHistory)
 
         const onStep = ({ iter, rmse, params }) => {
           document.getElementById("optStatus").textContent =
-            `iter ${iter}  RMSE=${(rmse * 100).toFixed(2)}cm`
+            `第 ${iter} 次迭代  RMSE=${(rmse * 100).toFixed(2)}cm`
           rmseHistory.push(rmse)
           drawRMSEGraph(document.getElementById("rmseCanvas"), rmseHistory)
 
@@ -537,7 +537,7 @@
           )
         } catch (err) {
           document.getElementById("optStatus").textContent =
-            `Error: ${err.message}`
+            `错误：${err.message}`
         }
 
         document.getElementById("simEdit").value = JSON.stringify(
@@ -590,7 +590,7 @@
         try {
           sim = JSON.parse(document.getElementById("simEdit").value)
         } catch (e) {
-          document.getElementById("status").textContent = "Invalid sim JSON"
+          document.getElementById("status").textContent = "模拟 JSON 无效"
           return
         }
         loadedData.sim = sim
@@ -710,11 +710,11 @@
         }
 
         return {
-          source: `shots.json (shot ${shot.id})`,
+          source: `shots.json (球型 ${shot.id})`,
           report:
-            `Converted Shot ID ${shot.id}\nCue ball: ${moverId} -> 0\nOthers: ${otherIds.join(", ")}` +
+            `已转换球型 ID ${shot.id}\n主球: ${moverId} -> 0\n其他球: ${otherIds.join(", ")}` +
             (shot.fit
-              ? `\nFitted (${shot.fit.optimiser}): ${shot.fit.rmseBeforeCm}cm -> ${shot.fit.rmseAfterCm}cm`
+              ? `\n拟合 (${shot.fit.optimiser}): ${shot.fit.rmseBeforeCm}cm -> ${shot.fit.rmseAfterCm}cm`
               : ""),
           sim: sim,
           truth: truth,
@@ -727,11 +727,11 @@
         .then((data) => {
           trajectories = data
           const select = document.getElementById("trajectoryShots")
-          select.innerHTML = '<option value="">trajectory shots</option>'
+          select.innerHTML = '<option value="">轨迹球型</option>'
           data.forEach((shot, index) => {
             const opt = document.createElement("option")
             opt.value = index
-            opt.textContent = `Shot ${shot.id ?? index}`
+            opt.textContent = `球型 ${shot.id ?? index}`
             select.appendChild(opt)
           })
 
@@ -750,7 +750,7 @@
           if (isNaN(idx)) idx = Math.floor(Math.random() * data.length)
           const shot = data[idx]
           select.value = idx
-          loadedFile = `shots.json [Shot ${shot.id ?? idx}]`
+          loadedFile = `shots.json [球型 ${shot.id ?? idx}]`
           const converted = convertTrajectoryShot(shot)
           loadData(converted)
         })
@@ -765,7 +765,7 @@
         if (isNaN(idx) || !trajectories || !trajectories[idx]) return
 
         const shot = trajectories[idx]
-        loadedFile = `shots.json [Shot ${shot.id ?? idx}]`
+        loadedFile = `shots.json [球型 ${shot.id ?? idx}]`
         const converted = convertTrajectoryShot(shot)
         loadData(converted)
       }

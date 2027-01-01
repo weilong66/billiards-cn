@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sagu Positional Solutions</title>
+    <title>Sagu 走位解法</title>
     <link rel="icon" type="image/png" href="../favicon.png" />
     <link rel="stylesheet" href="../css/ball-colors.css" />
     <style>
@@ -184,84 +184,84 @@
     </style>
   </head>
   <body>
-    <h1>Sagu Positional Solutions</h1>
+    <h1>Sagu 走位解法</h1>
 
     <div id="status-area">
       <div><progress id="progress-bar" value="0" max="100"></progress></div>
       <div id="stats">
-        <span id="stat-progress">Progress: 0 / 0</span>
-        <span id="stat-found">Solutions: 0</span>
-        <span id="stat-time">Time: 0s</span>
+        <span id="stat-progress">进度：0 / 0</span>
+        <span id="stat-found">解法：0</span>
+        <span id="stat-time">用时：0s</span>
       </div>
     </div>
 
     <div class="main-grid">
       <div class="tables-col">
         <h2>
-          <span>Results</span>
+          <span>结果</span>
           <span class="res-controls">
             <button
               id="res-angle-btn"
               class="res-btn"
               type="button"
               hidden
-              title="General angle search resolution (click to change)"
+              title="一般角度搜索分辨率（点击切换）"
             >
-              angle 1x
+              角度 1x
             </button>
             <button
               id="res-ball-btn"
               class="res-btn"
               type="button"
-              title="Red aim search resolution (click to change)"
+              title="红球瞄准搜索分辨率（点击切换）"
             >
-              red 1x
+              红球 1x
             </button>
           </span>
         </h2>
-        <h2><span>Regular</span></h2>
+        <h2><span>常规</span></h2>
         <table>
           <thead>
             <tr>
               <th scope="col" class="rank-col">#</th>
-              <th scope="col">View</th>
+              <th scope="col">查看</th>
               <th
                 scope="col"
                 class="rating-col"
-                title="Positional rating: distance between the two reds at rest; lower is closer"
+                title="走位评分：两红球静止时之间的距离，越小越接近"
               >
-                Positional Rating
+                走位评分
               </th>
             </tr>
           </thead>
           <tbody id="results-body-regular">
             <tr>
               <td colspan="3" class="empty-msg">
-                Waiting for search to start...
+                等待搜索开始……
               </td>
             </tr>
           </tbody>
         </table>
 
-        <h2><span>Masse</span></h2>
+        <h2><span>扎杆</span></h2>
         <table>
           <thead>
             <tr>
               <th scope="col" class="rank-col">#</th>
-              <th scope="col">View</th>
+              <th scope="col">查看</th>
               <th
                 scope="col"
                 class="rating-col"
-                title="Positional rating: distance between the two reds at rest; lower is closer"
+                title="走位评分：两红球静止时之间的距离，越小越接近"
               >
-                Positional Rating
+                走位评分
               </th>
             </tr>
           </thead>
           <tbody id="results-body-masse">
             <tr>
               <td colspan="3" class="empty-msg">
-                Waiting for search to start...
+                等待搜索开始……
               </td>
             </tr>
           </tbody>
@@ -275,8 +275,8 @@
             id="play-btn"
             class="diagram-btn"
             type="button"
-            title="Play this shot in game"
-            aria-label="Play in game"
+            title="在游戏中播放这一杆"
+            aria-label="在游戏中播放"
           >
             👁️
           </button>
@@ -284,7 +284,7 @@
             id="setup-btn"
             class="diagram-btn"
             type="button"
-            title="Open in sagu research view"
+            title="在 sagu 研究视图中打开"
           >
             🔧
           </button>
@@ -368,7 +368,7 @@
         tbody.innerHTML = ""
         if (sortedSolutions.length === 0) {
           tbody.innerHTML =
-            '<tr><td colspan="3" class="empty-msg">None</td></tr>'
+            '<tr><td colspan="3" class="empty-msg">无</td></tr>'
           return
         }
         sortedSolutions.forEach((sol, i) => {
@@ -475,7 +475,7 @@
       const resAngleBtn = document.getElementById("res-angle-btn")
 
       if (resBallBtn) {
-        resBallBtn.textContent = `red ${resBall}x`
+        resBallBtn.textContent = `红球 ${resBall}x`
         if (resBall > 1) resBallBtn.classList.add("active")
         resBallBtn.addEventListener("click", () => {
           const params = new URLSearchParams(window.location.search)
@@ -492,7 +492,7 @@
 
       if (resAngleBtn) {
         resAngleBtn.hidden = !SEARCH_GENERAL_ANGLES
-        resAngleBtn.textContent = `angle ${resAngle}x`
+        resAngleBtn.textContent = `角度 ${resAngle}x`
         if (resAngle > 1) resAngleBtn.classList.add("active")
         resAngleBtn.addEventListener("click", () => {
           const params = new URLSearchParams(window.location.search)
@@ -640,7 +640,7 @@
         physicsParams.tableSize = tableSize
 
         const totalTasks = tasks.length
-        statProgress.textContent = `Progress: 0 / ${totalTasks}`
+        statProgress.textContent = `进度：0 / ${totalTasks}`
         progressBar.max = totalTasks
 
         let completed = 0
@@ -659,9 +659,9 @@
 
         const updateUI = () => {
           progressBar.value = completed
-          statProgress.textContent = `Progress: ${completed} / ${totalTasks}`
-          statFound.textContent = `Solutions: ${foundCount}`
-          statTime.textContent = `Time: ${Math.round((performance.now() - startTime) / 1000)}s`
+          statProgress.textContent = `进度：${completed} / ${totalTasks}`
+          statFound.textContent = `解法：${foundCount}`
+          statTime.textContent = `用时：${Math.round((performance.now() - startTime) / 1000)}s`
         }
 
         const runNext = (worker) => {
@@ -777,8 +777,8 @@
           if (resultsRendered) return
           resultsRendered = true
 
-          statProgress.textContent = `Progress: ${totalTasks} / ${totalTasks}`
-          statFound.textContent = `Solutions: ${foundCount}`
+          statProgress.textContent = `进度：${totalTasks} / ${totalTasks}`
+          statFound.textContent = `解法：${foundCount}`
           progressBar.value = totalTasks
 
           const sortedSolutions = [...solutions].sort((a, b) => {
@@ -807,7 +807,7 @@
             return
           }
 
-          statProgress.textContent = `Ranking 0 / ${allSolutions.length}`
+          statProgress.textContent = `排序中 0 / ${allSolutions.length}`
           let rankCompleted = 0
           let rankNextIndex = 0
           const rankWorkers = Array.from(
@@ -836,7 +836,7 @@
                 return
               }
               rankCompleted++
-              statProgress.textContent = `Ranking ${rankCompleted} / ${allSolutions.length}`
+              statProgress.textContent = `排序中 ${rankCompleted} / ${allSolutions.length}`
               rankNext(worker)
             }
 

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Shot Trajectories</title>
+    <title>击球轨迹</title>
     <style>
       body {
         margin: 0;
@@ -89,7 +89,7 @@
     </style>
   </head>
   <body>
-    <h1>Shot Trajectories</h1>
+    <h1>击球轨迹</h1>
     <div class="grid" id="grid"></div>
     <script type="module">
       const BALL_COLORS = { 1: "#f0f0f0", 2: "#f5c842", 3: "#e04040" }
@@ -192,8 +192,8 @@
         const label = document.createElement("div")
         label.className = "label"
         label.textContent = shot.fit
-          ? `shot ${shot.id} · ${shot.fit.rmseBeforeCm}→${shot.fit.rmseAfterCm}cm`
-          : `shot ${shot.id}`
+          ? `球型 ${shot.id} · ${shot.fit.rmseBeforeCm}→${shot.fit.rmseAfterCm}cm`
+          : `球型 ${shot.id}`
         wrap.appendChild(label)
 
         wrap.addEventListener("click", () => openOverlay(shot, index))
@@ -205,7 +205,7 @@
       const overlay = document.createElement("div")
       overlay.className = "overlay"
       overlay.innerHTML =
-        '<div class="close">click anywhere or press Esc to close</div>'
+        '<div class="close">点击任意位置或按 Esc 关闭</div>'
       overlay.addEventListener("click", (e) => {
         if (e.target === overlay) closeOverlay()
       })

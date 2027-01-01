@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Cushion Solutions</title>
+    <title>三库解法</title>
     <link rel="icon" type="image/png" href="../favicon.png" />
     <link rel="stylesheet" href="../css/ball-colors.css" />
     <style>
@@ -204,26 +204,26 @@
     </style>
   </head>
   <body>
-    <h1>Three Cushion Solutions</h1>
+    <h1>三库解法</h1>
 
     <div id="status-area">
       <div><progress id="progress-bar" value="0" max="100"></progress></div>
       <div id="stats">
-        <span id="stat-progress">Progress: 0 / 0</span>
-        <span id="stat-found">Solutions: 0</span>
-        <span id="stat-time">Time: 0s</span>
+        <span id="stat-progress">进度：0 / 0</span>
+        <span id="stat-found">解法：0</span>
+        <span id="stat-time">用时：0s</span>
       </div>
     </div>
 
     <div class="main-grid">
       <div class="tables-col">
         <h2>
-          <span>Ball first</span>
+          <span>先碰球</span>
           <button
             id="res-ball-btn"
             class="res-btn"
             type="button"
-            title="Ball first angular search resolution (click to change)"
+            title="先碰球角度搜索分辨率（点击切换）"
           >
             1x
           </button>
@@ -231,27 +231,27 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Pattern</th>
-              <th scope="col">View</th>
+              <th scope="col">模式</th>
+              <th scope="col">查看</th>
               <th scope="col" class="count-col">#</th>
             </tr>
           </thead>
           <tbody id="results-body-ball">
             <tr>
               <td colspan="3" class="empty-msg">
-                Waiting for search to start...
+                等待搜索开始……
               </td>
             </tr>
           </tbody>
         </table>
 
         <h2>
-          <span>Cushion first</span>
+          <span>先碰库</span>
           <button
             id="res-angle-btn"
             class="res-btn"
             type="button"
-            title="General angle search resolution (click to change)"
+            title="一般角度搜索分辨率（点击切换）"
           >
             1x
           </button>
@@ -259,15 +259,15 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Pattern</th>
-              <th scope="col">View</th>
+              <th scope="col">模式</th>
+              <th scope="col">查看</th>
               <th scope="col" class="count-col">#</th>
             </tr>
           </thead>
           <tbody id="results-body-cushion">
             <tr>
               <td colspan="3" class="empty-msg">
-                Waiting for search to start...
+                等待搜索开始……
               </td>
             </tr>
           </tbody>
@@ -277,14 +277,14 @@
       <div class="diagram-col">
         <div class="diagram-wrapper">
           <svg class="billiards-table"></svg>
-          <a id="analysis-btn" class="diagram-btn" title="Open in analysis view"
+          <a id="analysis-btn" class="diagram-btn" title="在分析视图中打开"
             >🔍</a
           >
           <button
             id="setup-btn"
             class="diagram-btn"
             type="button"
-            title="Open in three cushion research view"
+            title="在三库研究视图中打开"
           >
             🔧
           </button>
@@ -369,7 +369,7 @@
         tbody.innerHTML = ""
         if (sortedPatterns.length === 0) {
           tbody.innerHTML =
-            '<tr><td colspan="3" class="empty-msg">None</td></tr>'
+            '<tr><td colspan="3" class="empty-msg">无</td></tr>'
         } else {
           for (const [pattern, entry] of sortedPatterns) {
             const tr = document.createElement("tr")
@@ -385,7 +385,7 @@
             tr.innerHTML = `
                             <td class="pattern-col">${renderPattern(pattern)}</td>
                             <td><span class="sol-links">${linksHtml}</span></td>
-                            <td class="count-col clickable-count" data-tasks="${encodedTasks}" title="Overlay all ${entry.count} solutions">${entry.count}</td>
+                            <td class="count-col clickable-count" data-tasks="${encodedTasks}" title="叠加全部 ${entry.count} 个解法">${entry.count}</td>
                         `
             tbody.appendChild(tr)
           }
@@ -617,7 +617,7 @@
         }
 
         const totalTasks = tasks.length
-        statProgress.textContent = `Progress: 0 / ${totalTasks}`
+        statProgress.textContent = `进度：0 / ${totalTasks}`
         progressBar.max = totalTasks
 
         let completed = 0
@@ -634,9 +634,9 @@
 
         const updateUI = () => {
           progressBar.value = completed
-          statProgress.textContent = `Progress: ${completed} / ${totalTasks}`
-          statFound.textContent = `Solutions: ${foundCount}`
-          statTime.textContent = `Time: ${Math.round((performance.now() - startTime) / 1000)}s`
+          statProgress.textContent = `进度：${completed} / ${totalTasks}`
+          statFound.textContent = `解法：${foundCount}`
+          statTime.textContent = `用时：${Math.round((performance.now() - startTime) / 1000)}s`
         }
 
         const runNext = (worker) => {

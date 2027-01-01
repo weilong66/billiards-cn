@@ -289,6 +289,23 @@ function calculateAssessment(results) {
   }
 }
 
+// Chinese wording for the assessment bands. The stored label values stay in
+// English so existing progress records and the "Unknown" comparisons below
+// keep working.
+const ASSESSMENT_LABELS = {
+  Unknown: "未测评",
+  Master: "大师",
+  Beginner: "入门",
+  Novice: "新手",
+  Learner: "学徒",
+  Developing: "进阶中",
+  Intermediate: "中等",
+  Competent: "熟练",
+  Proficient: "精通",
+  Advanced: "高手",
+  Expert: "专家",
+}
+
 function updateAssessment() {
   const levelEl = document.getElementById("assessmentLevel")
   const completionEl = document.getElementById("completionPct")
@@ -297,11 +314,11 @@ function updateAssessment() {
   const results = getResults()
   const { label, className, completionPct, scorePct } =
     calculateAssessment(results)
-  levelEl.textContent = `Assessment: ${label}`
+  levelEl.textContent = `评级：${ASSESSMENT_LABELS[label] ?? label}`
   levelEl.className = `assessment-item assessment ${className}`
   completionEl.textContent =
-    label === "Unknown" ? "—" : `completion: ${completionPct}%`
-  scoreEl.textContent = label === "Unknown" ? "—" : `score: ${scorePct}%`
+    label === "Unknown" ? "—" : `完成度：${completionPct}%`
+  scoreEl.textContent = label === "Unknown" ? "—" : `得分：${scorePct}%`
 }
 
 function buildSummaryList() {
@@ -313,7 +330,7 @@ function buildSummaryList() {
     const li = document.createElement("li")
     const qId = qIdForBlock(block)
     li.dataset.qid = qId
-    li.innerHTML = `<a href="#${qId}">${h3 ? h3.textContent : `Shot ${qId}`}</a> <span class="status-unknown">🎓 Unknown</span>`
+    li.innerHTML = `<a href="#${qId}">${h3 ? h3.textContent : `球型 ${qId}`}</a> <span class="status-unknown">🎓 未测评</span>`
     shotList.appendChild(li)
   })
 
@@ -343,7 +360,7 @@ export function updateUI() {
       }
 
       let statusClass = "status-unknown"
-      let statusText = "Unknown"
+      let statusText = "未测评"
       let icon = "🎓"
 
       if (result.attempted > 0) {
@@ -360,7 +377,7 @@ export function updateUI() {
           statusClass = "status-fail"
           icon = "❌"
         }
-        statusText = `${displayPct}%, ${result.attempted} attempt${result.attempted > 1 ? "s" : ""}`
+        statusText = `${displayPct}%，${result.attempted} 次尝试`
       }
 
       const statusSpan = li.querySelector("span")
@@ -387,7 +404,7 @@ export function updateUI() {
             ? Math.round((result.totalPoints / result.totalMax) * 100)
             : 0
       icon = displayPct >= 50 ? "✅" : "❌"
-      statText = `${displayPct}%, ${result.attempted} attempt${result.attempted > 1 ? "s" : ""}`
+      statText = `${displayPct}%，${result.attempted} 次尝试`
     }
 
     let statsSpan = btn.nextElementSibling
